@@ -1,5 +1,9 @@
 # Phase 1 — repository stabilization and rating correctness
 
+Historical report: the approval boundary described below was subsequently cleared
+by the user in Phase 1B. See [Phase 1B closure](phase-1b-closure.md) for activation,
+the new method version, synchronized scores and final verification.
+
 Reviewed and implemented on 12 December 2026. No remote push, production deployment,
 dependency installation/upgrade, database migration or catalogue update was performed.
 No rating weights, grading thresholds or additive risk tiers were changed.

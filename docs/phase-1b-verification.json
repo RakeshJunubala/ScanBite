@@ -1,0 +1,18 @@
+{
+  "products_verified": 930,
+  "numeric_changes": [
+    {
+      "barcode": "8906131685029",
+      "before": 45,
+      "after": 49
+    }
+  ],
+  "version": "0.2.1-draft",
+  "integrity": "ok",
+  "live_cached_api_consistent": true,
+  "snapshot_valid_and_restorable": true,
+  "demo_isolation": true,
+  "all_non_score_columns_unchanged": true,
+  "submission_history_unchanged": true,
+  "repeat_apply_noop": true
+}
