@@ -17,9 +17,10 @@ refuses to put a number on a panel with two or more gaps.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 
-from .models import Nutriments
+from .models import Nutriments, Product
 
 # Sodium chloride is 39.34% sodium by mass, so nothing edible exceeds this per
 # 100 g. Values far above it are the milligram/gram confusion: Open Food Facts
@@ -81,6 +82,12 @@ def check(n: Nutriments, *, is_drink: bool = False) -> Result:
             result.dropped[name] = values[name]
             values[name] = None
         result.problems.append(Problem(rule=rule, detail=detail, fields=present))
+
+    # Non-finite values can survive float parsing but cannot be scored or stored
+    # as meaningful JSON numbers. Treat them like other impossible measurements.
+    for name, value in list(values.items()):
+        if value is not None and not math.isfinite(value):
+            drop("non_finite", f"{name} is not a finite measurement", name)
 
     # 1. Negative quantities.
     for name, value in list(values.items()):
@@ -182,3 +189,9 @@ def sanitise(n: Nutriments, *, is_drink: bool = False) -> tuple[Nutriments, Resu
     if result.ok:
         return n, result
     return n.model_copy(update=dict.fromkeys(result.dropped, None)), result
+
+
+def sanitise_product(product: Product) -> Product:
+    """Use the storage policy for response and scoring paths too; never invent values."""
+    clean, result = sanitise(product.nutriments, is_drink=product.is_drink)
+    return product.model_copy(update={"nutriments": clean}) if not result.ok else product

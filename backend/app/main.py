@@ -14,6 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .config import Settings, get_settings
 from .models import AdditiveFact, Product, ProductResult, ProductSubmission, ScoreResult
+from .plausibility import sanitise_product
 from .repository import ProductRepository
 from .scoring import METHOD_VERSION, score_product
 from .scoring.additives import describe, normalize_code
@@ -130,7 +131,7 @@ def create_app(settings: Settings | None = None, service: ProductService | None 
             raise HTTPException(status_code=401, detail="invalid_token")
 
         code = checked(submission.product.barcode)
-        product = submission.to_product().model_copy(update={"barcode": code})
+        product = sanitise_product(submission.to_product().model_copy(update={"barcode": code}))
 
         existing = svc().repo.get(code)
         if existing is not None and not overwrite:

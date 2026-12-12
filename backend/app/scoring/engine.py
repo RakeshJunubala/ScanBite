@@ -17,6 +17,7 @@ from ..models import (
     ScoreResult,
     Verdict,
 )
+from ..plausibility import sanitise_product
 from . import additives as additive_db
 from . import thresholds as T
 from .ingredients import IngredientSignals, analyse
@@ -273,6 +274,7 @@ def _missing_reason(missing: list[str]) -> str:
 
 
 def score_product(product: Product) -> ScoreResult:
+    product = sanitise_product(product)
     kind = _kind(product)
     n = product.nutriments
     missing = [k for k in CORE_NUTRIENTS if getattr(n, k) is None]

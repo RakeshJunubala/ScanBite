@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from .models import CategoryRank, DataStatus, Product, ProductResult, ScoreResult
+from .plausibility import sanitise_product
 from .repository import ProductRepository
 from .scoring import score_product
 from .sources.off import ProductSource
@@ -45,8 +46,10 @@ class ProductService:
             product = self.source.fetch(barcode)
             if product is not None:
                 self.repo.upsert(product)  # cache so we don't ask OFF again
+                product = self.repo.get(barcode)  # respond with the stored, sanitised record
         if product is None:
             return None
+        product = sanitise_product(product)
         score = score_product(product)
         return ProductResult(product=product, score=score, rank=self.rank(product, score))
 
@@ -85,7 +88,8 @@ class ProductService:
             current.product.category, current.score.score, exclude=barcode, limit=limit,
             sample_only=current.product.status is DataStatus.sample,
         )
-        return [ProductResult(product=p, score=score_product(p)) for p in better]
+        return [ProductResult(product=p, score=score_product(p)) for p in map(sanitise_product, better)]
 
     def search(self, query: str, limit: int = 20) -> list[ProductResult]:
-        return [ProductResult(product=p, score=score_product(p)) for p in self.repo.search(query, limit)]
+        return [ProductResult(product=p, score=score_product(p))
+                for p in map(sanitise_product, self.repo.search(query, limit))]
