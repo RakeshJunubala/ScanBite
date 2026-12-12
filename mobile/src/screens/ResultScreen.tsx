@@ -14,6 +14,7 @@ import type { ScreenProps } from '../navigation/types';
 import { profileAlerts, type Alert, type AlertStatus } from '../profile/alerts';
 import { useProfile } from '../profile/ProfileContext';
 import { colors, radius, verdictStyle } from '../theme';
+import { createResultLoader } from './resultLoader';
 
 type LoadState =
   | { kind: 'loading' }
@@ -23,30 +24,35 @@ type LoadState =
   | { kind: 'bad_barcode' }
   | { kind: 'error'; message: string };
 
-export default function ResultScreen({ navigation, route }: ScreenProps<'Result'>) {
+export default function ResultScreen(props: ScreenProps<'Result'>) {
+  // Reused navigation routes must not paint the preceding product for a frame.
+  return <ResultForBarcode key={props.route.params.barcode} {...props} />;
+}
+
+function ResultForBarcode({ navigation, route }: ScreenProps<'Result'>) {
   const { barcode } = route.params;
   const { profile } = useProfile();
   const [state, setState] = useState<LoadState>({ kind: 'loading' });
   const [alternatives, setAlternatives] = useState<ProductResult[]>([]);
 
-  const load = useCallback(async () => {
-    setState({ kind: 'loading' });
-    try {
-      const result = await getProduct(barcode);
-      setState({ kind: 'ready', result });
-      addToHistory(result).catch(() => undefined);
-      getAlternatives(barcode).then(setAlternatives).catch(() => setAlternatives([]));
-    } catch (err) {
+  const loader = useMemo(() => createResultLoader({
+    getProduct, getAlternatives, addToHistory,
+    loading: () => setState({ kind: 'loading' }),
+    ready: (result) => setState({ kind: 'ready', result }),
+    alternatives: setAlternatives,
+    error: (err) => {
       if (err instanceof NotFoundError) setState({ kind: 'not_found' });
       else if (err instanceof SourceUnavailableError) setState({ kind: 'source_down' });
       else if (err instanceof InvalidBarcodeError) setState({ kind: 'bad_barcode' });
       else setState({ kind: 'error', message: err instanceof Error ? err.message : String(err) });
-    }
-  }, [barcode]);
+    },
+  }), []);
+  const load = useCallback(() => loader.load(barcode), [barcode, loader]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    void load();
+    return () => loader.cancel();
+  }, [load, loader]);
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>

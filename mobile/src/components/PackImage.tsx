@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Image, StyleSheet, Text, View, type ImageStyle, type StyleProp, type ViewStyle } from 'react-native';
 
 import { colors } from '../theme';
+import { imageFailed, imageStateForUri } from './imageState';
 
 /**
  * The pack photo for a product. Open Food Facts supplies these for most
@@ -28,15 +29,18 @@ export function PackImage({
   caption?: string;
   accessibilityLabel?: string;
 }) {
-  const [failed, setFailed] = useState(false);
+  const [image, setImage] = useState(() => imageStateForUri(undefined, uri));
+  const current = imageStateForUri(image, uri);
+  // Adjust source-bound state before committing the new image to the screen.
+  if (current !== image) setImage(current);
 
-  if (uri && !failed) {
+  if (uri && !current.failed) {
     return (
       <Image
         source={{ uri }}
         style={[styles.box, style]}
         resizeMode="contain"
-        onError={() => setFailed(true)}
+        onError={() => setImage((latest) => imageFailed(latest, current.generation))}
         accessible={!!accessibilityLabel}
         accessibilityLabel={accessibilityLabel}
       />
