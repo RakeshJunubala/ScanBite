@@ -1,0 +1,21 @@
+{
+  "products_scanned": 930,
+  "current_method_version": "0.2-draft",
+  "corrected_rule_default_enabled": false,
+  "catalogue_updated": false,
+  "affected_products": [
+    {
+      "barcode": "8906131685029",
+      "name": "Slurrp Farm Milky Choco Chip Cookies",
+      "quantity": "80 g",
+      "stored_score": 45,
+      "current_default_score": 45,
+      "proposed_score": 49,
+      "current_verdict": "limit",
+      "proposed_verdict": "limit",
+      "old_hydrogenated_flag": true,
+      "proposed_hydrogenated_flag": false
+    }
+  ],
+  "approval_required": "Activate corrected parser, align scoring method and stored scores, then refresh snapshot."
+}

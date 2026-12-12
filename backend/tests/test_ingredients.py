@@ -1,4 +1,6 @@
-from app.scoring.ingredients import analyse, head, split_ingredients
+import pytest
+
+from app.scoring.ingredients import analyse, has_hydrogenated_fat, head, split_ingredients
 
 
 def test_split_respects_brackets():
@@ -52,3 +54,30 @@ def test_sweeteners_from_codes_or_words():
 def test_hydrogenated_fat():
     assert analyse("Wheat flour, hydrogenated vegetable oil, sugar", []).hydrogenated_fat
     assert analyse("Wheat flour, vanaspati, sugar", []).hydrogenated_fat
+
+
+@pytest.mark.parametrize("text", [
+    "non-hydrogenated oil", "NON HYDROGENATED VEGETABLE OIL", "non‑hydrogenated oil",
+    "unhydrogenated fat", "without hydrogenated oil", "no partially hydrogenated fats",
+    "free from hydrogenated oil", "hydrogenated-oil-free", "non-vanaspati fat",
+    "dehydrogenated material", "hydrogenatedness", "vanaspatine", "oil, no, hydrogenation",
+])
+def test_hydrogenated_term_negation_and_boundaries(text):
+    assert not has_hydrogenated_fat(text)
+    assert not analyse(text, [], corrected_hydrogenation=True).hydrogenated_fat
+
+
+@pytest.mark.parametrize("text", [
+    "hydrogenated vegetable oil", "partially hydrogenated fat", "fully hydrogenated fat",
+    "vanaspati", "non-hydrogenated oil, hydrogenated palm oil", "no sugar, hydrogenated fat",
+    "without hydrogenated oil; vanaspati", "non-vanaspati fat, partially hydrogenated oil",
+    "edible oil (hydrogenated)",
+])
+def test_positive_term_is_not_hidden_by_another_ingredient_negation(text):
+    assert analyse(text, [], corrected_hydrogenation=True).hydrogenated_fat
+
+
+def test_correction_activation_remains_approval_gated():
+    text = "Non-hydrogenated oil, sugar"
+    assert analyse(text, []).hydrogenated_fat
+    assert not analyse(text, [], corrected_hydrogenation=True).hydrogenated_fat
