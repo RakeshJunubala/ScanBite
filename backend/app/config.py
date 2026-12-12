@@ -17,7 +17,8 @@ def _bool(name: str, default: bool) -> bool:
 class Settings:
     app_name: str = field(default_factory=lambda: os.getenv("APP_NAME", "ScanBite"))
     database_path: str = field(default_factory=lambda: os.getenv("DATABASE_PATH", "data/products.db"))
-    seed_samples: bool = field(default_factory=lambda: _bool("SEED_SAMPLES", True))
+    # Real API deployments do not seed fictional products. Local demos may opt in.
+    seed_samples: bool = field(default_factory=lambda: _bool("SEED_SAMPLES", False))
     off_enabled: bool = field(default_factory=lambda: _bool("OFF_ENABLED", True))
     off_base_url: str = field(default_factory=lambda: os.getenv("OFF_BASE_URL", "https://world.openfoodfacts.org"))
     # Open Food Facts asks every app to identify itself: "AppName/Version (contact)".

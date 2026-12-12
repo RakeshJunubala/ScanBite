@@ -255,46 +255,55 @@ class ProductRepository:
             ).fetchall()
         return [dict(r) for r in rows]
 
-    def category_standing(self, category: str, score: int) -> tuple[int, int]:
+    def category_standing(self, category: str, score: int, *, sample_only: bool = False) -> tuple[int, int]:
         """How many scored products in this category score lower, and how many there are.
 
         Counts strictly below, so products tied on a score do not claim to beat
         each other. The total includes the product being asked about.
+        Real products and explicitly requested demo products never share peers.
         """
         with self._tx() as cur:
             row = cur.execute(
                 """
                 SELECT
                     (SELECT COUNT(*) FROM products
-                      WHERE category = ? AND score IS NOT NULL AND score < ?) AS below,
+                      WHERE category = ? AND score IS NOT NULL AND score < ?
+                        AND (status = 'sample') = ?) AS below,
                     (SELECT COUNT(*) FROM products
-                      WHERE category = ? AND score IS NOT NULL) AS total
+                      WHERE category = ? AND score IS NOT NULL
+                        AND (status = 'sample') = ?) AS total
                 """,
-                (category, score, category),
+                (category, score, sample_only, category, sample_only),
             ).fetchone()
         return row["below"], row["total"]
 
-    def alternatives(self, category: str, better_than: int, exclude: str, limit: int = 3) -> list[Product]:
+    def alternatives(
+        self, category: str, better_than: int, exclude: str, limit: int = 3, *, sample_only: bool = False,
+    ) -> list[Product]:
+        """Higher-scoring peers: real by default, demo-only when explicitly requested."""
         with self._tx() as cur:
             rows = cur.execute(
                 """
                 SELECT data FROM products
                 WHERE category = ? AND score > ? AND barcode != ?
+                  AND (status = 'sample') = ?
                 ORDER BY score DESC, name ASC LIMIT ?
                 """,
-                (category, better_than, exclude, limit),
+                (category, better_than, exclude, sample_only, limit),
             ).fetchall()
         return [Product.model_validate_json(r["data"]) for r in rows]
 
-    def search(self, query: str, limit: int = 20) -> list[Product]:
+    def search(self, query: str, limit: int = 20, *, sample_only: bool = False) -> list[Product]:
+        """Search one catalogue only; sample_only is for the offline demo exporter."""
         like = f"%{query.strip().lower()}%"
         with self._tx() as cur:
             rows = cur.execute(
                 """
                 SELECT data FROM products
-                WHERE lower(name) LIKE ? OR lower(coalesce(brand, '')) LIKE ?
+                WHERE (lower(name) LIKE ? OR lower(coalesce(brand, '')) LIKE ?)
+                  AND (status = 'sample') = ?
                 ORDER BY score DESC LIMIT ?
                 """,
-                (like, like, limit),
+                (like, like, sample_only, limit),
             ).fetchall()
         return [Product.model_validate_json(r["data"]) for r in rows]

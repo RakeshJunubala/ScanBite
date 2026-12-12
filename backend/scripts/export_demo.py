@@ -25,7 +25,7 @@ def main() -> None:
     service = ProductService(repo, source=None)
     products = {}
     alternatives = {}
-    for product in repo.search("", limit=100):
+    for product in repo.search("", limit=100, sample_only=True):
         result = service.lookup(product.barcode)
         assert result is not None
         products[product.barcode] = result.model_dump(mode="json")

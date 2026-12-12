@@ -60,6 +60,11 @@ in `mobile/.env` set `EXPO_PUBLIC_API_URL=http://<your laptop's Wi-Fi IP>:8000` 
 Real barcodes we don't have are fetched from Open Food Facts and cached. Indian coverage there
 is thin, so many products will show "Not in our database yet" until the week-3 photo flow lands.
 
+Fictional sample seeding is disabled by default (`SEED_SAMPLES=false`), including in Docker.
+The phone's bundled demo mode still works without the API. Developers may opt in to backend
+samples with `SEED_SAMPLES=true`; real search, recommendations and category rankings still
+exclude them. Explicit demo lookups compare and recommend only other samples.
+
 With Docker instead:
 
 ```bash

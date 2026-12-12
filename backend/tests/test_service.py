@@ -83,5 +83,9 @@ def test_verified_record_is_not_overwritten_by_community_data():
 
 def test_search_by_name_or_brand():
     service = seeded_service()
-    assert {r.product.name for r in service.search("cola")} == {"Cola", "Zero Sugar Cola"}
-    assert len(service.search("sample drinks")) == 2
+    # API search is real-only even when a developer has seeded demos locally.
+    real = Product(barcode="8900000000012", name="Cola", brand="Test Drinks")
+    service.repo.upsert(real)
+    assert [r.product.barcode for r in service.search("cola")] == [real.barcode]
+    assert [r.product.barcode for r in service.search("test drinks")] == [real.barcode]
+    assert service.search("sample drinks") == []

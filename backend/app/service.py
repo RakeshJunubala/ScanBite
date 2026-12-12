@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .models import CategoryRank, Product, ProductResult, ScoreResult
+from .models import CategoryRank, DataStatus, Product, ProductResult, ScoreResult
 from .repository import ProductRepository
 from .scoring import score_product
 from .sources.off import ProductSource
@@ -63,7 +63,9 @@ class ProductService:
         """
         if score.score is None or not product.category:
             return None
-        below, total = self.repo.category_standing(product.category, score.score)
+        below, total = self.repo.category_standing(
+            product.category, score.score, sample_only=product.status is DataStatus.sample,
+        )
         if total < MIN_CATEGORY_FOR_RANK:
             return None
         peers = total - 1  # everyone but this product
@@ -80,7 +82,8 @@ class ProductService:
         if current is None or not current.product.category or current.score.score is None:
             return []
         better = self.repo.alternatives(
-            current.product.category, current.score.score, exclude=barcode, limit=limit
+            current.product.category, current.score.score, exclude=barcode, limit=limit,
+            sample_only=current.product.status is DataStatus.sample,
         )
         return [ProductResult(product=p, score=score_product(p)) for p in better]
 
