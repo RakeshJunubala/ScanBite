@@ -1,0 +1,15 @@
+{
+  "target_version": "0.2.1-draft",
+  "product_count": 930,
+  "input_sha256": "0fc99b4f4fa03d796c4ed8d725ac08df8ace47bbe12da9d017481972b64de69f",
+  "source_versions": [
+    "0.2-draft"
+  ],
+  "changes": [
+    {
+      "barcode": "8906131685029",
+      "before": 45,
+      "after": 49
+    }
+  ]
+}

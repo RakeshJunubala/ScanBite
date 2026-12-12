@@ -15,7 +15,7 @@ def test_preview_identifies_changes_without_updating_data_or_default_scores(tmp_
     p = Product(barcode="8900000000012", name="Fixture", quantity="80 g",
                 ingredients_text="Wheat flour, non-hydrogenated oil, sugar.",
                 nutriments={"energy_kcal": 400, "sugars_g": 10, "saturated_fat_g": 2, "sodium_mg": 200})
-    old = score_product(p).score
+    old = score_product(p).score - 1  # simulate a stored score under the previous engine
     with closing(sqlite3.connect(db)) as conn:
         conn.executescript(SCHEMA)
         with conn:
@@ -27,10 +27,8 @@ def test_preview_identifies_changes_without_updating_data_or_default_scores(tmp_
     assert report["catalogue_updated"] is False
     change = report["affected_products"][0]
     assert change["proposed_score"] > change["stored_score"] == old
-    assert change["old_hydrogenated_flag"] is True
-    assert change["proposed_hydrogenated_flag"] is False
     assert hashlib.sha256(db.read_bytes()).hexdigest() == before
-    assert score_product(p).score == old
+    assert score_product(p).score == old + 1
 
 
 def test_preview_does_not_create_a_missing_database(tmp_path):

@@ -23,19 +23,14 @@ def preview(db: Path) -> dict:
             scanned += 1
             product = Product.model_validate_json(data)
             current = score_product(product)
-            corrected = score_product(product, corrected_hydrogenation=True)
-            old_flag = any(f.key == "hydrogenated_fat" for f in current.processing)
-            new_flag = any(f.key == "hydrogenated_fat" for f in corrected.processing)
-            if stored != corrected.score or old_flag != new_flag:
+            if stored != current.score:
                 changes.append({"barcode": barcode, "name": product.name, "quantity": product.quantity,
                                 "stored_score": stored, "current_default_score": current.score,
-                                "proposed_score": corrected.score, "current_verdict": current.verdict.value,
-                                "proposed_verdict": corrected.verdict.value,
-                                "old_hydrogenated_flag": old_flag, "proposed_hydrogenated_flag": new_flag})
+                                "proposed_score": current.score, "proposed_verdict": current.verdict.value})
     return {"products_scanned": scanned, "current_method_version": METHOD_VERSION,
-            "corrected_rule_default_enabled": False, "catalogue_updated": False,
+            "corrected_rule_default_enabled": True, "catalogue_updated": False,
             "affected_products": changes,
-            "approval_required": "Activate corrected parser, align scoring method and stored scores, then refresh snapshot."}
+            "approval_required": "Review numerical changes before applying stored ratings and refreshing the snapshot."}
 
 
 def main() -> None:

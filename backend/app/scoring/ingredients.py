@@ -27,7 +27,6 @@ ADDED_SUGARS = (
 )
 NOT_SUGAR = ("sugar free", "sugar-free", "no added sugar")
 PALM = ("palm oil", "palmolein", "palm kernel", "palm fat", "palm olein")
-HYDROGENATED = ("hydrogenated", "vanaspati")
 # Negation applies to the named term, not to a whole list or a later ingredient.
 _NEGATED_HYDROGENATION = re.compile(
     r"\b(?:non[\s-]*|un)hydrogenated\b|\bnon[\s-]*vanaspati\b|"
@@ -118,10 +117,7 @@ class IngredientSignals:
     sweeteners: bool = False
 
 
-def analyse(
-    ingredients_text: str | None, additive_codes: list[str], *, corrected_hydrogenation: bool = False,
-) -> IngredientSignals:
-    """The corrected matcher is preview-only until catalogue/version alignment is approved."""
+def analyse(ingredients_text: str | None, additive_codes: list[str]) -> IngredientSignals:
     items = split_ingredients(ingredients_text)
     signals = IngredientSignals(items=items)
     if items:
@@ -132,10 +128,7 @@ def analyse(
         signals.added_sugar_any = any(_is_added_sugar(i) for i in items)
         joined = " | ".join(items)
         signals.palm_oil = _has_any(joined, PALM) or bool(_PALM_RE.search(joined))
-        signals.hydrogenated_fat = (
-            any(has_hydrogenated_fat(item) for item in items) if corrected_hydrogenation
-            else _has_any(joined, HYDROGENATED)
-        )
+        signals.hydrogenated_fat = any(has_hydrogenated_fat(item) for item in items)
         signals.sweeteners = _has_any(joined, SWEETENER_WORDS)
     bases = {c.split("(")[0] for c in additive_codes}
     if bases & SWEETENER_CODES:

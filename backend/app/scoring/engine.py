@@ -22,7 +22,7 @@ from . import additives as additive_db
 from . import thresholds as T
 from .ingredients import IngredientSignals, analyse
 
-METHOD_VERSION = "0.2-draft"
+METHOD_VERSION = "0.2.1-draft"
 
 CORE_NUTRIENTS = ("energy_kcal", "sugars_g", "saturated_fat_g", "sodium_mg")
 
@@ -273,9 +273,7 @@ def _missing_reason(missing: list[str]) -> str:
     return f"This label is missing {listed}, so there is too little to score reliably."
 
 
-def score_product(product: Product, *, corrected_hydrogenation: bool = False) -> ScoreResult:
-    # Opt-in is for read-only impact review, never an HTTP parameter. Activation
-    # requires approval to align the stored catalogue and scoring-method version.
+def score_product(product: Product) -> ScoreResult:
     product = sanitise_product(product)
     kind = _kind(product)
     n = product.nutriments
@@ -283,7 +281,7 @@ def score_product(product: Product, *, corrected_hydrogenation: bool = False) ->
 
     codes = additive_db.merge_codes(product.additives, additive_db.extract_codes(product.ingredients_text))
     additive_facts = [additive_db.describe(c) for c in codes]
-    signals = analyse(product.ingredients_text, codes, corrected_hydrogenation=corrected_hydrogenation)
+    signals = analyse(product.ingredients_text, codes)
     flags = _processing(signals)
     facts = _nutrient_facts(product, kind)
 

@@ -64,7 +64,7 @@ def test_hydrogenated_fat():
 ])
 def test_hydrogenated_term_negation_and_boundaries(text):
     assert not has_hydrogenated_fat(text)
-    assert not analyse(text, [], corrected_hydrogenation=True).hydrogenated_fat
+    assert not analyse(text, []).hydrogenated_fat
 
 
 @pytest.mark.parametrize("text", [
@@ -74,10 +74,9 @@ def test_hydrogenated_term_negation_and_boundaries(text):
     "edible oil (hydrogenated)",
 ])
 def test_positive_term_is_not_hidden_by_another_ingredient_negation(text):
-    assert analyse(text, [], corrected_hydrogenation=True).hydrogenated_fat
-
-
-def test_correction_activation_remains_approval_gated():
-    text = "Non-hydrogenated oil, sugar"
     assert analyse(text, []).hydrogenated_fat
-    assert not analyse(text, [], corrected_hydrogenation=True).hydrogenated_fat
+
+
+def test_approved_correction_is_active_by_default():
+    text = "Non-hydrogenated oil, sugar"
+    assert not analyse(text, []).hydrogenated_fat
