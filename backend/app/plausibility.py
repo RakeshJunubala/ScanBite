@@ -194,4 +194,22 @@ def sanitise(n: Nutriments, *, is_drink: bool = False) -> tuple[Nutriments, Resu
 def sanitise_product(product: Product) -> Product:
     """Use the storage policy for response and scoring paths too; never invent values."""
     clean, result = sanitise(product.nutriments, is_drink=product.is_drink)
-    return product.model_copy(update={"nutriments": clean}) if not result.ok else product
+    return apply_sanitisation(product, clean, result)
+
+
+def apply_sanitisation(product: Product, clean: Nutriments, result: Result) -> Product:
+    if result.ok:
+        return product
+    cleaned = product.model_copy(update={"nutriments": clean})
+    cleaned._core_flags = product._core_flags.copy()
+    for problem in result.problems:
+        for key in problem.fields:
+            if key in CORE:
+                if problem.rule == "core_value_rejected":
+                    cleaned._core_flags[key] = "withheld"
+                elif problem.rule in {"negative", "non_finite", "above_100g",
+                                      "energy_above_pure_fat", "sodium_above_pure_salt"}:
+                    cleaned._core_flags[key] = "invalid"
+                else:
+                    cleaned._core_flags[key] = "contradictory"
+    return cleaned

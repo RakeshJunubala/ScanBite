@@ -7,6 +7,7 @@ methods; nothing else in the app talks to the database directly.
 
 from __future__ import annotations
 
+import json
 import logging
 import sqlite3
 import threading
@@ -15,7 +16,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from .models import DataStatus, Product
-from .plausibility import sanitise
+from .plausibility import apply_sanitisation, sanitise
 from .scoring import METHOD_VERSION, score_product
 from .sources.off import category_from_tags, normalise_category
 
@@ -64,6 +65,20 @@ CREATE INDEX IF NOT EXISTS idx_submissions_barcode ON submissions (barcode);
 _TRUST = {DataStatus.verified: 3, DataStatus.provisional: 2, DataStatus.community: 1, DataStatus.sample: 0}
 
 
+def _encode(product: Product) -> str:
+    if not product._core_flags:
+        return product.model_dump_json()
+    return json.dumps({**json.loads(product.model_dump_json()), "_core_flags": product._core_flags})
+
+
+def _decode(row: sqlite3.Row) -> Product:
+    data = json.loads(row["data"])
+    product = Product.model_validate(data)
+    product._core_flags = data.get("_core_flags", {})
+    product._source_version = row["source_version"]
+    return product
+
+
 class ProductRepository:
     def __init__(self, path: str):
         self._path = path
@@ -110,8 +125,8 @@ class ProductRepository:
 
     def get(self, barcode: str) -> Product | None:
         with self._tx() as cur:
-            row = cur.execute("SELECT data FROM products WHERE barcode = ?", (barcode,)).fetchone()
-        return Product.model_validate_json(row["data"]) if row else None
+            row = cur.execute("SELECT data, source_version FROM products WHERE barcode = ?", (barcode,)).fetchone()
+        return _decode(row) if row else None
 
     def upsert(self, product: Product, source_version: str | None = None) -> bool:
         """Save a product. Returns False if a more trusted record already exists.
@@ -128,7 +143,7 @@ class ProductRepository:
         clean, checked = sanitise(product.nutriments, is_drink=product.is_drink)
         if not checked.ok:
             logger.warning("Dropped implausible values for %s: %s", product.barcode, checked.summary())
-            product = product.model_copy(update={"nutriments": clean})
+            product = apply_sanitisation(product, clean, checked)
 
         score = score_product(product).score
         with self._tx() as cur:
@@ -154,7 +169,7 @@ class ProductRepository:
                     score,
                     METHOD_VERSION,
                     source_version,
-                    product.model_dump_json(),
+                    _encode(product),
                 ),
             )
         return True
@@ -177,15 +192,15 @@ class ProductRepository:
         ranked in one category and shown in another.
         """
         with self._tx() as cur:
-            rows = cur.execute("SELECT barcode, category, data FROM products").fetchall()
+            rows = cur.execute("SELECT barcode, category, data, source_version FROM products").fetchall()
 
         updates = []
         for row in rows:
-            product = Product.model_validate_json(row["data"])
+            product = _decode(row)
             new = category_from_tags(product.category_tags) if product.category_tags else normalise_category(row["category"])
             if new == row["category"]:
                 continue
-            updates.append((new, product.model_copy(update={"category": new}).model_dump_json(), row["barcode"]))
+            updates.append((new, _encode(product.model_copy(update={"category": new})), row["barcode"]))
 
         if updates:
             with self._tx() as cur:
@@ -284,14 +299,14 @@ class ProductRepository:
         with self._tx() as cur:
             rows = cur.execute(
                 """
-                SELECT data FROM products
+                SELECT data, source_version FROM products
                 WHERE category = ? AND score > ? AND barcode != ?
                   AND (status = 'sample') = ?
                 ORDER BY score DESC, name ASC LIMIT ?
                 """,
                 (category, better_than, exclude, sample_only, limit),
             ).fetchall()
-        return [Product.model_validate_json(r["data"]) for r in rows]
+        return [_decode(r) for r in rows]
 
     def search(self, query: str, limit: int = 20, *, sample_only: bool = False) -> list[Product]:
         """Search one catalogue only; sample_only is for the offline demo exporter."""
@@ -299,11 +314,11 @@ class ProductRepository:
         with self._tx() as cur:
             rows = cur.execute(
                 """
-                SELECT data FROM products
+                SELECT data, source_version FROM products
                 WHERE (lower(name) LIKE ? OR lower(coalesce(brand, '')) LIKE ?)
                   AND (status = 'sample') = ?
                 ORDER BY score DESC LIMIT ?
                 """,
                 (like, like, sample_only, limit),
             ).fetchall()
-        return [Product.model_validate_json(r["data"]) for r in rows]
+        return [_decode(r) for r in rows]

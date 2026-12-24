@@ -149,7 +149,7 @@ def create_app(settings: Settings | None = None, service: ProductService | None 
             label_photo_url=submission.label_photo_url,
         )
         logger.info("Product %s submitted as provisional (overwrite=%s)", code, overwrite)
-        return ProductResult(product=product, score=score_product(product))
+        return svc().result(product)
 
     @app.get("/v1/additives/{code}", response_model=AdditiveFact)
     def additive(code: str) -> AdditiveFact:

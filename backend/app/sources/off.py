@@ -235,7 +235,7 @@ def map_off_product(barcode: str, raw: dict[str, Any]) -> Product:
                 out.append(word)
         return out
 
-    return Product(
+    product = Product(
         barcode=barcode,
         name=name.strip(),
         brand=brand,
@@ -263,6 +263,18 @@ def map_off_product(barcode: str, raw: dict[str, Any]) -> Product:
         image_url=raw.get("image_front_url") or None,
         status=DataStatus.community,
     )
+
+    # Legacy scoring sees malformed numbers as gaps. Keep that behaviour while
+    # distinguishing a failed conversion from an absent field for the pilot.
+    for field, keys in {
+        "energy_kcal": ("energy-kcal_100g", "energy_100g"),
+        "sugars_g": ("sugars_100g",),
+        "saturated_fat_g": ("saturated-fat_100g",),
+        "sodium_mg": ("sodium_100g", "salt_100g"),
+    }.items():
+        if getattr(product.nutriments, field) is None and any(nutr.get(k) not in (None, "") for k in keys):
+            product._core_flags[field] = "invalid"
+    return product
 
 
 class SourceUnavailable(Exception):

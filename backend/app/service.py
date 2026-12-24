@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .evidence import assess
 from .models import CategoryRank, DataStatus, Product, ProductResult, ScoreResult
 from .plausibility import sanitise_product
 from .repository import ProductRepository
@@ -49,9 +50,14 @@ class ProductService:
                 product = self.repo.get(barcode)  # respond with the stored, sanitised record
         if product is None:
             return None
+        return self.result(product, ranked=True)
+
+    def result(self, product: Product, *, ranked: bool = False) -> ProductResult:
         product = sanitise_product(product)
         score = score_product(product)
-        return ProductResult(product=product, score=score, rank=self.rank(product, score))
+        evidence, assessment = assess(product, score)
+        return ProductResult(product=product, score=score, rank=self.rank(product, score) if ranked else None,
+                             evidence=evidence, assessment=assessment)
 
     def rank(self, product: Product, score: ScoreResult) -> CategoryRank | None:
         """Where this product stands among its category, or None if we cannot say.
@@ -88,8 +94,7 @@ class ProductService:
             current.product.category, current.score.score, exclude=barcode, limit=limit,
             sample_only=current.product.status is DataStatus.sample,
         )
-        return [ProductResult(product=p, score=score_product(p)) for p in map(sanitise_product, better)]
+        return [self.result(p) for p in better]
 
     def search(self, query: str, limit: int = 20) -> list[ProductResult]:
-        return [ProductResult(product=p, score=score_product(p))
-                for p in map(sanitise_product, self.repo.search(query, limit))]
+        return [self.result(p) for p in self.repo.search(query, limit)]

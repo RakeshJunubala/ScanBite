@@ -9,7 +9,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PrivateAttr
 
 
 class DataStatus(str, Enum):
@@ -34,7 +34,14 @@ class Nutriments(BaseModel):
     fruit_veg_nuts_pct: float | None = None
 
 
+CoreState = Literal["available", "zero", "missing", "invalid", "contradictory", "withheld"]
+
+
 class Product(BaseModel):
+    # Internal cache metadata. Never accepted as client claims or included in product JSON.
+    _core_flags: dict[str, CoreState] = PrivateAttr(default_factory=dict)
+    _source_version: str | None = PrivateAttr(default=None)
+
     barcode: str
     name: str
     brand: str | None = None
@@ -130,12 +137,46 @@ class CategoryRank(BaseModel):
     total: int  # how many scored products the category holds, including this one
 
 
+class Evidence(BaseModel):
+    schema_version: Literal["1.0.0"] = "1.0.0"
+    nutrition_rating: Literal["calculated", "unrated"]
+    core: dict[str, CoreState]
+    missing_core: list[str]
+    ingredient_text: Literal["available", "missing"]
+    exhaustive_ingredients: Literal["unknown"] = "unknown"
+    unknown_additive_codes: list[str]
+    unresolved_additive_origins: list[str]
+    inferred_animal_additives: list[str]
+    source_labels: list[str] | None
+    vegetarian_claim: Literal["claimed", "unknown"]
+    allergen_evidence: Literal["reported", "unknown"]
+    reported_allergens: list[str] | None
+    reported_traces: list[str] | None
+    provenance: DataStatus
+    source_version: str | None
+    human_verification: Literal["record_marked_verified", "unknown"]
+    independent_packaging_evidence: Literal["unknown"] = "unknown"
+    freshness: Literal["unknown"] = "unknown"
+
+
+Eligibility = Literal["unknown", "partial_nutrition", "provisional_nutrition", "eligible"]
+
+
+class Assessment(BaseModel):
+    mode: Literal["shadow"] = "shadow"
+    policy_version: Literal["pilot-1"] = "pilot-1"
+    state: Eligibility
+    composite_eligible: bool
+
+
 class ProductResult(BaseModel):
     """What the app receives after a scan."""
 
     product: Product
     score: ScoreResult
     rank: CategoryRank | None = None
+    evidence: Evidence | None = None
+    assessment: Assessment | None = None
 
 
 class ProductSubmission(BaseModel):
