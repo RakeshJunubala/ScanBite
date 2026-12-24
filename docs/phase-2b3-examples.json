@@ -1,0 +1,375 @@
+{
+  "8906131685029": {
+    "api": {
+      "barcode": "8906131685029",
+      "name": "Slurrp Farm Milky Choco Chip Cookies",
+      "score": 49,
+      "verdict": "limit",
+      "schema_version": "1.1.0",
+      "core": {
+        "energy_kcal": "available",
+        "sugars_g": "available",
+        "saturated_fat_g": "available",
+        "sodium_mg": "available"
+      },
+      "ingredient_text": "available",
+      "original_retrieved_at": "2026-10-21T13:52:24.032720Z",
+      "latest_retrieved_at": "2026-10-21T13:52:24.032720Z",
+      "label_reviewed_at": null,
+      "next_review_at": "2027-04-19T13:52:24.032720Z",
+      "conflicts": [],
+      "assessment": {
+        "mode": "shadow",
+        "policy_version": "pilot-1",
+        "state": "eligible",
+        "composite_eligible": true
+      }
+    },
+    "mobile": {
+      "explanation": "High in sugar.",
+      "nutrition": "All 4 core nutrients available",
+      "ingredients": "Ingredient text available",
+      "source": "Manufacturer",
+      "verification": "Independent verification unknown",
+      "details": [
+        "Ingredient list completeness unknown.",
+        "Vegetarian status unknown. Check the pack.",
+        "Reported allergens · milk, wheat",
+        "May contain tree nuts",
+        "Manufacturer · unreviewed — barcode, product name, brand, category, nutrition, ingredients, allergens, traces, images",
+        "Original retrieval · 21 Oct 2026",
+        "Latest retrieval · 21 Oct 2026",
+        "Packaging review · Unknown",
+        "Next data review · 19 Apr 2027",
+        "Data review scheduled",
+        "Data reviews do not indicate product expiry.",
+        "Completeness does not establish safety or validate the draft rating."
+      ],
+      "warning": "",
+      "review": "Development review · pilot-1 · Eligible (shadow only, score unchanged)"
+    }
+  },
+  "8901063338593": {
+    "api": {
+      "barcode": "8901063338593",
+      "name": "100% Whole Wheat Brown Bread",
+      "score": 91,
+      "verdict": "great",
+      "schema_version": "1.1.0",
+      "core": {
+        "energy_kcal": "available",
+        "sugars_g": "available",
+        "saturated_fat_g": "available",
+        "sodium_mg": "available"
+      },
+      "ingredient_text": "missing",
+      "original_retrieved_at": null,
+      "latest_retrieved_at": null,
+      "label_reviewed_at": null,
+      "next_review_at": null,
+      "conflicts": [],
+      "assessment": {
+        "mode": "shadow",
+        "policy_version": "pilot-1",
+        "state": "provisional_nutrition",
+        "composite_eligible": false
+      }
+    },
+    "mobile": {
+      "explanation": "Ingredient text is missing. Check the pack for the full list.",
+      "nutrition": "All 4 core nutrients available",
+      "ingredients": "Ingredient text missing",
+      "source": "Open Food Facts community",
+      "verification": "Independent verification unknown",
+      "details": [
+        "Ingredient list completeness unknown.",
+        "Vegetarian status unknown. Check the pack.",
+        "Allergen information unknown. Check the pack.",
+        "Original retrieval · Unknown",
+        "Latest retrieval · Unknown",
+        "Packaging review · Unknown",
+        "Next data review · Unknown",
+        "Data freshness unknown.",
+        "Data reviews do not indicate product expiry.",
+        "Completeness does not establish safety or validate the draft rating."
+      ],
+      "warning": "",
+      "review": "Development review · pilot-1 · Provisional nutrition (shadow only, score unchanged)"
+    }
+  },
+  "8901030872693": {
+    "api": {
+      "barcode": "8901030872693",
+      "name": "Real mayonnaise",
+      "score": 92,
+      "verdict": "great",
+      "schema_version": "1.1.0",
+      "core": {
+        "energy_kcal": "available",
+        "sugars_g": "missing",
+        "saturated_fat_g": "available",
+        "sodium_mg": "available"
+      },
+      "ingredient_text": "available",
+      "original_retrieved_at": null,
+      "latest_retrieved_at": null,
+      "label_reviewed_at": null,
+      "next_review_at": null,
+      "conflicts": [],
+      "assessment": {
+        "mode": "shadow",
+        "policy_version": "pilot-1",
+        "state": "partial_nutrition",
+        "composite_eligible": false
+      }
+    },
+    "mobile": {
+      "explanation": "Based on partial nutrition information.",
+      "nutrition": "Missing or unusable · sugars",
+      "ingredients": "Ingredient text available",
+      "source": "Open Food Facts community",
+      "verification": "Independent verification unknown",
+      "details": [
+        "Ingredient list completeness unknown.",
+        "Vegetarian status unknown. Check the pack.",
+        "Reported allergens · soy",
+        "May contain soy",
+        "Unrecognised additive codes · 385",
+        "Additive origin unknown · 385",
+        "Original retrieval · Unknown",
+        "Latest retrieval · Unknown",
+        "Packaging review · Unknown",
+        "Next data review · Unknown",
+        "Data freshness unknown.",
+        "Data reviews do not indicate product expiry.",
+        "Completeness does not establish safety or validate the draft rating."
+      ],
+      "warning": "",
+      "review": "Development review · pilot-1 · Partial nutrition (shadow only, score unchanged)"
+    }
+  },
+  "0020357122682": {
+    "api": {
+      "barcode": "0020357122682",
+      "name": "Milk",
+      "score": null,
+      "verdict": "unknown",
+      "schema_version": "1.1.0",
+      "core": {
+        "energy_kcal": "missing",
+        "sugars_g": "missing",
+        "saturated_fat_g": "missing",
+        "sodium_mg": "missing"
+      },
+      "ingredient_text": "missing",
+      "original_retrieved_at": null,
+      "latest_retrieved_at": null,
+      "label_reviewed_at": null,
+      "next_review_at": null,
+      "conflicts": [],
+      "assessment": {
+        "mode": "shadow",
+        "policy_version": "pilot-1",
+        "state": "unknown",
+        "composite_eligible": false
+      }
+    },
+    "mobile": {
+      "explanation": "Too little usable nutrition information to rate this product.",
+      "nutrition": "Missing or unusable · energy, sugars, saturated fat, sodium",
+      "ingredients": "Ingredient text missing",
+      "source": "Open Food Facts community",
+      "verification": "Independent verification unknown",
+      "details": [
+        "Ingredient list completeness unknown.",
+        "Vegetarian status unknown. Check the pack.",
+        "Allergen information unknown. Check the pack.",
+        "Original retrieval · Unknown",
+        "Latest retrieval · Unknown",
+        "Packaging review · Unknown",
+        "Next data review · Unknown",
+        "Data freshness unknown.",
+        "Data reviews do not indicate product expiry.",
+        "Completeness does not establish safety or validate the draft rating."
+      ],
+      "warning": "",
+      "review": "Development review · pilot-1 · Unknown (shadow only, score unchanged)"
+    }
+  },
+  "0070970474088": {
+    "api": {
+      "barcode": "0070970474088",
+      "name": "Chewy spicy candies",
+      "score": 16,
+      "verdict": "avoid",
+      "schema_version": "1.1.0",
+      "core": {
+        "energy_kcal": "available",
+        "sugars_g": "available",
+        "saturated_fat_g": "zero",
+        "sodium_mg": "available"
+      },
+      "ingredient_text": "available",
+      "original_retrieved_at": null,
+      "latest_retrieved_at": null,
+      "label_reviewed_at": null,
+      "next_review_at": null,
+      "conflicts": [],
+      "assessment": {
+        "mode": "shadow",
+        "policy_version": "pilot-1",
+        "state": "eligible",
+        "composite_eligible": true
+      }
+    },
+    "mobile": {
+      "explanation": "High in sugar. 3 additives to watch.",
+      "nutrition": "All 4 core nutrients available",
+      "ingredients": "Ingredient text available",
+      "source": "Open Food Facts community",
+      "verification": "Independent verification unknown",
+      "details": [
+        "Ingredient list completeness unknown.",
+        "Vegetarian status unknown. Check the pack.",
+        "Allergen information unknown. Check the pack.",
+        "Unrecognised additive codes · 1400, 297",
+        "Additive origin unknown · 1400, 297",
+        "Original retrieval · Unknown",
+        "Latest retrieval · Unknown",
+        "Packaging review · Unknown",
+        "Next data review · Unknown",
+        "Data freshness unknown.",
+        "Data reviews do not indicate product expiry.",
+        "Completeness does not establish safety or validate the draft rating."
+      ],
+      "warning": "",
+      "review": "Development review · pilot-1 · Eligible (shadow only, score unchanged)"
+    }
+  },
+  "legacy1": {
+    "api": {
+      "barcode": "8906131685029",
+      "name": "Slurrp Farm Milky Choco Chip Cookies",
+      "score": 49,
+      "verdict": "limit",
+      "schema_version": "1.0.0",
+      "core": {
+        "energy_kcal": "available",
+        "sugars_g": "available",
+        "saturated_fat_g": "available",
+        "sodium_mg": "available"
+      },
+      "ingredient_text": "available",
+      "assessment": {
+        "mode": "shadow",
+        "policy_version": "pilot-1",
+        "state": "eligible",
+        "composite_eligible": true
+      }
+    },
+    "mobile": {
+      "explanation": "High in sugar.",
+      "nutrition": "All 4 core nutrients available",
+      "ingredients": "Ingredient text available",
+      "source": "Provisional record",
+      "verification": "Independent verification unknown",
+      "details": [
+        "Ingredient list completeness unknown.",
+        "Vegetarian status unknown. Check the pack.",
+        "Reported allergens · milk, wheat",
+        "May contain tree nuts",
+        "Original retrieval · Unknown",
+        "Latest retrieval · Unknown",
+        "Packaging review · Unknown",
+        "Next data review · Unknown",
+        "Data freshness unknown.",
+        "Data reviews do not indicate product expiry.",
+        "Completeness does not establish safety or validate the draft rating."
+      ],
+      "warning": "",
+      "review": "Development review · pilot-1 · Eligible (shadow only, score unchanged)"
+    }
+  },
+  "legacy0": {
+    "api": {
+      "barcode": "8906131685029",
+      "name": "Slurrp Farm Milky Choco Chip Cookies",
+      "score": 49,
+      "verdict": "limit"
+    },
+    "mobile": {
+      "explanation": "High in sugar.",
+      "nutrition": "All 4 core nutrients available",
+      "ingredients": "Ingredient text available",
+      "source": "Provisional record",
+      "verification": "Independent verification unknown",
+      "details": [
+        "Ingredient list completeness unknown.",
+        "Vegetarian status unknown. Check the pack.",
+        "Reported allergens · milk, wheat",
+        "May contain tree nuts",
+        "Original retrieval · Unknown",
+        "Latest retrieval · Unknown",
+        "Packaging review · Unknown",
+        "Next data review · Unknown",
+        "Data freshness unknown.",
+        "Data reviews do not indicate product expiry.",
+        "Completeness does not establish safety or validate the draft rating."
+      ],
+      "warning": "",
+      "review": ""
+    }
+  },
+  "conflict": {
+    "api": {
+      "barcode": "8900000000012",
+      "name": "Synthetic conflict fixture",
+      "score": null,
+      "verdict": "unknown",
+      "schema_version": "1.1.0",
+      "core": {
+        "energy_kcal": "missing",
+        "sugars_g": "missing",
+        "saturated_fat_g": "missing",
+        "sodium_mg": "missing"
+      },
+      "ingredient_text": "missing",
+      "original_retrieved_at": null,
+      "latest_retrieved_at": null,
+      "label_reviewed_at": null,
+      "next_review_at": null,
+      "conflicts": [
+        "ingredients"
+      ],
+      "assessment": {
+        "mode": "shadow",
+        "policy_version": "pilot-1",
+        "state": "unknown",
+        "composite_eligible": false
+      }
+    },
+    "mobile": {
+      "explanation": "Too little usable nutrition information to rate this product.",
+      "nutrition": "Missing or unusable · energy, sugars, saturated fat, sodium",
+      "ingredients": "Ingredient text missing",
+      "source": "Open Food Facts, Manufacturer",
+      "verification": "Independent verification unknown",
+      "details": [
+        "Ingredient list completeness unknown.",
+        "Vegetarian status unknown. Check the pack.",
+        "Allergen information unknown. Check the pack.",
+        "Open Food Facts · unreviewed — ingredients",
+        "Manufacturer · unreviewed — ingredients",
+        "Original retrieval · Unknown",
+        "Latest retrieval · Unknown",
+        "Packaging review · Unknown",
+        "Next data review · Unknown",
+        "Data needs review",
+        "Data reviews do not indicate product expiry.",
+        "Completeness does not establish safety or validate the draft rating."
+      ],
+      "warning": "Sources disagree on ingredients. Check the pack.",
+      "review": "Development review · pilot-1 · Unknown (shadow only, score unchanged)"
+    }
+  }
+}
