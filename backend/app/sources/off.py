@@ -302,6 +302,9 @@ class OpenFoodFactsClient:
         self._base = base_url.rstrip("/")
         self._client = client or httpx.Client(timeout=timeout_s, headers={"User-Agent": user_agent})
 
+    def product_url(self, barcode: str) -> str:
+        return f"{self._base}/api/v2/product/{barcode}"
+
     def fetch(self, barcode: str) -> Product | None:
         """The product, or None when OFF genuinely has no record of this barcode.
 
@@ -309,7 +312,7 @@ class OpenFoodFactsClient:
         timeout, transport error, rate limit, server error, unusable body.
         """
         try:
-            response = self._client.get(f"{self._base}/api/v2/product/{barcode}", params={"fields": FIELDS})
+            response = self._client.get(self.product_url(barcode), params={"fields": FIELDS})
         except httpx.HTTPError as err:
             raise SourceUnavailable(f"{type(err).__name__}: {err}") from err
         # OFF answers a genuine miss two ways: 404, or 200 with status 0.

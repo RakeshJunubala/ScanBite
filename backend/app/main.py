@@ -41,7 +41,7 @@ def build_service(settings: Settings, source=None) -> ProductService:
         logger.info("Renormalised the category on %d product(s)", recategorised)
     if source is None and settings.off_enabled:
         source = OpenFoodFactsClient(settings.off_base_url, settings.off_user_agent, settings.off_timeout_s)
-    return ProductService(repo, source)
+    return ProductService(repo, source, review_days=settings.review_days)
 
 
 def create_app(settings: Settings | None = None, service: ProductService | None = None) -> FastAPI:
@@ -137,7 +137,7 @@ def create_app(settings: Settings | None = None, service: ProductService | None 
         if existing is not None and not overwrite:
             raise HTTPException(status_code=409, detail="already_exists")
 
-        if not svc().repo.upsert(product):
+        if not svc().repo.upsert(product, observation_source="submission"):
             # A verified record outranks provisional and is never displaced.
             raise HTTPException(status_code=409, detail="more_trusted_record_exists")
 

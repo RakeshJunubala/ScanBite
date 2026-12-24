@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from .evidence import assess
+from .history import SCHEMA, project
 from .models import CategoryRank, DataStatus, Product, ProductResult, ScoreResult
 from .plausibility import sanitise_product
 from .repository import ProductRepository
 from .scoring import score_product
-from .sources.off import ProductSource
+from .sources.off import OpenFoodFactsClient, ProductSource
 
 # Below this many scored products, a percentile is noise wearing a number.
 MIN_CATEGORY_FOR_RANK = 8
@@ -31,7 +32,10 @@ def is_valid_barcode(code: str) -> bool:
 
 
 class ProductService:
-    def __init__(self, repo: ProductRepository, source: ProductSource | None = None):
+    def __init__(self, repo: ProductRepository, source: ProductSource | None = None, *, review_days: int = 180):
+        if review_days < 1:
+            raise ValueError("Review interval must be positive")
+        self.review_days = review_days
         self.repo = repo
         self.source = source
 
@@ -46,7 +50,10 @@ class ProductService:
         if product is None and self.source is not None:
             product = self.source.fetch(barcode)
             if product is not None:
-                self.repo.upsert(product)  # cache so we don't ask OFF again
+                if isinstance(self.source, OpenFoodFactsClient):
+                    self.repo.upsert(product, observation_source="off", source_url=self.source.product_url(barcode))
+                else:
+                    self.repo.upsert(product)
                 product = self.repo.get(barcode)  # respond with the stored, sanitised record
         if product is None:
             return None
@@ -56,6 +63,11 @@ class ProductService:
         product = sanitise_product(product)
         score = score_product(product)
         evidence, assessment = assess(product, score)
+        history = self.repo.history(product.barcode)
+        if history is not None:
+            evidence.schema_version = SCHEMA
+            evidence.history = project(history, self.review_days)
+            evidence.freshness = evidence.history.freshness
         return ProductResult(product=product, score=score, rank=self.rank(product, score) if ranked else None,
                              evidence=evidence, assessment=assessment)
 

@@ -11,6 +11,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, PrivateAttr
 
+from .history import Freshness, History
+
 
 class DataStatus(str, Enum):
     """Where a product record came from and how far to trust it."""
@@ -138,7 +140,8 @@ class CategoryRank(BaseModel):
 
 
 class Evidence(BaseModel):
-    schema_version: Literal["1.0.0"] = "1.0.0"
+    schema_version: Literal["1.0.0", "1.1.0"] = "1.0.0"
+    history: History | None = None
     nutrition_rating: Literal["calculated", "unrated"]
     core: dict[str, CoreState]
     missing_core: list[str]
@@ -156,7 +159,7 @@ class Evidence(BaseModel):
     source_version: str | None
     human_verification: Literal["record_marked_verified", "unknown"]
     independent_packaging_evidence: Literal["unknown"] = "unknown"
-    freshness: Literal["unknown"] = "unknown"
+    freshness: Freshness = "unknown"
 
 
 Eligibility = Literal["unknown", "partial_nutrition", "provisional_nutrition", "eligible"]

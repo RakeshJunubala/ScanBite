@@ -13,8 +13,12 @@ import sqlite3
 import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
+from datetime import UTC, datetime
 from pathlib import Path
+from typing import Literal
+from uuid import uuid4
 
+from . import history
 from .models import DataStatus, Product
 from .plausibility import apply_sanitisation, sanitise
 from .scoring import METHOD_VERSION, score_product
@@ -128,7 +132,19 @@ class ProductRepository:
             row = cur.execute("SELECT data, source_version FROM products WHERE barcode = ?", (barcode,)).fetchone()
         return _decode(row) if row else None
 
-    def upsert(self, product: Product, source_version: str | None = None) -> bool:
+    def history(self, barcode: str) -> list[history.Event] | None:
+        with self._tx() as cur:
+            if history.installed(cur.connection):
+                return history.events(cur.connection, barcode)
+        return None
+
+    def record_event(self, event: history.Event) -> None:
+        with self._tx() as cur:
+            cur.execute("BEGIN IMMEDIATE")
+            history.append(cur.connection, event)
+
+    def upsert(self, product: Product, source_version: str | None = None, *,
+               observation_source: Literal["off", "submission"] | None = None, source_url: str | None = None) -> bool:
         """Save a product. Returns False if a more trusted record already exists.
 
         Impossible nutrient values are dropped on the way in. This is the one
@@ -172,7 +188,30 @@ class ProductRepository:
                     _encode(product),
                 ),
             )
+            if history.installed(cur.connection):
+                # Preserve a legacy OFF snapshot before its first explicit replacement.
+                # Its import marker is neither a source revision nor a retrieval date.
+                if existing and existing._source_version == "off-api-v2" and not history.events(
+                    cur.connection, product.barcode
+                ):
+                    self._observe(cur.connection, existing, "off", None, None, "legacy:off-api-v2")
+                if observation_source:
+                    retrieved = datetime.now(UTC) if observation_source == "off" else None
+                    self._observe(cur.connection, product, observation_source, source_url, retrieved, str(uuid4()),
+                                  initial=existing is None and retrieved is not None)
         return True
+
+    @staticmethod
+    def _observe(db, product, source, url, retrieved, reference, *, initial=False):
+        values = history.fields(product.model_dump())
+        if source == "off" and product.name == "Unnamed product":
+            values.pop("identity", None)
+        for scope, value in values.items():
+            history.append(db, history.Event(
+                barcode=product.barcode, event_type="observation", scope=scope, payload=value,
+                source_type=source, source_url=url, retrieved_at=retrieved, evidence_ref=reference,
+                initial_retrieval=initial,
+            ))
 
     def renormalise_categories(self) -> int:
         """Bring stored categories in line with the current mapping. Returns how many changed.
