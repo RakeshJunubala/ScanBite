@@ -8,6 +8,7 @@ import { Logo } from '../components/Logo';
 import { ScorePill } from '../components/Score';
 import { Tag, TextButton } from '../components/ui';
 import { APP_NAME, DEMO_BARCODE, DEMO_MODE } from '../config';
+import { demoProduct } from '../demo/demo';
 import { clearHistory, loadHistory, timeAgo, type HistoryItem } from '../history/storage';
 import type { ScreenProps } from '../navigation/types';
 import { useProfile } from '../profile/ProfileContext';
@@ -22,7 +23,10 @@ export default function HomeScreen({ navigation }: ScreenProps<'Home'>) {
 
   useFocusEffect(
     useCallback(() => {
-      loadHistory().then(setHistory).catch(() => setHistory([]));
+      // Existing history predates mode tags. Hide old fictional scans in real mode and vice versa.
+      loadHistory().then(items => setHistory(items.filter(item =>
+        Boolean(demoProduct(item.barcode)) === DEMO_MODE
+      ))).catch(() => setHistory([]));
     }, []),
   );
 

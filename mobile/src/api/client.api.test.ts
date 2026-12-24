@@ -17,7 +17,7 @@ function mockFetch(handler: Handler): string[] {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
-test('API mode: calls the server, maps 404 to NotFoundError, falls back to demo data when offline', async () => {
+test('API mode distinguishes missing and offline and never falls back to bundled products', async () => {
   const client = await import('./client');
   const config = await import('../config');
   assert.equal(config.DEMO_MODE, false);
@@ -35,12 +35,22 @@ test('API mode: calls the server, maps 404 to NotFoundError, falls back to demo 
   mockFetch(async () => {
     throw new TypeError('Network request failed');
   });
-  const demo = await client.getProduct(config.DEMO_BARCODE);
-  assert.equal(demo.product.status, 'sample');
+  await assert.rejects(client.getProduct(config.DEMO_BARCODE), client.OfflineError);
+  await assert.rejects(client.getAlternatives(config.DEMO_BARCODE), client.OfflineError);
+  await assert.rejects(client.search('cola'), client.OfflineError);
   await assert.rejects(client.getProduct('8900000000019'), client.OfflineError);
 
   mockFetch(async () => json({ detail: 'boom' }, 500));
   await assert.rejects(client.getProduct('8900000000019'), client.OfflineError);
+  await assert.rejects(client.getProduct(config.DEMO_BARCODE), client.OfflineError);
+  await assert.rejects(client.getAlternatives(config.DEMO_BARCODE), client.OfflineError);
+
+  const sample = { product: { status: 'sample' } };
+  mockFetch(async () => json(sample));
+  await assert.rejects(client.getProduct(config.DEMO_BARCODE), client.NotFoundError);
+  mockFetch(async () => json([sample, fake]));
+  assert.deepEqual(await client.getAlternatives('8900000000019'), [fake]);
+  assert.deepEqual(await client.search('bread'), [fake]);
 
   calls = mockFetch(async () => json([]));
   await client.search('dal & rice');

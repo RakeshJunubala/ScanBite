@@ -44,26 +44,19 @@ export async function getProduct(barcode: string): Promise<ProductResult> {
     if (hit) return hit;
     throw new NotFoundError(barcode);
   }
-  try {
-    return await getJson<ProductResult>(`/v1/products/${encodeURIComponent(barcode)}`);
-  } catch (err) {
-    // Demo barcodes still work when the API can't be reached.
-    const hit = err instanceof OfflineError ? demoProduct(barcode) : undefined;
-    if (hit) return hit;
-    throw err;
-  }
+  const result = await getJson<ProductResult>(`/v1/products/${encodeURIComponent(barcode)}`);
+  if (result.product.status === 'sample') throw new NotFoundError(barcode);
+  return result;
 }
 
 export async function getAlternatives(barcode: string): Promise<ProductResult[]> {
   if (DEMO_MODE) return demoAlternatives(barcode);
-  try {
-    return await getJson<ProductResult[]>(`/v1/products/${encodeURIComponent(barcode)}/alternatives`);
-  } catch {
-    return demoAlternatives(barcode);
-  }
+  const results = await getJson<ProductResult[]>(`/v1/products/${encodeURIComponent(barcode)}/alternatives`);
+  return results.filter(r => r.product.status !== 'sample');
 }
 
 export async function search(query: string): Promise<ProductResult[]> {
   if (DEMO_MODE) return demoSearch(query);
-  return getJson<ProductResult[]>(`/v1/search?q=${encodeURIComponent(query)}`);
+  const results = await getJson<ProductResult[]>(`/v1/search?q=${encodeURIComponent(query)}`);
+  return results.filter(r => r.product.status !== 'sample');
 }
