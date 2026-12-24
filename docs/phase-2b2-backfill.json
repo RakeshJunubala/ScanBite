@@ -1,0 +1,38 @@
+{
+  "populations": {
+    "community": 894,
+    "provisional": 28,
+    "sample": 8
+  },
+  "submissions": 127,
+  "events": 666,
+  "sources": {
+    "manufacturer": {
+      "products": 14,
+      "events": 123
+    },
+    "off": {
+      "products": 99,
+      "events": 446
+    },
+    "retailer": {
+      "products": 14,
+      "events": 97
+    }
+  },
+  "documented_retrieval": 127,
+  "verified_history": 0,
+  "unknown_retrieval_real": 795,
+  "scope_counts": {
+    "allergens": 65,
+    "barcode": 127,
+    "brand": 42,
+    "category": 119,
+    "identity": 42,
+    "images": 14,
+    "ingredients": 107,
+    "nutrition": 124,
+    "traces": 26
+  },
+  "original_retrieval_products": 28
+}

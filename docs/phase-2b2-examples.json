@@ -1,0 +1,405 @@
+{
+  "/v1/products/8901058000269": {
+    "evidence": {
+      "schema_version": "1.1.0",
+      "history": {
+        "observations": [
+          {
+            "scope": "barcode",
+            "source": "off",
+            "retrieved_at": "2026-10-21T08:25:01.881000Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "identity",
+            "source": "off",
+            "retrieved_at": "2026-10-21T08:25:01.881000Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "brand",
+            "source": "off",
+            "retrieved_at": "2026-10-21T08:25:01.881000Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "category",
+            "source": "off",
+            "retrieved_at": "2026-10-21T08:25:01.881000Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "nutrition",
+            "source": "off",
+            "retrieved_at": "2026-10-21T08:25:01.881000Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "ingredients",
+            "source": "off",
+            "retrieved_at": "2026-10-21T08:25:01.881000Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "allergens",
+            "source": "off",
+            "retrieved_at": "2026-10-21T08:25:01.881000Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "traces",
+            "source": "off",
+            "retrieved_at": "2026-10-21T08:25:01.881000Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          }
+        ],
+        "omitted_observations": 0,
+        "conflict_status": "none_detected",
+        "conflicts": [],
+        "conflicting_nutrients": [],
+        "original_retrieved_at": null,
+        "latest_retrieved_at": "2026-10-21T08:25:01.881000Z",
+        "label_reviewed_at": null,
+        "next_review_at": "2027-04-19T08:25:01.881000Z",
+        "schedule_basis": "source_retrieval",
+        "freshness": "scheduled",
+        "triggers": []
+      },
+      "nutrition_rating": "calculated",
+      "core": {
+        "energy_kcal": "available",
+        "sugars_g": "available",
+        "saturated_fat_g": "available",
+        "sodium_mg": "available"
+      },
+      "missing_core": [],
+      "ingredient_text": "available",
+      "exhaustive_ingredients": "unknown",
+      "unknown_additive_codes": [],
+      "unresolved_additive_origins": [
+        "635"
+      ],
+      "inferred_animal_additives": [],
+      "source_labels": null,
+      "vegetarian_claim": "unknown",
+      "allergen_evidence": "reported",
+      "reported_allergens": [
+        "wheat",
+        "gluten",
+        "peanut"
+      ],
+      "reported_traces": [
+        "milk",
+        "mustard",
+        "oats",
+        "soy"
+      ],
+      "provenance": "community",
+      "source_version": "maggi-online-pilot-20261021",
+      "human_verification": "unknown",
+      "independent_packaging_evidence": "unknown",
+      "freshness": "scheduled"
+    },
+    "assessment": {
+      "mode": "shadow",
+      "policy_version": "pilot-1",
+      "state": "eligible",
+      "composite_eligible": true
+    }
+  },
+  "/v1/products/8906131680598": {
+    "evidence": {
+      "schema_version": "1.1.0",
+      "history": {
+        "observations": [
+          {
+            "scope": "barcode",
+            "source": "manufacturer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "identity",
+            "source": "manufacturer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "brand",
+            "source": "manufacturer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "category",
+            "source": "manufacturer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "nutrition",
+            "source": "manufacturer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "ingredients",
+            "source": "manufacturer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "allergens",
+            "source": "manufacturer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "traces",
+            "source": "manufacturer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "images",
+            "source": "manufacturer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          }
+        ],
+        "omitted_observations": 0,
+        "conflict_status": "none_detected",
+        "conflicts": [],
+        "conflicting_nutrients": [],
+        "original_retrieved_at": "2026-10-21T13:52:24.032720Z",
+        "latest_retrieved_at": "2026-10-21T13:52:24.032720Z",
+        "label_reviewed_at": null,
+        "next_review_at": "2027-04-19T13:52:24.032720Z",
+        "schedule_basis": "source_retrieval",
+        "freshness": "scheduled",
+        "triggers": []
+      },
+      "nutrition_rating": "calculated",
+      "core": {
+        "energy_kcal": "available",
+        "sugars_g": "available",
+        "saturated_fat_g": "available",
+        "sodium_mg": "available"
+      },
+      "missing_core": [],
+      "ingredient_text": "available",
+      "exhaustive_ingredients": "unknown",
+      "unknown_additive_codes": [
+        "392"
+      ],
+      "unresolved_additive_origins": [
+        "392"
+      ],
+      "inferred_animal_additives": [],
+      "source_labels": null,
+      "vegetarian_claim": "unknown",
+      "allergen_evidence": "reported",
+      "reported_allergens": [
+        "wheat"
+      ],
+      "reported_traces": [
+        "tree nuts"
+      ],
+      "provenance": "provisional",
+      "source_version": "non-off-store-expansion-2-20261021",
+      "human_verification": "unknown",
+      "independent_packaging_evidence": "unknown",
+      "freshness": "scheduled"
+    },
+    "assessment": {
+      "mode": "shadow",
+      "policy_version": "pilot-1",
+      "state": "eligible",
+      "composite_eligible": true
+    }
+  },
+  "/v1/products/8901042971773": {
+    "evidence": {
+      "schema_version": "1.1.0",
+      "history": {
+        "observations": [
+          {
+            "scope": "barcode",
+            "source": "retailer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "identity",
+            "source": "retailer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "brand",
+            "source": "retailer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "category",
+            "source": "retailer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "nutrition",
+            "source": "retailer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "ingredients",
+            "source": "retailer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "allergens",
+            "source": "retailer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          },
+          {
+            "scope": "traces",
+            "source": "retailer",
+            "retrieved_at": "2026-10-21T13:52:24.032720Z",
+            "verification": "unreviewed",
+            "label_reviewed_at": null
+          }
+        ],
+        "omitted_observations": 0,
+        "conflict_status": "none_detected",
+        "conflicts": [],
+        "conflicting_nutrients": [],
+        "original_retrieved_at": "2026-10-21T13:52:24.032720Z",
+        "latest_retrieved_at": "2026-10-21T13:52:24.032720Z",
+        "label_reviewed_at": null,
+        "next_review_at": "2027-04-19T13:52:24.032720Z",
+        "schedule_basis": "source_retrieval",
+        "freshness": "scheduled",
+        "triggers": []
+      },
+      "nutrition_rating": "calculated",
+      "core": {
+        "energy_kcal": "available",
+        "sugars_g": "available",
+        "saturated_fat_g": "available",
+        "sodium_mg": "available"
+      },
+      "missing_core": [],
+      "ingredient_text": "available",
+      "exhaustive_ingredients": "unknown",
+      "unknown_additive_codes": [],
+      "unresolved_additive_origins": [],
+      "inferred_animal_additives": [],
+      "source_labels": null,
+      "vegetarian_claim": "unknown",
+      "allergen_evidence": "reported",
+      "reported_allergens": [
+        "milk",
+        "tree nuts"
+      ],
+      "reported_traces": [
+        "wheat",
+        "gluten"
+      ],
+      "provenance": "provisional",
+      "source_version": "non-off-store-expansion-2-20261021",
+      "human_verification": "unknown",
+      "independent_packaging_evidence": "unknown",
+      "freshness": "scheduled"
+    },
+    "assessment": {
+      "mode": "shadow",
+      "policy_version": "pilot-1",
+      "state": "eligible",
+      "composite_eligible": true
+    }
+  },
+  "/v1/products/0070970474088": {
+    "evidence": {
+      "schema_version": "1.1.0",
+      "history": {
+        "observations": [],
+        "omitted_observations": 0,
+        "conflict_status": "unknown",
+        "conflicts": [],
+        "conflicting_nutrients": [],
+        "original_retrieved_at": null,
+        "latest_retrieved_at": null,
+        "label_reviewed_at": null,
+        "next_review_at": null,
+        "schedule_basis": "unknown",
+        "freshness": "unknown",
+        "triggers": []
+      },
+      "nutrition_rating": "calculated",
+      "core": {
+        "energy_kcal": "available",
+        "sugars_g": "available",
+        "saturated_fat_g": "zero",
+        "sodium_mg": "available"
+      },
+      "missing_core": [],
+      "ingredient_text": "available",
+      "exhaustive_ingredients": "unknown",
+      "unknown_additive_codes": [
+        "1400",
+        "297"
+      ],
+      "unresolved_additive_origins": [
+        "1400",
+        "297"
+      ],
+      "inferred_animal_additives": [],
+      "source_labels": [
+        "no-gluten"
+      ],
+      "vegetarian_claim": "unknown",
+      "allergen_evidence": "unknown",
+      "reported_allergens": null,
+      "reported_traces": null,
+      "provenance": "community",
+      "source_version": "off-api-v2",
+      "human_verification": "unknown",
+      "independent_packaging_evidence": "unknown",
+      "freshness": "unknown"
+    },
+    "assessment": {
+      "mode": "shadow",
+      "policy_version": "pilot-1",
+      "state": "eligible",
+      "composite_eligible": true
+    }
+  }
+}
