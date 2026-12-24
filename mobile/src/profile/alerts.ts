@@ -2,7 +2,8 @@
 // leaves the device. Pure functions: no React Native imports, so they run
 // under Node for tests (npm run test:logic).
 
-import type { NutrientFact, Product, ScoreResult } from '../api/types';
+import type { NutrientFact, Product, ProductEvidence, ScoreResult } from '../api/types';
+import { additiveGaps, supported } from '../api/evidence';
 import type { Allergy, Condition, Diet, Profile } from './types';
 
 export type AlertStatus = 'warn' | 'caution' | 'ok' | 'unknown';
@@ -211,6 +212,7 @@ function conditionAlert(id: Condition, product: Product, score: ScoreResult): Al
       if (!product.is_drink && energy.value >= 400) {
         return { id, title: 'Weight goals — energy-dense', status: 'caution', detail: `${energy.value} kcal per ${per100(product)}. Watch the portion.` };
       }
+      if (!sugar) return unknown('Weight goals');
       return { id, title: 'Weight goals — fits', status: 'ok', detail: `${energy.value} kcal per ${per100(product)}.` };
     }
   }
@@ -222,29 +224,28 @@ function allergyAlert(id: Allergy, product: Product): Alert {
   const rule = ALLERGY_RULES[id];
   const tags = product.allergens.map((a) => a.toLowerCase());
   const traces = product.traces.map((t) => t.toLowerCase());
-  const tagHit = rule.tags.some((t) => tags.includes(t));
-  const words = hasIngredients(product) ? findWords(cleaned(product.ingredients_text!, rule.remove), rule.words) : [];
+  const tagHit = rule.tags.find((t) => tags.includes(t));
+  const [ingredients, ...possible] = (product.ingredients_text ?? '').split(/\bmay contain\b/i);
+  const words = findWords(cleaned(ingredients, rule.remove), rule.words);
 
   if (tagHit || words.length) {
-    const what = words.length ? list(words) : rule.tags[0];
-    return { id, title: `${rule.label} — contains ${what}`, status: 'warn', detail: `The label lists ${what}.` };
+    const what = words.length ? list(words) : tagHit;
+    return { id, title: `${rule.label} — contains ${what}`, status: 'warn', detail: `Reported in the product information. Check the pack.` };
   }
-  const traceHit = traces.find((t) => rule.traceTags.includes(t));
+  const traceHit = traces.find((t) => rule.traceTags.includes(t)) ??
+    findWords(cleaned(possible.join(' '), rule.remove), rule.words)[0];
   if (traceHit) {
     return {
       id, title: `${rule.label} — check traces`, status: 'caution',
-      detail: `Not in the ingredients, but the pack says “may contain ${traceHit}”.`,
+      detail: `The source reports “may contain ${traceHit}”. Check the pack.`,
     };
   }
-  if (!hasIngredients(product) && tags.length === 0) {
-    return { id, title: rule.label, status: 'unknown', detail: 'No ingredient list yet, so we can’t check this.' };
-  }
-  return { id, title: `${rule.label} — none listed`, status: 'ok', detail: 'Not in the ingredients or allergen list.' };
+  return { id, title: rule.label, status: 'unknown', detail: 'Unknown — check packaging. The available information cannot rule this out.' };
 }
 
 // ---------- diets ---------------------------------------------------------------
 
-function dietAlert(id: Diet, product: Product, score: ScoreResult): Alert {
+function dietAlert(id: Diet, product: Product, score: ScoreResult, evidence?: ProductEvidence | null): Alert {
   const label = { vegetarian: 'Vegetarian', eggetarian: 'Eggetarian', jain: 'Jain', vegan: 'Vegan' }[id];
   if (!hasIngredients(product)) {
     return { id, title: label, status: 'unknown', detail: 'No ingredient list yet, so we can’t check this.' };
@@ -256,7 +257,7 @@ function dietAlert(id: Diet, product: Product, score: ScoreResult): Alert {
   if (id === 'jain') hits.push(...findWords(text, JAIN_AVOID));
 
   const animalAdditives = score.additives.filter((a) => a.animal === 'yes');
-  const maybeAnimal = score.additives.filter((a) => a.animal === 'maybe');
+  const { origins } = additiveGaps(score, evidence);
   // Carmine (insects) is not vegetarian; shellac is only a problem for vegans.
   for (const a of animalAdditives) {
     if (a.code === '904' && id !== 'vegan') continue;
@@ -267,11 +268,11 @@ function dietAlert(id: Diet, product: Product, score: ScoreResult): Alert {
     return { id, title: `${label} — contains ${list(unique.slice(0, 3))}`, status: 'warn', detail: `The label lists ${list(unique)}.` };
   }
   const vegMark = product.labels.includes('vegetarian');
-  if (maybeAnimal.length && (id === 'vegan' || !vegMark)) {
-    const names = maybeAnimal.map((a) => `INS ${a.code}`);
+  if (origins.length) {
+    const names = origins.map(code => `INS ${code}`);
     return {
       id, title: `${label} — check additives`, status: 'caution',
-      detail: `${list(names)} can be made from animal or plant sources. The label doesn’t say which.`,
+      detail: `Origin unknown for ${list(names)}. Check the pack or ask the manufacturer.`,
     };
   }
   if (id === 'jain') {
@@ -279,10 +280,12 @@ function dietAlert(id: Diet, product: Product, score: ScoreResult): Alert {
     if (ginger.length) {
       return { id, title: 'Jain — contains ginger', status: 'caution', detail: 'Ginger is listed; some Jains avoid it when fresh.' };
     }
-    return { id, title: 'Jain — fits', status: 'ok', detail: 'No onion, garlic, root vegetables or honey listed.' };
+    return { id, title: 'Jain', status: 'unknown', detail: 'No matching ingredients found. Check the full list on the pack.' };
   }
-  const detail = vegMark && id !== 'vegan' ? 'Green vegetarian mark on the pack.' : 'Nothing from animals listed.';
-  return { id, title: `${label} — fits`, status: 'ok', detail };
+  const detail = vegMark && id === 'vegetarian'
+    ? 'Source reports a vegetarian claim. Check the pack for the mark.'
+    : 'Unknown — check packaging.';
+  return { id, title: label, status: 'unknown', detail };
 }
 
 // ---------- entry point ----------------------------------------------------------
@@ -290,11 +293,18 @@ function dietAlert(id: Diet, product: Product, score: ScoreResult): Alert {
 const ORDER: Record<AlertStatus, number> = { warn: 0, caution: 1, unknown: 2, ok: 3 };
 
 /** One alert per item in the profile, most serious first. */
-export function profileAlerts(profile: Profile, product: Product, score: ScoreResult): Alert[] {
+export function profileAlerts(profile: Profile, product: Product, score: ScoreResult, evidence?: ProductEvidence | null): Alert[] {
+  const e = supported(evidence);
+  const extra = (values: unknown) => Array.isArray(values) ? values.filter(v => typeof v === 'string') : [];
+  const reported = {
+    ...product,
+    allergens: [...product.allergens, ...extra(e?.reported_allergens)],
+    traces: [...product.traces, ...extra(e?.reported_traces)],
+  };
   const alerts = [
     ...profile.conditions.map((c) => conditionAlert(c, product, score)),
-    ...profile.allergies.map((a) => allergyAlert(a, product)),
-    ...profile.diets.map((d) => dietAlert(d, product, score)),
+    ...profile.allergies.map((a) => allergyAlert(a, reported)),
+    ...profile.diets.map((d) => dietAlert(d, product, score, evidence)),
   ];
   return alerts.sort((a, b) => ORDER[a.status] - ORDER[b.status]);
 }

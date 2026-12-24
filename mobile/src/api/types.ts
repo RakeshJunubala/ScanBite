@@ -95,4 +95,52 @@ export interface ProductResult {
   product: Product;
   score: ScoreResult;
   rank?: CategoryRank | null;
+  evidence?: ProductEvidence | null;
+  assessment?: ShadowAssessment | null;
+}
+
+export type Core = 'energy_kcal' | 'sugars_g' | 'saturated_fat_g' | 'sodium_mg';
+export type Scope = 'identity' | 'barcode' | 'brand' | 'category' | 'nutrition' | 'ingredients' |
+  'allergens' | 'traces' | 'dietary' | 'symbols' | 'images';
+export interface Observation {
+  scope: Scope;
+  source: 'off' | 'manufacturer' | 'retailer' | 'packaging' | 'submission' | 'other';
+  retrieved_at?: string | null;
+  verification: 'unreviewed' | 'pending_review' | 'verified' | 'disputed' | 'rejected';
+  label_reviewed_at?: string | null;
+}
+export interface EvidenceHistory {
+  observations?: Observation[];
+  omitted_observations?: number;
+  conflicts?: Scope[];
+  conflict_status?: 'unknown' | 'unresolved' | 'none_detected';
+  conflicting_nutrients?: string[];
+  original_retrieved_at?: string | null;
+  latest_retrieved_at?: string | null;
+  label_reviewed_at?: string | null;
+  next_review_at?: string | null;
+  freshness?: 'unknown' | 'scheduled' | 'due' | 'review_required';
+}
+export interface ProductEvidence {
+  schema_version: '1.0.0' | '1.1.0';
+  core?: Partial<Record<Core, 'available' | 'zero' | 'missing' | 'invalid' | 'contradictory' | 'withheld'>>;
+  missing_core?: Core[];
+  ingredient_text?: 'available' | 'missing';
+  exhaustive_ingredients?: 'unknown';
+  unknown_additive_codes?: string[];
+  unresolved_additive_origins?: string[];
+  vegetarian_claim?: 'claimed' | 'unknown';
+  allergen_evidence?: 'reported' | 'unknown';
+  reported_allergens?: string[] | null;
+  reported_traces?: string[] | null;
+  human_verification?: 'record_marked_verified' | 'unknown';
+  provenance?: DataStatus;
+  freshness?: EvidenceHistory['freshness'];
+  history?: EvidenceHistory | null;
+}
+export interface ShadowAssessment {
+  mode: 'shadow';
+  policy_version: 'pilot-1';
+  state: 'eligible' | 'partial_nutrition' | 'provisional_nutrition' | 'unknown';
+  composite_eligible: boolean;
 }

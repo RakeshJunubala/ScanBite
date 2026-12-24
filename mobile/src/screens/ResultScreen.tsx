@@ -15,6 +15,7 @@ import { profileAlerts, type Alert, type AlertStatus } from '../profile/alerts';
 import { useProfile } from '../profile/ProfileContext';
 import { colors, radius, verdictStyle } from '../theme';
 import { createResultLoader } from './resultLoader';
+import { evidenceView } from '../api/evidence';
 
 type LoadState =
   | { kind: 'loading' }
@@ -106,7 +107,7 @@ function ResultForBarcode({ navigation, route }: ScreenProps<'Result'>) {
       {state.kind === 'ready' && (
         <Details
           result={state.result}
-          alerts={profileAlerts(profile, state.result.product, state.result.score)}
+          alerts={profileAlerts(profile, state.result.product, state.result.score, state.result.evidence)}
           alternatives={alternatives}
           onOpen={(code) => navigation.push('Result', { barcode: code })}
           onScanNext={() => navigation.navigate('Scanner')}
@@ -135,6 +136,7 @@ function Details({
   onEditAlerts: () => void;
 }) {
   const { product, score, rank } = result;
+  const view = evidenceView(result);
   const tint = verdictStyle[score.verdict];
   const [showMethod, setShowMethod] = useState(false);
 
@@ -147,15 +149,17 @@ function Details({
           <ScoreRing score={score.score} verdict={score.verdict} />
           <View style={{ flex: 1, gap: 6 }}>
             <Text style={[styles.verdictWord, { color: tint.ring }]}>{tint.label}</Text>
-            <Text style={styles.body}>{score.reason}</Text>
+            <Text style={styles.body}>{view.explanation}</Text>
           </View>
         </View>
         {score.score !== null && <VerdictScale score={score.score} verdict={score.verdict} />}
         {rank ? <Standing rank={rank} /> : null}
-        {score.incomplete && score.score !== null ? <LowConfidence missing={score.missing} /> : null}
+        {score.missing.length > 0 && score.score !== null ? <LowConfidence missing={score.missing} /> : null}
         <TextButton label={showMethod ? 'Hide how this is scored' : 'How is this scored?'} icon="info" onPress={() => setShowMethod(!showMethod)} />
         {showMethod ? <Method result={result} /> : null}
       </Card>
+
+      <EvidenceCard view={view} />
 
       <View>
         <SectionTitle title="For your profile" />
@@ -201,7 +205,7 @@ function Details({
 
       {score.additives.length > 0 && <Additives additives={score.additives} />}
 
-      {product.ingredients_text ? (
+      {product.ingredients_text?.trim() ? (
         <View>
           <SectionTitle title="Ingredients" />
           <Card style={styles.padded}>
@@ -257,11 +261,32 @@ function Details({
   );
 }
 
+function EvidenceCard({ view }: { view: ReturnType<typeof evidenceView> }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Card style={styles.evidenceCard}>
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }}
+        onPress={() => setOpen(value => !value)} style={styles.evidenceToggle}>
+        <Text style={styles.sectionTitleInline}>Product information</Text>
+        <Text style={styles.evidenceAction}>{open ? 'Show less' : 'Details'}</Text>
+      </Pressable>
+      <Text style={styles.body}>{view.nutrition}</Text>
+      <Text style={styles.body}>{view.ingredients}</Text>
+      <Text style={styles.small}>{view.source} · {view.verification}</Text>
+      {!!view.warning && <Text accessibilityRole="alert" style={[styles.small, { color: colors.amberText, fontWeight: '700' }]}>{view.warning}</Text>}
+      {open && (
+        <View style={styles.evidenceDetails}>
+          {view.details.map((line, index) => <Text style={styles.small} key={index}>{line}</Text>)}
+          {__DEV__ && !!view.review && <Text style={styles.muted}>{view.review}</Text>}
+        </View>
+      )}
+    </Card>
+  );
+}
+
 function ProductHeader({ product }: { product: Product }) {
   const status = {
-    // "Label checked" states what we did -- confirmed these numbers against the
-    // pack. "Verified" would imply an authority we do not have.
-    verified: { label: 'Label checked', color: colors.brand, bg: colors.brandSoft },
+    verified: { label: 'Record marked verified', color: colors.brand, bg: colors.brandSoft },
     community: { label: 'Community data', color: colors.amberText, bg: colors.amberBg },
     provisional: { label: 'Provisional', color: colors.amberText, bg: colors.amberBg },
     sample: { label: 'Demo product', color: colors.ink3, bg: colors.lineSoft },
@@ -281,14 +306,7 @@ function ProductHeader({ product }: { product: Product }) {
         </Text>
         <Text style={styles.small}>{[product.brand, product.quantity].filter(Boolean).join(' · ')}</Text>
         <View style={styles.tags}>
-          {veg ? (
-            <View style={styles.vegRow}>
-              <View style={styles.vegMark} accessibilityLabel="Vegetarian mark">
-                <View style={styles.vegDot} />
-              </View>
-              <Text style={styles.vegText}>Veg</Text>
-            </View>
-          ) : null}
+          {veg && <Tag label="Vegetarian claim" color={colors.ink2} background={colors.lineSoft} />}
           <Tag label={status.label} color={status.color} background={status.bg} />
         </View>
       </View>
@@ -315,7 +333,7 @@ function Attribution({ barcode }: { barcode: string }) {
       <Text style={styles.link} onPress={() => Linking.openURL(ODBL_URL)}>
         Open Database Licence (ODbL)
       </Text>
-      . We have not checked it against the pack ourselves.
+      . See Product information for any documented checks.
     </Text>
   );
 }
@@ -367,8 +385,8 @@ function LowConfidence({ missing }: { missing: string[] }) {
     <View style={styles.lowConf} accessibilityRole="alert">
       <Icon name="alert" size={18} color={colors.amberText} />
       <Text style={styles.lowConfText}>
-        <Text style={styles.bold}>Low confidence. </Text>
-        This label is missing {list}, so the score is based on incomplete data and may change.
+        <Text style={styles.bold}>Incomplete information. </Text>
+        We don’t have a usable value for {list}. Check the pack.
       </Text>
     </View>
   );
@@ -379,8 +397,8 @@ function Method({ result }: { result: ProductResult }) {
   return (
     <View style={styles.method}>
       <Text style={styles.small}>
-        We start from the nutrition table (sugar, saturated fat, salt and energy against fibre and protein), then take
-        points off for additives to watch and signs of heavy processing.
+        The draft method uses available nutrition values and adjusts for identified additives and processing.
+        A zero adjustment does not confirm absence.
       </Text>
       {breakdown.nutrition != null && (
         <Text style={styles.small}>
@@ -643,10 +661,10 @@ const styles = StyleSheet.create({
   productImage: { width: 84, height: 84, borderRadius: 14, backgroundColor: colors.placeholder, alignItems: 'center', justifyContent: 'center' },
   productName: { fontSize: 19, lineHeight: 23, fontWeight: '700', color: colors.ink },
   tags: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
-  vegRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  vegMark: { width: 15, height: 15, borderWidth: 1.6, borderColor: '#1E7B34', borderRadius: 2, alignItems: 'center', justifyContent: 'center' },
-  vegDot: { width: 7, height: 7, borderRadius: 3.5, backgroundColor: '#1E7B34' },
-  vegText: { fontSize: 12, fontWeight: '600', color: '#1E6B30' },
+  evidenceCard: { paddingHorizontal: 18, paddingTop: 6, paddingBottom: 16, gap: 4 },
+  evidenceToggle: { minHeight: 48, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 6 },
+  evidenceAction: { fontSize: 15, fontWeight: '700', color: colors.brand },
+  evidenceDetails: { gap: 8, marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderColor: colors.line },
   verdictCard: { padding: 20, paddingBottom: 8, gap: 16 },
   verdictRow: { flexDirection: 'row', alignItems: 'center', gap: 18 },
   verdictWord: { fontSize: 30, fontWeight: '800', letterSpacing: -0.5 },

@@ -30,17 +30,17 @@ test('empty profile gives no alerts', () => {
   assert.deepEqual(alertsFor('Rolled Oats', {}), []);
 });
 
-test('biscuit: diabetes warns, peanut traces caution, Jain fits — most serious first', () => {
+test('biscuit: diabetes warning precedes traces and uncertain additive origins', () => {
   const alerts = alertsFor('Multigrain Digestive Biscuits', { conditions: ['diabetes'], allergies: ['peanut'], diets: ['jain'] });
   assert.deepEqual(alerts.map((a) => [a.id, a.status]), [
     ['diabetes', 'warn'],
     ['peanut', 'caution'],
-    ['jain', 'ok'],
+    ['jain', 'caution'],
   ]);
   assert.equal(alerts[0].title, 'Diabetes — high sugar');
   assert.equal(alerts[0].detail, '24 g sugar per 100 g, about 6 teaspoons. One 30 g serving has about 2 teaspoons.');
   assert.match(alerts[1].detail, /may contain nuts/);
-  assert.equal(alerts[2].title, 'Jain — fits');
+  assert.equal(alerts[2].title, 'Jain — check additives');
 });
 
 test('makhana seasoning with onion and garlic is flagged for Jains', () => {
@@ -66,10 +66,10 @@ test('noodles: high salt for BP, wheat for gluten', () => {
   assert.equal(gluten.title, 'Gluten — contains wheat, maida and gluten'); // "wheat gluten" is listed
 });
 
-test('green vegetarian mark is trusted, but vegans are told to check maybe-animal additives', () => {
+test('source vegetarian claim does not resolve additive origins', () => {
   const [veg] = alertsFor('Instant Masala Noodles', { diets: ['vegetarian'] });
-  assert.equal(veg.status, 'ok');
-  assert.equal(veg.detail, 'Green vegetarian mark on the pack.');
+  assert.equal(veg.status, 'caution');
+  assert.match(veg.detail, /Origin unknown/);
   const [vegan] = alertsFor('Instant Masala Noodles', { diets: ['vegan'] });
   assert.equal(vegan.status, 'caution');
   assert.match(vegan.detail, /INS 627 and INS 631/);
@@ -86,13 +86,13 @@ test('ragi cookies contain milk and butter for lactose and vegan', () => {
 test('coconut milk and cocoa butter are not dairy', () => {
   const r = withIngredients(byName('Rolled Oats'), 'Oats, coconut milk powder, cocoa butter, sugar');
   const alerts = profileAlerts(profile({ allergies: ['lactose'], diets: ['vegan'] }), r.product, r.score);
-  assert.ok(alerts.every((a) => a.status === 'ok'), JSON.stringify(alerts));
+  assert.ok(alerts.every((a) => a.status === 'unknown'), JSON.stringify(alerts));
 });
 
 test('eggless is not egg', () => {
   const r = withIngredients(byName('Rolled Oats'), 'Refined wheat flour, sugar, eggless cake premix');
   const alerts = profileAlerts(profile({ allergies: ['egg'], diets: ['vegetarian'] }), r.product, r.score);
-  assert.deepEqual(alerts.map((a) => a.status), ['ok', 'ok']);
+  assert.deepEqual(alerts.map((a) => a.status), ['unknown', 'unknown']);
 });
 
 test('gelatin fails vegetarian and carmine fails vegetarian via additive data', () => {
@@ -114,4 +114,32 @@ test('missing ingredient list gives unknown, not a false all-clear', () => {
 test('findWords matches at word starts only', () => {
   assert.deepEqual(findWords(' shellfish, buckwheat ', ['fish', 'wheat']), []);
   assert.deepEqual(findWords(' eggs, wheat flour ', ['egg', 'wheat']), ['egg', 'wheat']);
+});
+
+test('unrelated declarations and nonmatching ingredients cannot establish absence', () => {
+  for (const text of [null, ' ', 'Wheat, salt']) {
+    const r = withIngredients(byName('Rolled Oats'), text, { allergens: ['soy'] });
+    const [peanut] = profileAlerts(profile({ allergies: ['peanut'] }), r.product, r.score);
+    assert.equal(peanut.status, 'unknown');
+  }
+});
+
+test('reported trace is not a definite declaration and positive evidence remains visible', () => {
+  const r = withIngredients(byName('Rolled Oats'), 'Oats. May contain peanuts.');
+  const [trace] = profileAlerts(profile({ allergies: ['peanut'] }), r.product, r.score);
+  assert.equal(trace.status, 'caution');
+  const [hit] = profileAlerts(profile({ allergies: ['peanut'] }), r.product, r.score,
+    { schema_version: '1.1.0', reported_allergens: ['peanut'] });
+  assert.equal(hit.status, 'warn');
+});
+
+test('claims do not certify the pack or resolve additive origins', () => {
+  const r = withIngredients(byName('Rolled Oats'), 'Oats', { labels: ['vegetarian'] });
+  const p = profile({ diets: ['vegetarian'] });
+  assert.match(profileAlerts(p, r.product, r.score)[0].detail, /Source reports/);
+  const score = { ...r.score, additives: [{ code: '1599', name: 'Unknown', function: 'Unknown',
+    known: false, animal: 'no' as const, risk: 'unknown' as const }] };
+  assert.equal(profileAlerts(p, r.product, score)[0].status, 'caution');
+  assert.equal(profileAlerts(p, r.product, r.score, { schema_version: '1.1.0',
+    unresolved_additive_origins: ['385'] })[0].status, 'caution');
 });
