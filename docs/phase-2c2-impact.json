@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0.0",
+  "policy": "declarations-0.1.0",
+  "vocabulary": "0.2.0",
+  "coverage": {
+    "observations": 10318,
+    "products": 930,
+    "available": 674,
+    "before_unresolved": 5455,
+    "before_affected": 642,
+    "before_unresolved_codes": 360,
+    "after_unresolved": 5035,
+    "after_affected": 620,
+    "after_unresolved_codes": 360,
+    "unique_terms": 2385,
+    "remaining_terms": 2334,
+    "differing_products": 231,
+    "categories": {
+      "bare number or unrecognized role": 89,
+      "malformed group": 89,
+      "suffix or subclass": 13,
+      "embedded prefix": 40,
+      "role or normalized identifier": 50
+    }
+  },
+  "assessments": {
+    "real": {
+      "vegetarian": {
+        "compatible": 43,
+        "incompatible": 6,
+        "unknown": 873,
+        "conflicts": 0,
+        "missing_ingredients": 256,
+        "origin_uncertainty": 487,
+        "different": 46,
+        "transitions": {
+          "unknown -> unknown": 562,
+          "caution -> unknown": 309,
+          "warn -> unknown": 2,
+          "warn -> incompatible": 5,
+          "unknown -> incompatible": 1,
+          "unknown -> compatible": 43
+        }
+      },
+      "vegan": {
+        "compatible": 28,
+        "incompatible": 236,
+        "unknown": 658,
+        "conflicts": 1,
+        "missing_ingredients": 256,
+        "origin_uncertainty": 487,
+        "different": 68,
+        "transitions": {
+          "unknown -> unknown": 486,
+          "caution -> unknown": 138,
+          "warn -> unknown": 34,
+          "unknown -> incompatible": 6,
+          "warn -> incompatible": 230,
+          "unknown -> compatible": 28
+        }
+      },
+      "eggetarian": {
+        "compatible": 43,
+        "incompatible": 3,
+        "unknown": 876,
+        "conflicts": 0,
+        "missing_ingredients": 256,
+        "origin_uncertainty": 487,
+        "different": 46,
+        "transitions": {
+          "unknown -> unknown": 562,
+          "caution -> unknown": 312,
+          "warn -> unknown": 2,
+          "warn -> incompatible": 2,
+          "unknown -> incompatible": 1,
+          "unknown -> compatible": 43
+        }
+      },
+      "jain": {
+        "compatible": 35,
+        "incompatible": 144,
+        "unknown": 743,
+        "conflicts": 0,
+        "missing_ingredients": 256,
+        "origin_uncertainty": 487,
+        "different": 68,
+        "transitions": {
+          "unknown -> unknown": 497,
+          "caution -> unknown": 214,
+          "warn -> unknown": 32,
+          "warn -> incompatible": 143,
+          "unknown -> incompatible": 1,
+          "unknown -> compatible": 35
+        }
+      },
+      "peanut": {
+        "contains": 64,
+        "may_contain": 13,
+        "none_declared": 11,
+        "unknown": 834,
+        "conflicts": 0,
+        "missing_ingredients": 256,
+        "different": 50,
+        "transitions": {
+          "unknown -> unknown": 797,
+          "warn -> contains": 64,
+          "caution -> unknown": 35,
+          "caution -> may_contain": 11,
+          "warn -> unknown": 2,
+          "unknown -> none_declared": 11,
+          "warn -> may_contain": 2
+        }
+      },
+      "treenut": {
+        "contains": 64,
+        "may_contain": 43,
+        "none_declared": 13,
+        "unknown": 802,
+        "conflicts": 0,
+        "missing_ingredients": 256,
+        "different": 26,
+        "transitions": {
+          "unknown -> unknown": 792,
+          "warn -> contains": 63,
+          "caution -> may_contain": 41,
+          "unknown -> may_contain": 2,
+          "caution -> unknown": 3,
+          "unknown -> none_declared": 13,
+          "warn -> unknown": 7,
+          "unknown -> contains": 1
+        }
+      },
+      "wheat": {
+        "contains": 167,
+        "may_contain": 23,
+        "none_declared": 12,
+        "unknown": 720,
+        "conflicts": 0,
+        "missing_ingredients": 256,
+        "different": null
+      },
+      "gluten": {
+        "contains": 204,
+        "may_contain": 31,
+        "none_declared": 11,
+        "unknown": 676,
+        "conflicts": 0,
+        "missing_ingredients": 256,
+        "different": 22,
+        "transitions": {
+          "unknown -> unknown": 667,
+          "warn -> contains": 203,
+          "caution -> may_contain": 30,
+          "unknown -> contains": 1,
+          "unknown -> none_declared": 11,
+          "warn -> unknown": 9,
+          "warn -> may_contain": 1
+        }
+      },
+      "milk_protein": {
+        "contains": 221,
+        "may_contain": 43,
+        "none_declared": 3,
+        "unknown": 655,
+        "conflicts": 0,
+        "missing_ingredients": 256,
+        "different": null
+      },
+      "lactose": {
+        "contains": 2,
+        "may_contain": 0,
+        "none_declared": 3,
+        "unknown": 917,
+        "conflicts": 0,
+        "missing_ingredients": 256,
+        "different": 282,
+        "transitions": {
+          "unknown -> unknown": 638,
+          "caution -> unknown": 42,
+          "warn -> unknown": 237,
+          "warn -> contains": 2,
+          "unknown -> none_declared": 3
+        }
+      },
+      "soy": {
+        "contains": 151,
+        "may_contain": 37,
+        "none_declared": 13,
+        "unknown": 721,
+        "conflicts": 0,
+        "missing_ingredients": 256,
+        "different": 29,
+        "transitions": {
+          "unknown -> unknown": 706,
+          "warn -> contains": 151,
+          "caution -> may_contain": 36,
+          "caution -> unknown": 4,
+          "unknown -> none_declared": 13,
+          "warn -> unknown": 11,
+          "warn -> may_contain": 1
+        }
+      },
+      "egg": {
+        "contains": 3,
+        "may_contain": 1,
+        "none_declared": 13,
+        "unknown": 905,
+        "conflicts": 0,
+        "missing_ingredients": 256,
+        "different": 13,
+        "transitions": {
+          "unknown -> unknown": 905,
+          "caution -> may_contain": 1,
+          "unknown -> none_declared": 13,
+          "warn -> contains": 3
+        }
+      },
+      "sesame": {
+        "contains": 38,
+        "may_contain": 11,
+        "none_declared": 13,
+        "unknown": 860,
+        "conflicts": 0,
+        "missing_ingredients": 256,
+        "different": 17,
+        "transitions": {
+          "unknown -> unknown": 856,
+          "warn -> contains": 38,
+          "unknown -> none_declared": 13,
+          "warn -> unknown": 3,
+          "caution -> unknown": 1,
+          "caution -> may_contain": 11
+        }
+      }
+    },
+    "demo": {
+      "vegetarian": {
+        "compatible": 0,
+        "incompatible": 0,
+        "unknown": 8,
+        "conflicts": 0,
+        "missing_ingredients": 0,
+        "origin_uncertainty": 6,
+        "different": 0,
+        "transitions": {
+          "caution -> unknown": 2,
+          "unknown -> unknown": 6
+        }
+      },
+      "vegan": {
+        "compatible": 0,
+        "incompatible": 2,
+        "unknown": 6,
+        "conflicts": 0,
+        "missing_ingredients": 0,
+        "origin_uncertainty": 6,
+        "different": 0,
+        "transitions": {
+          "warn -> incompatible": 2,
+          "unknown -> unknown": 5,
+          "caution -> unknown": 1
+        }
+      },
+      "eggetarian": {
+        "compatible": 0,
+        "incompatible": 0,
+        "unknown": 8,
+        "conflicts": 0,
+        "missing_ingredients": 0,
+        "origin_uncertainty": 6,
+        "different": 0,
+        "transitions": {
+          "caution -> unknown": 2,
+          "unknown -> unknown": 6
+        }
+      },
+      "jain": {
+        "compatible": 0,
+        "incompatible": 2,
+        "unknown": 6,
+        "conflicts": 0,
+        "missing_ingredients": 0,
+        "origin_uncertainty": 6,
+        "different": 0,
+        "transitions": {
+          "caution -> unknown": 1,
+          "unknown -> unknown": 5,
+          "warn -> incompatible": 2
+        }
+      },
+      "peanut": {
+        "contains": 0,
+        "may_contain": 0,
+        "none_declared": 0,
+        "unknown": 8,
+        "conflicts": 0,
+        "missing_ingredients": 0,
+        "different": 1,
+        "transitions": {
+          "caution -> unknown": 1,
+          "unknown -> unknown": 7
+        }
+      },
+      "treenut": {
+        "contains": 0,
+        "may_contain": 0,
+        "none_declared": 0,
+        "unknown": 8,
+        "conflicts": 0,
+        "missing_ingredients": 0,
+        "different": 1,
+        "transitions": {
+          "caution -> unknown": 1,
+          "unknown -> unknown": 7
+        }
+      },
+      "wheat": {
+        "contains": 3,
+        "may_contain": 1,
+        "none_declared": 0,
+        "unknown": 4,
+        "conflicts": 0,
+        "missing_ingredients": 0,
+        "different": null
+      },
+      "gluten": {
+        "contains": 3,
+        "may_contain": 1,
+        "none_declared": 0,
+        "unknown": 4,
+        "conflicts": 0,
+        "missing_ingredients": 0,
+        "different": 0,
+        "transitions": {
+          "warn -> contains": 3,
+          "unknown -> unknown": 4,
+          "caution -> may_contain": 1
+        }
+      },
+      "milk_protein": {
+        "contains": 2,
+        "may_contain": 0,
+        "none_declared": 0,
+        "unknown": 6,
+        "conflicts": 0,
+        "missing_ingredients": 0,
+        "different": null
+      },
+      "lactose": {
+        "contains": 0,
+        "may_contain": 0,
+        "none_declared": 0,
+        "unknown": 8,
+        "conflicts": 0,
+        "missing_ingredients": 0,
+        "different": 2,
+        "transitions": {
+          "warn -> unknown": 2,
+          "unknown -> unknown": 6
+        }
+      },
+      "soy": {
+        "contains": 1,
+        "may_contain": 0,
+        "none_declared": 0,
+        "unknown": 7,
+        "conflicts": 0,
+        "missing_ingredients": 0,
+        "different": 0,
+        "transitions": {
+          "warn -> contains": 1,
+          "unknown -> unknown": 7
+        }
+      },
+      "egg": {
+        "contains": 0,
+        "may_contain": 0,
+        "none_declared": 0,
+        "unknown": 8,
+        "conflicts": 0,
+        "missing_ingredients": 0,
+        "different": 0,
+        "transitions": {
+          "unknown -> unknown": 8
+        }
+      },
+      "sesame": {
+        "contains": 1,
+        "may_contain": 0,
+        "none_declared": 0,
+        "unknown": 7,
+        "conflicts": 0,
+        "missing_ingredients": 0,
+        "different": 0,
+        "transitions": {
+          "unknown -> unknown": 7,
+          "warn -> contains": 1
+        }
+      }
+    }
+  }
+}
