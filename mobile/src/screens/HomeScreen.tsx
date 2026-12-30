@@ -7,7 +7,7 @@ import { Icon } from '../components/Icon';
 import { Logo } from '../components/Logo';
 import { ScorePill } from '../components/Score';
 import { Tag, TextButton } from '../components/ui';
-import { APP_NAME, DEMO_BARCODE, DEMO_MODE } from '../config';
+import { APP_NAME, DEMO_BARCODE, DEMO_MODE, preview } from '../config';
 import { demoProduct } from '../demo/demo';
 import { clearHistory, loadHistory, timeAgo, type HistoryItem } from '../history/storage';
 import type { ScreenProps } from '../navigation/types';
@@ -76,7 +76,7 @@ export default function HomeScreen({ navigation }: ScreenProps<'Home'>) {
           <View style={styles.scanIcon}>
             <Icon name="scan" size={38} color="#FFFFFF" />
           </View>
-          <View style={{ gap: 4 }}>
+          <View style={{ flex: 1, gap: 4 }}>
             <Text style={styles.scanTitle}>Scan a product</Text>
             <Text style={styles.scanSub}>Point your camera at the barcode</Text>
           </View>
@@ -88,7 +88,7 @@ export default function HomeScreen({ navigation }: ScreenProps<'Home'>) {
             value={query}
             onChangeText={setQuery}
             onSubmitEditing={submitSearch}
-            placeholder="Search 'makhana', 'oats', a brand…"
+            placeholder={preview.rating ? 'Search products' : "Search 'makhana', 'oats', a brand…"}
             placeholderTextColor="#6F7872"
             returnKeyType="search"
             accessibilityLabel="Search products"
@@ -152,7 +152,7 @@ export default function HomeScreen({ navigation }: ScreenProps<'Home'>) {
                     {[item.brand, item.quantity, timeAgo(item.scannedAt)].filter(Boolean).join(' · ')}
                   </Text>
                 </View>
-                <ScorePill score={item.score} verdict={item.verdict} />
+                {!preview.rating && <ScorePill score={item.score} verdict={item.verdict} />}
               </Pressable>
             ))
           )}
@@ -176,7 +176,8 @@ const styles = StyleSheet.create({
   hero: { fontSize: 30, lineHeight: 34, fontWeight: '700', color: colors.ink, letterSpacing: -0.5 },
   heroSub: { fontSize: 15, lineHeight: 22, color: colors.ink3 },
   scanCard: {
-    height: 128,
+    minHeight: 128,
+    paddingVertical: 12,
     borderRadius: radius.xl,
     backgroundColor: colors.brand,
     flexDirection: 'row',

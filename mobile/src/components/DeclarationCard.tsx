@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { allergens, describeItem, diets, labels, localOrder, readReview, sourceLabel, type Review } from '../api/declarations';
 import type { ProductResult } from '../api/types';
 import { colors } from '../theme';
+import { classifications, POLICY, preview } from '../config';
 import { Card } from './ui';
 
 function Toggle({ title, open, press, detail }: { title: string; open: boolean; press: () => void; detail?: string }) {
@@ -80,7 +81,9 @@ function Findings({ r, dietary, selected }: { r: Review; dietary: boolean; selec
         {open && <View style={s.box}>
           <Text style={s.body}>{item.reason}</Text>
           {d ? <>
-            <Evidence r={r} ids={d.claims} title="Reported dietary claims" />
+            <Evidence r={r} ids={d.claims.filter(i => r.signals[i].scope === 'dietary')} title="Reported label claim" />
+            <Evidence r={r} ids={d.claims.filter(i => r.signals[i].scope !== 'dietary')} title="Claim in ingredient text" />
+            <Text style={s.small}>ScanBite ingredient assessment · {labels[d.status]}</Text>
             <Evidence r={r} ids={d.support} title="Ingredient or declaration evidence" />
             <Evidence r={r} ids={d.origin_uncertainty} title="Origin unclear" />
             <Evidence r={r} ids={d.unresolved} title="Unresolved wording" />
@@ -102,16 +105,20 @@ function Findings({ r, dietary, selected }: { r: Review; dietary: boolean; selec
 export function DeclarationCard({ result, selected }: { result: ProductResult; selected: string[] }) {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState('Ingredients');
-  const r = readReview(result);
+  const decoded = readReview(result);
+  const r = classifications && decoded?.policy_version !== POLICY ? null : decoded;
+  const tabs = ['Ingredients'];
+  if (preview.diet) tabs.push('Diets');
+  if (preview.allergen) tabs.push('Allergens');
   return <Card style={s.card}>
     <Text style={s.badge}>DEVELOPMENT REVIEW</Text>
     <Toggle title="Ingredient insights" open={open} press={() => setOpen(!open)}
-      detail={r ? 'Ingredients, diets and allergens' : 'Details unavailable'} />
+      detail={r ? tabs.join(' · ') : 'Details unavailable'} />
     {open && (!r ? <Text style={s.body}>No supported assessment was received. Check the original label.</Text> :
       <View style={s.box}>
         <Text style={s.note}>Experimental. Keep following your existing alerts and check the pack. Missing information cannot rule out an allergen.</Text>
         <View style={s.tabs}>
-          {['Ingredients','Diets','Allergens'].map(t => <Pressable key={t} accessibilityRole="tab"
+          {tabs.map(t => <Pressable key={t} accessibilityRole="tab"
             accessibilityState={{selected: t === tab}} onPress={() => setTab(t)} style={[s.tab, t === tab && s.active]}>
             <Text style={[s.title, t === tab && s.white]}>{t}</Text>
           </Pressable>)}

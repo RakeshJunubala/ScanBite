@@ -33,6 +33,7 @@ type Common = { status: keyof typeof labels; conflicts: number[]; limitations: s
 type Diet = Common & { claims: number[]; support: number[]; unresolved: number[]; origin_uncertainty: number[] };
 type Allergen = Common & { direct: number[]; declared: number[]; traces: number[]; facility: number[]; negatives: number[] };
 export type Review = {
+  policy_version: string;
   ingredients: { observations: Item[]; original_text: string | null };
   signals: Signal[]; provenance: Source[]; diets: Record<keyof typeof diets, Diet>;
   allergens: Record<keyof typeof allergens, Allergen>;
@@ -47,7 +48,7 @@ const list = (v: unknown, check: (i: unknown) => boolean) => Array.isArray(v) &&
 export function readReview(result: ProductResult): Review | null {
   const r = result.declaration_review;
   if (!obj(r) || r.barcode !== result.product.barcode || r.mode !== 'shadow' || r.schema_version !== '1.0.0'
-    || !string(r.policy_version) || !['declarations-0.1.0','declarations-0.1.1'].includes(r.policy_version)
+    || !string(r.policy_version) || !['declarations-0.1.0','declarations-0.1.1','declarations-0.1.2'].includes(r.policy_version)
     || typeof r.missing_allergens !== 'boolean'
     || r.missing_ingredients !== !result.product.ingredients_text?.trim()) return null;
   const p = r.ingredients;

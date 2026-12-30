@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { getAlternatives, getProduct, InvalidBarcodeError, NotFoundError, SourceUnavailableError } from '../api/client';
@@ -8,7 +8,8 @@ import { Icon, type IconName } from '../components/Icon';
 import { PackImage } from '../components/PackImage';
 import { ScorePill, ScoreRing, VerdictScale } from '../components/Score';
 import { Card, IconButton, PrimaryButton, SecondaryButton, SectionTitle, Tag, TextButton } from '../components/ui';
-import { API_URL, REVIEW, SUPPORT_EMAIL } from '../config';
+import { API_URL, preview, REVIEW, SUPPORT_EMAIL } from '../config';
+import { measuredHighs, metadataDifferences, ratingPreview } from '../api/preview';
 import { DeclarationCard } from '../components/DeclarationCard';
 import { addToHistory } from '../history/storage';
 import type { ScreenProps } from '../navigation/types';
@@ -138,6 +139,10 @@ function Details({
 }) {
   const { product, score, rank } = result;
   const view = evidenceView(result);
+  const { fontScale } = useWindowDimensions();
+  const largePreview = preview.rating && fontScale > 1.2;
+  const rating = preview.rating ? ratingPreview(result, view) : null;
+  const changes = preview.warning ? metadataDifferences(result) : [];
   const tint = verdictStyle[score.verdict];
   const [showMethod, setShowMethod] = useState(false);
 
@@ -145,22 +150,41 @@ function Details({
     <ScrollView contentContainerStyle={styles.content}>
       <ProductHeader product={product} />
 
-      <Card style={styles.verdictCard}>
-        <View style={styles.verdictRow}>
-          <ScoreRing score={score.score} verdict={score.verdict} />
-          <View style={{ flex: 1, gap: 6 }}>
-            <Text style={[styles.verdictWord, { color: tint.ring }]}>{tint.label}</Text>
-            <Text style={styles.body}>{view.explanation}</Text>
+      {rating && !rating.show ? (
+        <Card style={styles.verdictCard}>
+          <Text style={styles.bold}>Rating preview · No final rating</Text>
+          <Text style={styles.body}>{rating.text}</Text>
+          {measuredHighs(result, view).map(n =>
+            <Text key={n.key} style={styles.bold}>High in {n.label.toLowerCase()}</Text>)}
+        </Card>
+      ) : (
+        <Card style={styles.verdictCard}>
+          {rating && <Text style={styles.bold}>Rating preview · {rating.text}</Text>}
+          <View style={styles.verdictRow}>
+            {!largePreview && <ScoreRing score={score.score} verdict={score.verdict} />}
+            <View style={{ flex: 1, gap: 6 }}>
+              {largePreview && <Text style={styles.bold}>{score.score} out of 100</Text>}
+              <Text style={[styles.verdictWord, { color: tint.ring }]}>{tint.label}</Text>
+              <Text style={styles.body}>{view.explanation}</Text>
+            </View>
           </View>
-        </View>
-        {score.score !== null && <VerdictScale score={score.score} verdict={score.verdict} />}
-        {rank ? <Standing rank={rank} /> : null}
-        {score.missing.length > 0 && score.score !== null ? <LowConfidence missing={score.missing} /> : null}
-        <TextButton label={showMethod ? 'Hide how this is scored' : 'How is this scored?'} icon="info" onPress={() => setShowMethod(!showMethod)} />
-        {showMethod ? <Method result={result} /> : null}
-      </Card>
+          {!largePreview && score.score !== null && <VerdictScale score={score.score} verdict={score.verdict} />}
+          {!rating && rank ? <Standing rank={rank} /> : null}
+          {score.missing.length > 0 && score.score !== null ? <LowConfidence missing={score.missing} /> : null}
+          <TextButton label={showMethod ? 'Hide how this is scored' : 'How is this scored?'} icon="info" onPress={() => setShowMethod(!showMethod)} />
+          {showMethod ? <Method result={result} /> : null}
+        </Card>
+      )}
 
       <EvidenceCard view={view} />
+      {changes.length > 0 && (
+        <Card style={styles.padded}>
+          <Text style={styles.bold}>Warning review · existing alerts retained</Text>
+          <Text style={styles.body}>{changes.some(a => a.id === 'sesame')
+            ? 'Tilak Marg is an address. It triggered a sesame match.'
+            : 'The telephone area code triggered a carmine match.'} Check the pack. Absence is unconfirmed.</Text>
+        </Card>
+      )}
 
       <View>
         <SectionTitle title="For your profile" />
@@ -180,7 +204,7 @@ function Details({
 
       {REVIEW && <DeclarationCard result={result} selected={alerts.map(a => a.id)} />}
 
-      {alternatives.length > 0 && (
+      {!rating && alternatives.length > 0 && (
         <View>
           <SectionTitle title="Better choices" />
           <Text style={[styles.muted, { marginTop: -6, marginBottom: 10 }]}>Same category, ranked by score only. No brand pays to be here.</Text>
@@ -280,7 +304,7 @@ function EvidenceCard({ view }: { view: ReturnType<typeof evidenceView> }) {
       {open && (
         <View style={styles.evidenceDetails}>
           {view.details.map((line, index) => <Text style={styles.small} key={index}>{line}</Text>)}
-          {__DEV__ && !!view.review && <Text style={styles.muted}>{view.review}</Text>}
+          {__DEV__ && !preview.rating && !!view.review && <Text style={styles.muted}>{view.review}</Text>}
         </View>
       )}
     </Card>
@@ -291,7 +315,7 @@ function ProductHeader({ product }: { product: Product }) {
   const status = {
     verified: { label: 'Record marked verified', color: colors.brand, bg: colors.brandSoft },
     community: { label: 'Community data', color: colors.amberText, bg: colors.amberBg },
-    provisional: { label: 'Provisional', color: colors.amberText, bg: colors.amberBg },
+    provisional: { label: preview.rating ? 'Provisional record' : 'Provisional', color: colors.amberText, bg: colors.amberBg },
     sample: { label: 'Demo product', color: colors.ink3, bg: colors.lineSoft },
   }[product.status];
   const veg = product.labels.includes('vegetarian');

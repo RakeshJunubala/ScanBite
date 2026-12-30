@@ -6,6 +6,7 @@ import { search } from '../api/client';
 import type { ProductResult } from '../api/types';
 import { PackImage } from '../components/PackImage';
 import { ScorePill } from '../components/Score';
+import { preview } from '../config';
 import { IconButton } from '../components/ui';
 import type { ScreenProps } from '../navigation/types';
 import { colors } from '../theme';
@@ -63,7 +64,7 @@ export default function SearchScreen({ navigation, route }: ScreenProps<'Search'
                   {[item.product.brand, item.product.quantity].filter(Boolean).join(' · ')}
                 </Text>
               </View>
-              <ScorePill score={item.score.score} verdict={item.score.verdict} />
+              {!preview.rating && <ScorePill score={item.score.score} verdict={item.score.verdict} />}
             </Pressable>
           )}
         />

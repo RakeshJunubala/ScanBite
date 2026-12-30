@@ -125,7 +125,7 @@ export function evidenceView({ product: p, score, evidence, assessment }: Produc
       : 'Ingredient text is missing. Check the pack for the full list.');
   }
   return {
-    explanation,
+    explanation, gaps, ingredientsAvailable: ingredients, available,
     nutrition: gaps.length ? 'Missing or unusable · ' + gaps.join(', ') : 'All 4 core nutrients available',
     ingredients: ingredients ? 'Ingredient text available' : 'Ingredient text missing',
     source, verification, details,
