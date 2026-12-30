@@ -48,4 +48,16 @@ def test_reviewed_catalogue(tmp_path):
         codes = cur.execute("SELECT barcode FROM products ORDER BY barcode").fetchall()
     legacy = [service.lookup(code).model_dump(mode="json", include={"product", "score", "rank"}) for (code,) in codes]
     assert len(legacy) == 930
+    # Check every authorized wording change before reconstructing the old digest.
+    path = snapshot.parents[2] / "docs/phase-2b4a-explanations.json"
+    changes = {r["barcode"]: r for r in json.loads(path.read_text(encoding="utf8"))}
+    assert len(changes) == 88
+    assert sum("Low in" in r["before"] for r in changes.values()) == 6
+    for row in legacy:
+        if change := changes.pop(row["product"]["barcode"], None):
+            score = row["score"]
+            assert score["reason"] == change["after"]
+            assert score["missing"] == change["missing"]
+            score["reason"] = change["before"]
+    assert not changes
     assert hashlib.sha256(json.dumps(legacy, sort_keys=True).encode()).hexdigest() == LEGACY_DIGEST

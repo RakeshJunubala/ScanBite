@@ -232,6 +232,7 @@ def _reason(
     mediums = [name(f) for f in facts if f.kind == "negative" and f.level == "medium"]
     goods = [name(f) for f in facts if f.kind == "positive" and f.level in ("medium", "high")]
     sugars = product.nutriments.sugars_g
+    partial = any(getattr(product.nutriments, key) is None for key in CORE_NUTRIENTS)
     parts: list[str] = []
     if product.is_drink and sugars is not None and sugars >= 5 and not highs:
         if product.serving_size_g:
@@ -245,7 +246,7 @@ def _reason(
         parts.append(f"Good source of {_join(goods)}.")
     elif mediums:
         parts.append(f"Moderate {_join(mediums)}.")
-    else:
+    elif not partial:
         parts.append("Low in sugar, saturated fat and salt.")
     flag_keys = {f.key for f in flags}
     if "hydrogenated_fat" in flag_keys:
@@ -261,7 +262,9 @@ def _reason(
         parts.append("Contains an additive a food regulator has prohibited.")
     elif risky:
         parts.append(f"{len(risky)} additive{'s' if len(risky) > 1 else ''} to watch.")
-    return " ".join(parts[:2])  # two short sentences fit the verdict card
+    if partial:
+        parts.append("Based on partial nutrition information.")
+    return " ".join(parts if partial else parts[:2])
 
 
 def _missing_reason(missing: list[str]) -> str:

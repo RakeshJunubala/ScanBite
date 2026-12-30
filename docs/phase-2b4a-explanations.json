@@ -1,0 +1,794 @@
+[
+  {
+    "barcode": "0073935942400",
+    "before": "High in sugar and saturated fat.",
+    "after": "High in sugar and saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "3948764011252",
+    "before": "Sugary drink: about 3 teaspoons of sugar per 100 ml.",
+    "after": "Sugary drink: about 3 teaspoons of sugar per 100 ml. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "3948764012303",
+    "before": "High in salt. 1 additive to watch.",
+    "after": "High in salt. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "3948764032912",
+    "before": "Sugary drink: about 5 teaspoons of sugar per 200 ml. Contains sweeteners.",
+    "after": "Sugary drink: about 5 teaspoons of sugar per 200 ml. Contains sweeteners. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "3948764042904",
+    "before": "Sugary drink: about 3 teaspoons of sugar per 100 ml.",
+    "after": "Sugary drink: about 3 teaspoons of sugar per 100 ml. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "3948764061257",
+    "before": "Low in sugar, saturated fat and salt. Contains sweeteners.",
+    "after": "Contains sweeteners. 2 additives to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Unsupported low claim"
+  },
+  {
+    "barcode": "4897036692455",
+    "before": "Low in sugar, saturated fat and salt. Contains sweeteners.",
+    "after": "Contains sweeteners. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Unsupported low claim"
+  },
+  {
+    "barcode": "7622202272639",
+    "before": "High in sugar and saturated fat.",
+    "after": "High in sugar and saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "7622202325960",
+    "before": "High in sugar and saturated fat.",
+    "after": "High in sugar and saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901030783241",
+    "before": "High in sugar.",
+    "after": "High in sugar. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901030831690",
+    "before": "High in sugar. 1 additive to watch.",
+    "after": "High in sugar. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901030872693",
+    "before": "Low in sugar, saturated fat and salt.",
+    "after": "Based on partial nutrition information.",
+    "missing": [
+      "sugars_g"
+    ],
+    "reason": "Unsupported low claim"
+  },
+  {
+    "barcode": "8901030922770",
+    "before": "High in sugar. 1 additive to watch.",
+    "after": "High in sugar. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901063012493",
+    "before": "High in sugar and saturated fat. Refined flour (maida) is the main ingredient.",
+    "after": "High in sugar and saturated fat. Refined flour (maida) is the main ingredient. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901063014145",
+    "before": "High in saturated fat. Refined flour (maida) is the main ingredient.",
+    "after": "High in saturated fat. Refined flour (maida) is the main ingredient. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "sugars_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901063019188",
+    "before": "High in sugar and saturated fat.",
+    "after": "High in sugar and saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901063142244",
+    "before": "High in saturated fat.",
+    "after": "High in saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sugars_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901063142466",
+    "before": "High in saturated fat. Refined flour (maida) is the main ingredient.",
+    "after": "High in saturated fat. Refined flour (maida) is the main ingredient. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901063367173",
+    "before": "High in salt.",
+    "after": "High in salt. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901207004421",
+    "before": "High in sugar.",
+    "after": "High in sugar. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901207026553",
+    "before": "High in sugar.",
+    "after": "High in sugar. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901207053634",
+    "before": "Moderate sugar. 1 additive to watch.",
+    "after": "Moderate sugar. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901246003492",
+    "before": "High in salt.",
+    "after": "High in salt. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901246005373",
+    "before": "High in salt. Contains sweeteners.",
+    "after": "High in salt. Contains sweeteners. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901491001816",
+    "before": "High in saturated fat.",
+    "after": "High in saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901491503013",
+    "before": "High in saturated fat.",
+    "after": "High in saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901512540102",
+    "before": "High in saturated fat.",
+    "after": "High in saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901565001728",
+    "before": "High in saturated fat.",
+    "after": "High in saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901595862801",
+    "before": "High in salt. 1 additive to watch.",
+    "after": "High in salt. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901595862818",
+    "before": "High in salt. 1 additive to watch.",
+    "after": "High in salt. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901595862825",
+    "before": "High in sugar and salt. 1 additive to watch.",
+    "after": "High in sugar and salt. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901719117213",
+    "before": "High in sugar and saturated fat.",
+    "after": "High in sugar and saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901719125348",
+    "before": "High in salt.",
+    "after": "High in salt. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901719130243",
+    "before": "Good source of protein.",
+    "after": "Good source of protein. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901719130854",
+    "before": "High in sugar and saturated fat.",
+    "after": "High in sugar and saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901719134937",
+    "before": "High in sugar and saturated fat. Refined flour (maida) is the main ingredient.",
+    "after": "High in sugar and saturated fat. Refined flour (maida) is the main ingredient. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901725100025",
+    "before": "High in sugar. 4 additives to watch.",
+    "after": "High in sugar. 4 additives to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901725100131",
+    "before": "High in sugar. 2 additives to watch.",
+    "after": "High in sugar. 2 additives to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901764012303",
+    "before": "Sugary drink: about 26 teaspoons of sugar per 1000 ml. 1 additive to watch.",
+    "after": "Sugary drink: about 26 teaspoons of sugar per 1000 ml. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901764032301",
+    "before": "Sugary drink: about 2 teaspoons of sugar per 100 ml. Contains sweeteners.",
+    "after": "Sugary drink: about 2 teaspoons of sugar per 100 ml. Contains sweeteners. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901764032400",
+    "before": "High in sugar and salt. 1 additive to watch.",
+    "after": "High in sugar and salt. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901764032707",
+    "before": "Sugary drink: about 5 teaspoons of sugar per 200 ml. Contains sweeteners.",
+    "after": "Sugary drink: about 5 teaspoons of sugar per 200 ml. Contains sweeteners. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901764042508",
+    "before": "Sugary drink: about 50 teaspoons of sugar per 2000 ml.",
+    "after": "Sugary drink: about 50 teaspoons of sugar per 2000 ml. Based on partial nutrition information.",
+    "missing": [
+      "energy_kcal"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901764048319",
+    "before": "Sugary drink: about 5 teaspoons of sugar per 250 ml. 1 additive to watch.",
+    "after": "Sugary drink: about 5 teaspoons of sugar per 250 ml. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901764052309",
+    "before": "Sugary drink: about 3 teaspoons of sugar per 100 ml. 1 additive to watch.",
+    "after": "Sugary drink: about 3 teaspoons of sugar per 100 ml. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901764092152",
+    "before": "High in sugar. 1 additive to watch.",
+    "after": "High in sugar. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901764092206",
+    "before": "High in sugar. 1 additive to watch.",
+    "after": "High in sugar. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901764092282",
+    "before": "High in sugar. 1 additive to watch.",
+    "after": "High in sugar. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901764092305",
+    "before": "High in sugar and salt. 1 additive to watch.",
+    "after": "High in sugar and salt. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901764175091",
+    "before": "Moderate sugar. Contains sweeteners.",
+    "after": "Moderate sugar. Contains sweeteners. 2 additives to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901764362309",
+    "before": "High in sugar. 2 additives to watch.",
+    "after": "High in sugar. 2 additives to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8901888000347",
+    "before": "High in sugar.",
+    "after": "High in sugar. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8902080204588",
+    "before": "Sugary drink: about 3 teaspoons of sugar per 200 ml.",
+    "after": "Sugary drink: about 3 teaspoons of sugar per 200 ml. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8902346012353",
+    "before": "High in sugar and salt.",
+    "after": "High in sugar and salt. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8902346050133",
+    "before": "Sugary drink: about 4 teaspoons of sugar per 200 ml. 3 additives to watch.",
+    "after": "Sugary drink: about 4 teaspoons of sugar per 200 ml. 3 additives to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8902346050560",
+    "before": "High in sugar and salt. 2 additives to watch.",
+    "after": "High in sugar and salt. 2 additives to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8902579001438",
+    "before": "High in sugar.",
+    "after": "High in sugar. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8902579001605",
+    "before": "High in sugar. 3 additives to watch.",
+    "after": "High in sugar. 3 additives to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8902579002039",
+    "before": "High in sugar.",
+    "after": "High in sugar. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8902579002046",
+    "before": "High in sugar. 2 additives to watch.",
+    "after": "High in sugar. 2 additives to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8902579002053",
+    "before": "High in sugar.",
+    "after": "High in sugar. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8902579003456",
+    "before": "Good source of protein. 1 additive to watch.",
+    "after": "Good source of protein. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8902579103057",
+    "before": "High in sugar. 2 additives to watch.",
+    "after": "High in sugar. 2 additives to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8902579203016",
+    "before": "Low in sugar, saturated fat and salt.",
+    "after": "Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Unsupported low claim"
+  },
+  {
+    "barcode": "8903553601460",
+    "before": "Moderate saturated fat.",
+    "after": "Moderate saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8903754000086",
+    "before": "Low in sugar, saturated fat and salt.",
+    "after": "Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Unsupported low claim"
+  },
+  {
+    "barcode": "8904004400687",
+    "before": "High in saturated fat and salt.",
+    "after": "High in saturated fat and salt. Based on partial nutrition information.",
+    "missing": [
+      "sugars_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8904004403633",
+    "before": "High in saturated fat.",
+    "after": "High in saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8904004409253",
+    "before": "High in saturated fat and salt.",
+    "after": "High in saturated fat and salt. Based on partial nutrition information.",
+    "missing": [
+      "sugars_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8904043551579",
+    "before": "Good source of fibre and protein. Refined flour (maida) is the main ingredient.",
+    "after": "Good source of fibre and protein. Refined flour (maida) is the main ingredient. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8904422711365",
+    "before": "High in saturated fat. 3 additives to watch.",
+    "after": "High in saturated fat. 3 additives to watch. Based on partial nutrition information.",
+    "missing": [
+      "sugars_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8906002006236",
+    "before": "High in saturated fat.",
+    "after": "High in saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8906002006243",
+    "before": "High in saturated fat.",
+    "after": "High in saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8906006720114",
+    "before": "Low in sugar, saturated fat and salt.",
+    "after": "Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Unsupported low claim"
+  },
+  {
+    "barcode": "8906010500085",
+    "before": "High in saturated fat.",
+    "after": "High in saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8906010501228",
+    "before": "High in sugar and salt.",
+    "after": "High in sugar and salt. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8906029450548",
+    "before": "High in sugar. 3 additives to watch.",
+    "after": "High in sugar. 3 additives to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8906032018520",
+    "before": "High in sugar.",
+    "after": "High in sugar. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8906036300027",
+    "before": "High in sugar and saturated fat.",
+    "after": "High in sugar and saturated fat. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8906069403412",
+    "before": "High in salt. 1 additive to watch.",
+    "after": "High in salt. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8906080601767",
+    "before": "High in sugar. 1 additive to watch.",
+    "after": "High in sugar. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8906080601934",
+    "before": "High in sugar. 1 additive to watch.",
+    "after": "High in sugar. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8906080603303",
+    "before": "High in sugar. 3 additives to watch.",
+    "after": "High in sugar. 3 additives to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8906080604690",
+    "before": "Sugary drink: about 5 teaspoons of sugar per 270 ml. 1 additive to watch.",
+    "after": "Sugary drink: about 5 teaspoons of sugar per 270 ml. 1 additive to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8906105470095",
+    "before": "High in sugar.",
+    "after": "High in sugar. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8906120100137",
+    "before": "Good source of fibre and protein.",
+    "after": "Good source of fibre and protein. Based on partial nutrition information.",
+    "missing": [
+      "sugars_g"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8908005144076",
+    "before": "High in sugar.",
+    "after": "High in sugar. Based on partial nutrition information.",
+    "missing": [
+      "sodium_mg"
+    ],
+    "reason": "Qualify partial assessment"
+  },
+  {
+    "barcode": "8909081001123",
+    "before": "High in sugar. Refined flour (maida) is the main ingredient.",
+    "after": "High in sugar. Refined flour (maida) is the main ingredient. 6 additives to watch. Based on partial nutrition information.",
+    "missing": [
+      "saturated_fat_g"
+    ],
+    "reason": "Qualify partial assessment"
+  }
+]
