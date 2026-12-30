@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describeItem, labels, localOrder, readReview, sourceLabel } from './declarations';
 import { profileAlerts } from '../profile/alerts';
 import { measuredHighs, metadataDifferences, metadataPreview, ratingPreview } from './preview';
+import { comparable, decodeRating, historyLabel, mode } from './rating';
 import { createResultLoader } from '../screens/resultLoader';
 import type { ProductResult } from './types';
 
@@ -19,6 +20,51 @@ test('withheld ratings preserve rounded measurements without inventing missing h
   assert.equal(measuredHighs({ ...cookies, product, score }).length, 2);
   product.nutriments = { trans_fat_g: 1 };
   assert.equal(measuredHighs({ ...cookies, product, score }).length, 0);
+});
+
+const marker = { version: '1.0.0', policy: 'pilot-1', state: 'eligible', withheld: false };
+const active = { ...cookies, score: { ...cookies.score, rating: marker } };
+
+test('legacy, malformed and future presentations stay separate across mode changes', () => {
+  assert.equal(decodeRating(cookies), cookies);
+  assert.equal(decodeRating(active), active);
+  for (const rating of [null, {}, { ...marker, version: '2' }, { ...marker, policy: 'pilot-2' },
+    { ...marker, withheld: true }, { ...marker, state: 'unknown' }]) {
+    const result = decodeRating({ ...cookies, score: { ...cookies.score, rating } });
+    assert.equal(result.score.score, null);
+    assert.equal(result.score.verdict, 'unknown');
+    assert.equal(result.rank, null);
+    assert.equal(result.score.breakdown.nutrition, null);
+    assert.equal(ratingPreview(result).show, false);
+  }
+  assert.equal(mode({ rating: marker }), 'controlled');
+  assert.equal(historyLabel('controlled', cookies.score), 'Open to recheck');
+  assert.equal(historyLabel('unsupported', active.score), 'Open to recheck');
+  assert.equal(historyLabel('legacy', active.score), 'Open to recheck');
+  assert.equal(historyLabel('controlled', active.score), null);
+  assert.equal(historyLabel('legacy', cookies.score), null);
+});
+
+test('redacted nutrition still explains missing ingredients and retains alert flags', () => {
+  const state = 'provisional_nutrition';
+  const product = { ...cookies.product, ingredients_text: null };
+  const assessment = { ...cookies.assessment, state, composite_eligible: false };
+  const score = { ...cookies.score, score: null, verdict: 'unknown', rating: { ...marker, state, withheld: true },
+    processing: [{ key: 'hydrogenated_fat', label: 'Hydrogenated fat', penalty: 0 }] };
+  const result = decodeRating({ ...cookies, score, product, assessment });
+  assert.match(ratingPreview(result).text, /Ingredient information is incomplete/);
+  assert.equal(historyLabel('controlled', result.score), 'Ingredients missing');
+  assert.deepEqual(result.score.processing, score.processing);
+  assert.equal(comparable(active, result), false);
+});
+
+test('controlled alternatives reject mixed populations, self and lower ratings', () => {
+  const better = { ...active, score: { ...active.score, score: 60 }, product: { ...active.product, barcode: 'other' } };
+  assert.equal(comparable(active, better), true);
+  assert.equal(comparable(active, cookies), false);
+  assert.equal(comparable(active, active), false);
+  assert.equal(comparable(better, active), false);
+  assert.equal(comparable(active, { ...better, product: { ...better.product, category: 'other' } }), false);
 });
 
 test('rating requires a supported consistent assessment and usable evidence', () => {

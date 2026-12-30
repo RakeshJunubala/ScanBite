@@ -3,6 +3,7 @@ import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from '
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { search } from '../api/client';
+import { ratingLabel } from '../api/rating';
 import type { ProductResult } from '../api/types';
 import { PackImage } from '../components/PackImage';
 import { ScorePill } from '../components/Score';
@@ -64,7 +65,9 @@ export default function SearchScreen({ navigation, route }: ScreenProps<'Search'
                   {[item.product.brand, item.product.quantity].filter(Boolean).join(' · ')}
                 </Text>
               </View>
-              {!preview.rating && <ScorePill score={item.score.score} verdict={item.score.verdict} />}
+              {item.score.rating?.withheld
+                ? <Text style={[styles.meta, { maxWidth: '40%' }]}>{ratingLabel(item.score)}</Text>
+                : (!preview.rating || item.score.rating) && <ScorePill score={item.score.score} verdict={item.score.verdict} />}
             </Pressable>
           )}
         />

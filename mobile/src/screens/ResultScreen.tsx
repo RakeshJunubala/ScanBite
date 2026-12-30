@@ -18,6 +18,7 @@ import { useProfile } from '../profile/ProfileContext';
 import { colors, radius, verdictStyle } from '../theme';
 import { createResultLoader } from './resultLoader';
 import { evidenceView } from '../api/evidence';
+import { comparable } from '../api/rating';
 
 type LoadState =
   | { kind: 'loading' }
@@ -37,12 +38,14 @@ function ResultForBarcode({ navigation, route }: ScreenProps<'Result'>) {
   const { profile } = useProfile();
   const [state, setState] = useState<LoadState>({ kind: 'loading' });
   const [alternatives, setAlternatives] = useState<ProductResult[]>([]);
+  const [comparison, setComparison] = useState<'loading' | 'done' | 'failed'>('loading');
 
   const loader = useMemo(() => createResultLoader({
     getProduct, getAlternatives, addToHistory,
     loading: () => setState({ kind: 'loading' }),
     ready: (result) => setState({ kind: 'ready', result }),
     alternatives: setAlternatives,
+    comparison: setComparison,
     error: (err) => {
       if (err instanceof NotFoundError) setState({ kind: 'not_found' });
       else if (err instanceof SourceUnavailableError) setState({ kind: 'source_down' });
@@ -110,7 +113,8 @@ function ResultForBarcode({ navigation, route }: ScreenProps<'Result'>) {
         <Details
           result={state.result}
           alerts={profileAlerts(profile, state.result.product, state.result.score, state.result.evidence)}
-          alternatives={alternatives}
+          alternatives={alternatives.filter(a => comparable(state.result, a))}
+          comparison={comparison}
           onOpen={(code) => navigation.push('Result', { barcode: code })}
           onScanNext={() => navigation.navigate('Scanner')}
           onEditAlerts={() => navigation.navigate('Onboarding', { editing: true })}
@@ -126,6 +130,7 @@ function Details({
   result,
   alerts,
   alternatives,
+  comparison,
   onOpen,
   onScanNext,
   onEditAlerts,
@@ -133,6 +138,7 @@ function Details({
   result: ProductResult;
   alerts: Alert[];
   alternatives: ProductResult[];
+  comparison: 'loading' | 'done' | 'failed';
   onOpen: (barcode: string) => void;
   onScanNext: () => void;
   onEditAlerts: () => void;
@@ -140,26 +146,28 @@ function Details({
   const { product, score, rank } = result;
   const view = evidenceView(result);
   const { fontScale } = useWindowDimensions();
-  const largePreview = preview.rating && fontScale > 1.2;
-  const rating = preview.rating ? ratingPreview(result, view) : null;
+  const controlled = !!score.rating;
+  const largePreview = (controlled || preview.rating) && fontScale > 1.2;
+  const rating = controlled || preview.rating ? ratingPreview(result, view) : null;
+  const compare = controlled ? rating?.show : !preview.rating;
   const changes = preview.warning ? metadataDifferences(result) : [];
   const tint = verdictStyle[score.verdict];
   const [showMethod, setShowMethod] = useState(false);
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <ProductHeader product={product} />
+      <ProductHeader product={product} controlled={controlled} />
 
       {rating && !rating.show ? (
         <Card style={styles.verdictCard}>
-          <Text style={styles.bold}>Rating preview · No final rating</Text>
+          <Text style={styles.bold}>{controlled ? 'No final rating' : 'Rating preview · No final rating'}</Text>
           <Text style={styles.body}>{rating.text}</Text>
           {measuredHighs(result, view).map(n =>
             <Text key={n.key} style={styles.bold}>High in {n.label.toLowerCase()}</Text>)}
         </Card>
       ) : (
         <Card style={styles.verdictCard}>
-          {rating && <Text style={styles.bold}>Rating preview · {rating.text}</Text>}
+          {rating && <Text style={styles.bold}>{controlled ? 'Draft rating · ' : 'Rating preview · '}{rating.text}</Text>}
           <View style={styles.verdictRow}>
             {!largePreview && <ScoreRing score={score.score} verdict={score.verdict} />}
             <View style={{ flex: 1, gap: 6 }}>
@@ -169,7 +177,7 @@ function Details({
             </View>
           </View>
           {!largePreview && score.score !== null && <VerdictScale score={score.score} verdict={score.verdict} />}
-          {!rating && rank ? <Standing rank={rank} /> : null}
+          {compare && rank ? <Standing rank={rank} controlled={controlled} /> : null}
           {score.missing.length > 0 && score.score !== null ? <LowConfidence missing={score.missing} /> : null}
           <TextButton label={showMethod ? 'Hide how this is scored' : 'How is this scored?'} icon="info" onPress={() => setShowMethod(!showMethod)} />
           {showMethod ? <Method result={result} /> : null}
@@ -204,7 +212,13 @@ function Details({
 
       {REVIEW && <DeclarationCard result={result} selected={alerts.map(a => a.id)} />}
 
-      {!rating && alternatives.length > 0 && (
+      {controlled && !rating?.show && <Text style={styles.body}>A full rating is needed to compare products.</Text>}
+      {controlled && compare && !alternatives.length && comparison !== 'loading' && (
+        <Text style={styles.body}>{comparison === 'failed'
+          ? 'Could not check alternatives. Try again later.'
+          : 'No higher-rated eligible alternatives in this category.'}</Text>
+      )}
+      {compare && alternatives.length > 0 && (
         <View>
           <SectionTitle title="Better choices" />
           <Text style={[styles.muted, { marginTop: -6, marginBottom: 10 }]}>Same category, ranked by score only. No brand pays to be here.</Text>
@@ -304,18 +318,18 @@ function EvidenceCard({ view }: { view: ReturnType<typeof evidenceView> }) {
       {open && (
         <View style={styles.evidenceDetails}>
           {view.details.map((line, index) => <Text style={styles.small} key={index}>{line}</Text>)}
-          {__DEV__ && !preview.rating && !!view.review && <Text style={styles.muted}>{view.review}</Text>}
+          {__DEV__ && !preview.rating && !view.controlled && !!view.review && <Text style={styles.muted}>{view.review}</Text>}
         </View>
       )}
     </Card>
   );
 }
 
-function ProductHeader({ product }: { product: Product }) {
+function ProductHeader({ product, controlled }: { product: Product; controlled: boolean }) {
   const status = {
     verified: { label: 'Record marked verified', color: colors.brand, bg: colors.brandSoft },
     community: { label: 'Community data', color: colors.amberText, bg: colors.amberBg },
-    provisional: { label: preview.rating ? 'Provisional record' : 'Provisional', color: colors.amberText, bg: colors.amberBg },
+    provisional: { label: controlled || preview.rating ? 'Provisional record' : 'Provisional', color: colors.amberText, bg: colors.amberBg },
     sample: { label: 'Demo product', color: colors.ink3, bg: colors.lineSoft },
   }[product.status];
   const veg = product.labels.includes('vegetarian');
@@ -386,14 +400,15 @@ const MISSING_LABEL: Record<string, string> = {
  * Says "we have scored" rather than implying every biscuit in India, because the
  * comparison is only ever against our own database.
  */
-function Standing({ rank }: { rank: CategoryRank }) {
+function Standing({ rank, controlled }: { rank: CategoryRank; controlled: boolean }) {
   const category = rank.category.replace(/-/g, ' ');
   return (
     <View style={styles.standing}>
       <Icon name="chart" size={16} color={colors.ink2} />
       <Text style={styles.standingText}>
-        Better than <Text style={styles.bold}>{rank.better_than_percent}%</Text> of the {rank.total} {category} we
-        have scored
+        Better than <Text style={styles.bold}>{rank.better_than_percent}%</Text> of {controlled
+          ? `${rank.total - 1} other eligible products in ${category}`
+          : `the ${rank.total} ${category} we have scored`}
       </Text>
     </View>
   );

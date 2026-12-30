@@ -25,11 +25,11 @@ export function ratingPreview(result: ProductResult, view = evidenceView(result)
   if (a.state === 'partial_nutrition' && view.gaps.length) {
     return { show: false, text: 'Partial nutrition information. Missing or unusable · ' + view.gaps.join(', ') };
   }
-  if (view.gaps.length || score.incomplete || !Number.isInteger(score.score)
-    || score.score === null || score.score < 0 || score.score > 100) return unknown;
+  if (view.gaps.length || score.incomplete) return unknown;
   if (a.state === 'provisional_nutrition' && !view.ingredientsAvailable) {
     return { show: false, text: 'Nutrition information available. Ingredient information is incomplete.' };
   }
+  if (!Number.isInteger(score.score) || score.score === null || score.score < 0 || score.score > 100) return unknown;
   if (a.state !== 'eligible' || !view.ingredientsAvailable || evidence.ingredient_text !== 'available'
     || !core.every(k => ['available', 'zero'].includes(evidence.core?.[k] ?? ''))
     || !['great', 'good', 'limit', 'avoid'].includes(score.verdict)) return unknown;

@@ -3,6 +3,8 @@ import { useCallback, useState } from 'react';
 import { Alert as RNAlert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { historyMode } from '../api/client';
+import { historyLabel, type Mode } from '../api/rating';
 import { Icon } from '../components/Icon';
 import { Logo } from '../components/Logo';
 import { ScorePill } from '../components/Score';
@@ -18,15 +20,20 @@ import { colors, radius } from '../theme';
 export default function HomeScreen({ navigation }: ScreenProps<'Home'>) {
   const { profile } = useProfile();
   const [history, setHistory] = useState<HistoryItem[]>([]);
+  const [current, setCurrent] = useState<Mode>('unsupported');
   const [query, setQuery] = useState('');
   const watching = profileLabels(profile);
 
   useFocusEffect(
     useCallback(() => {
       // Existing history predates mode tags. Hide old fictional scans in real mode and vice versa.
-      loadHistory().then(items => setHistory(items.filter(item =>
-        Boolean(demoProduct(item.barcode)) === DEMO_MODE
-      ))).catch(() => setHistory([]));
+      let active = true;
+      setCurrent('unsupported');
+      loadHistory().then(items => {
+        if (active) setHistory(items.filter(item => Boolean(demoProduct(item.barcode)) === DEMO_MODE));
+      }).catch(() => { if (active) setHistory([]); });
+      void historyMode().then(value => { if (active) setCurrent(value); }).catch(() => undefined);
+      return () => { active = false; };
     }, []),
   );
 
@@ -88,7 +95,7 @@ export default function HomeScreen({ navigation }: ScreenProps<'Home'>) {
             value={query}
             onChangeText={setQuery}
             onSubmitEditing={submitSearch}
-            placeholder={preview.rating ? 'Search products' : "Search 'makhana', 'oats', a brand…"}
+            placeholder={preview.rating || current === 'controlled' ? 'Search products' : "Search 'makhana', 'oats', a brand…"}
             placeholderTextColor="#6F7872"
             returnKeyType="search"
             accessibilityLabel="Search products"
@@ -152,7 +159,9 @@ export default function HomeScreen({ navigation }: ScreenProps<'Home'>) {
                     {[item.brand, item.quantity, timeAgo(item.scannedAt)].filter(Boolean).join(' · ')}
                   </Text>
                 </View>
-                {!preview.rating && <ScorePill score={item.score} verdict={item.verdict} />}
+                {historyLabel(current, item)
+                  ? <Text style={{ maxWidth: '40%', color: colors.ink2 }}>{historyLabel(current, item)}</Text>
+                  : (!preview.rating || current === 'controlled') && <ScorePill score={item.score} verdict={item.verdict} />}
               </Pressable>
             ))
           )}

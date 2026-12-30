@@ -1,12 +1,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import type { ProductResult, Verdict } from '../api/types';
+import type { ProductResult, ScoreResult, Verdict } from '../api/types';
 
 export interface HistoryItem {
   barcode: string;
   name: string;
   brand?: string | null;
   quantity?: string | null;
+  rating?: ScoreResult['rating'];
   score: number | null;
   verdict: Verdict;
   scannedAt: number;
@@ -32,6 +33,7 @@ export async function addToHistory(result: ProductResult): Promise<void> {
     name: result.product.name,
     brand: result.product.brand,
     quantity: result.product.quantity,
+    rating: result.score.rating,
     score: result.score.score,
     verdict: result.score.verdict,
     scannedAt: Date.now(),

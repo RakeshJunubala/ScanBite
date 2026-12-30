@@ -8,6 +8,7 @@ export interface ResultLoaderDependencies {
   loading: () => void;
   ready: (result: ProductResult) => void;
   alternatives: (results: ProductResult[]) => void;
+  comparison?: (status: 'loading' | 'done' | 'failed') => void;
   error: (error: unknown) => void;
 }
 
@@ -20,6 +21,7 @@ export function createResultLoader(deps: ResultLoaderDependencies) {
       const current = () => request === generation;
       deps.loading();
       deps.alternatives([]);
+      deps.comparison?.('loading');
       try {
         const result = await deps.getProduct(barcode);
         if (!current()) return;
@@ -27,8 +29,16 @@ export function createResultLoader(deps: ResultLoaderDependencies) {
         void deps.addToHistory(result).catch(() => undefined);
         // Independent failure must not turn a valid result into an error screen.
         void deps.getAlternatives(barcode).then(
-          (results) => { if (current()) deps.alternatives(results); },
-          () => { if (current()) deps.alternatives([]); },
+          (results) => {
+            if (!current()) return;
+            deps.alternatives(results);
+            deps.comparison?.('done');
+          },
+          () => {
+            if (!current()) return;
+            deps.alternatives([]);
+            deps.comparison?.('failed');
+          },
         );
       } catch (error) {
         if (current()) deps.error(error);

@@ -1,6 +1,7 @@
 import { API_URL, classifications, DEMO_MODE, POLICY, REVIEW } from '../config';
 import { demoAlternatives, demoProduct, demoSearch } from '../demo/demo';
-import type { ProductResult } from './types';
+import type { ProductResult, ScoreResult } from './types';
+import { decodeRating, mode, type Mode } from './rating';
 
 /** Nobody has this product: not us, and not Open Food Facts. */
 export class NotFoundError extends Error {}
@@ -24,6 +25,7 @@ async function getJson<T>(path: string): Promise<T> {
   try {
     response = await fetch(`${API_URL}${path}`, {
       headers: { Accept: 'application/json' },
+      cache: 'no-store',
       signal: controller.signal,
     });
   } catch (err) {
@@ -38,6 +40,12 @@ async function getJson<T>(path: string): Promise<T> {
   return (await response.json()) as T;
 }
 
+export async function historyMode(): Promise<Mode> {
+  if (DEMO_MODE) return 'legacy';
+  const health = await getJson<{ status: string; rating?: ScoreResult['rating'] }>('/health');
+  return health.status === 'ok' ? mode(health) : 'unsupported';
+}
+
 export async function getProduct(barcode: string): Promise<ProductResult> {
   if (DEMO_MODE) {
     const hit = demoProduct(barcode);
@@ -47,17 +55,17 @@ export async function getProduct(barcode: string): Promise<ProductResult> {
   const query = classifications ? '?review=true&policy=' + POLICY : REVIEW ? '?review=true' : '';
   const result = await getJson<ProductResult>(`/v1/products/${encodeURIComponent(barcode)}${query}`);
   if (result.product.status === 'sample') throw new NotFoundError(barcode);
-  return result;
+  return decodeRating(result);
 }
 
 export async function getAlternatives(barcode: string): Promise<ProductResult[]> {
   if (DEMO_MODE) return demoAlternatives(barcode);
   const results = await getJson<ProductResult[]>(`/v1/products/${encodeURIComponent(barcode)}/alternatives`);
-  return results.filter(r => r.product.status !== 'sample');
+  return results.filter(r => r.product.status !== 'sample').map(decodeRating);
 }
 
 export async function search(query: string): Promise<ProductResult[]> {
   if (DEMO_MODE) return demoSearch(query);
   const results = await getJson<ProductResult[]>(`/v1/search?q=${encodeURIComponent(query)}`);
-  return results.filter(r => r.product.status !== 'sample');
+  return results.filter(r => r.product.status !== 'sample').map(decodeRating);
 }

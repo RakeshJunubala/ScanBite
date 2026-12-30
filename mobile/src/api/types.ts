@@ -64,6 +64,7 @@ export interface ProcessingFlag {
 }
 
 export interface ScoreResult {
+  rating?: { version: string; policy: string; state: string; withheld: boolean };
   score: number | null;
   verdict: Verdict;
   reason: string;
