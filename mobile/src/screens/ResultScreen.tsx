@@ -8,7 +8,8 @@ import { Icon, type IconName } from '../components/Icon';
 import { PackImage } from '../components/PackImage';
 import { ScorePill, ScoreRing, VerdictScale } from '../components/Score';
 import { Card, IconButton, PrimaryButton, SecondaryButton, SectionTitle, Tag, TextButton } from '../components/ui';
-import { API_URL, preview, REVIEW, SUPPORT_EMAIL } from '../config';
+import { API_URL, preview, recommendations, REVIEW, SUPPORT_EMAIL } from '../config';
+import { Recommendations } from '../components/Recommendations';
 import { measuredHighs, metadataDifferences, ratingPreview } from '../api/preview';
 import { DeclarationCard } from '../components/DeclarationCard';
 import { addToHistory } from '../history/storage';
@@ -212,36 +213,37 @@ function Details({
 
       {REVIEW && <DeclarationCard result={result} selected={alerts.map(a => a.id)} />}
 
-      {controlled && !rating?.show && <Text style={styles.body}>A full rating is needed to compare products.</Text>}
-      {controlled && compare && !alternatives.length && comparison !== 'loading' && (
-        <Text style={styles.body}>{comparison === 'failed'
-          ? 'Could not check alternatives. Try again later.'
-          : 'No higher-rated eligible alternatives in this category.'}</Text>
-      )}
-      {compare && alternatives.length > 0 && (
-        <View>
-          <SectionTitle title="Better choices" />
-          <Text style={[styles.muted, { marginTop: -6, marginBottom: 10 }]}>Same category, ranked by score only. No brand pays to be here.</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingRight: 16 }}>
-            {alternatives.map((alt) => (
-              <Pressable key={alt.product.barcode} onPress={() => onOpen(alt.product.barcode)} accessibilityRole="button" style={styles.altCard}>
-                <PackImage uri={alt.product.image_url} style={styles.altImage} />
-                <Text style={styles.altName} numberOfLines={2}>
-                  {alt.product.name}
-                </Text>
-                <Text style={styles.small} numberOfLines={1}>
-                  {[alt.product.brand, alt.product.quantity].filter(Boolean).join(' · ')}
-                </Text>
-                <ScorePill score={alt.score.score} verdict={alt.score.verdict} />
-                {alt.score.score !== null && score.score !== null ? (
-                  <Text style={styles.altDelta}>+{alt.score.score - score.score} points</Text>
-                ) : null}
-              </Pressable>
-            ))}
-          </ScrollView>
-        </View>
-      )}
-
+      {recommendations ? <Recommendations key={product.barcode} source={result} /> : <>
+        {controlled && !rating?.show && <Text style={styles.body}>A full rating is needed to compare products.</Text>}
+        {controlled && compare && !alternatives.length && comparison !== 'loading' && (
+          <Text style={styles.body}>{comparison === 'failed'
+            ? 'Could not check alternatives. Try again later.'
+            : 'No higher-rated eligible alternatives in this category.'}</Text>
+        )}
+        {compare && alternatives.length > 0 && (
+          <View>
+            <SectionTitle title="Better choices" />
+            <Text style={[styles.muted, { marginTop: -6, marginBottom: 10 }]}>Same category, ranked by score only. No brand pays to be here.</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingRight: 16 }}>
+              {alternatives.map((alt) => (
+                <Pressable key={alt.product.barcode} onPress={() => onOpen(alt.product.barcode)} accessibilityRole="button" style={styles.altCard}>
+                  <PackImage uri={alt.product.image_url} style={styles.altImage} />
+                  <Text style={styles.altName} numberOfLines={2}>
+                    {alt.product.name}
+                  </Text>
+                  <Text style={styles.small} numberOfLines={1}>
+                    {[alt.product.brand, alt.product.quantity].filter(Boolean).join(' · ')}
+                  </Text>
+                  <ScorePill score={alt.score.score} verdict={alt.score.verdict} />
+                  {alt.score.score !== null && score.score !== null ? (
+                    <Text style={styles.altDelta}>+{alt.score.score - score.score} points</Text>
+                  ) : null}
+                </Pressable>
+              ))}
+            </ScrollView>
+          </View>
+        )}
+      </>}
       <Nutrition product={product} nutrients={score.nutrients} />
 
       {score.additives.length > 0 && <Additives additives={score.additives} />}

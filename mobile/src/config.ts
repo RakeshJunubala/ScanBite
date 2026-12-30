@@ -32,6 +32,8 @@ export const preview = controls(dev, DEMO_MODE, {
   allergen: process.env.EXPO_PUBLIC_ALLERGEN_REVIEW,
   warning: process.env.EXPO_PUBLIC_WARNING_REVIEW,
 });
+export const recommendations = dev === true && !DEMO_MODE
+  && process.env.EXPO_PUBLIC_RECOMMENDATIONS === '1.0.0';
 export const classifications = preview.diet || preview.allergen;
 export const REVIEW = classifications || reviewEnabled(dev, process.env.EXPO_PUBLIC_DECLARATION_REVIEW, DEMO_MODE);
 

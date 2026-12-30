@@ -1,0 +1,1199 @@
+{
+  "89000816": {
+    "source": {
+      "product": {
+        "barcode": "89000816",
+        "name": "Happydent",
+        "brand": "Happydent",
+        "quantity": "1",
+        "category": "snacks",
+        "category_tags": [],
+        "is_drink": false,
+        "nutriments": {
+          "energy_kcal": null,
+          "fat_g": null,
+          "saturated_fat_g": null,
+          "trans_fat_g": null,
+          "sugars_g": null,
+          "added_sugars_g": null,
+          "sodium_mg": null,
+          "fibre_g": null,
+          "protein_g": null,
+          "fruit_veg_nuts_pct": null
+        },
+        "serving_size_g": 15.4,
+        "ingredients_text": null,
+        "additives": [],
+        "allergens": [],
+        "traces": [],
+        "labels": [],
+        "image_url": "https://images.openfoodfacts.org/images/products/000/008/900/0816/front_en.4.400.jpg",
+        "status": "community"
+      },
+      "score": {
+        "score": null,
+        "verdict": "unknown",
+        "reason": "Insufficient or invalid information for a rating.",
+        "nutrients": [],
+        "additives": [],
+        "processing": [],
+        "breakdown": {
+          "nutrition": null,
+          "additive_penalty": 0.0,
+          "processing_penalty": 0.0,
+          "caps_applied": []
+        },
+        "incomplete": true,
+        "missing": [
+          "energy_kcal",
+          "sugars_g",
+          "saturated_fat_g",
+          "sodium_mg"
+        ],
+        "method_version": "0.2.1-draft",
+        "rating": {
+          "version": "1.0.0",
+          "policy": "pilot-1",
+          "state": "unknown",
+          "withheld": true
+        }
+      },
+      "rank": null,
+      "evidence": {
+        "schema_version": "1.1.0",
+        "nutrition_rating": "unrated",
+        "core": {
+          "energy_kcal": "missing",
+          "sugars_g": "missing",
+          "saturated_fat_g": "missing",
+          "sodium_mg": "missing"
+        },
+        "missing_core": [
+          "energy_kcal",
+          "sugars_g",
+          "saturated_fat_g",
+          "sodium_mg"
+        ],
+        "ingredient_text": "missing",
+        "exhaustive_ingredients": "unknown",
+        "unknown_additive_codes": [],
+        "unresolved_additive_origins": [],
+        "inferred_animal_additives": [],
+        "source_labels": null,
+        "vegetarian_claim": "unknown",
+        "allergen_evidence": "unknown",
+        "reported_allergens": null,
+        "reported_traces": null,
+        "provenance": "community",
+        "source_version": "off-api-v2",
+        "human_verification": "unknown",
+        "independent_packaging_evidence": "unknown",
+        "freshness": "unknown"
+      },
+      "assessment": {
+        "mode": "shadow",
+        "policy_version": "pilot-1",
+        "state": "unknown",
+        "composite_eligible": false
+      }
+    },
+    "response": {
+      "version": "1.0.0",
+      "policy": "comparability-1",
+      "ranking": "ranking-1",
+      "barcode": "89000816",
+      "source_score": null,
+      "minimum": 5,
+      "basis": null,
+      "subtype": null,
+      "purpose": null,
+      "state": "source_unrated",
+      "limited": false,
+      "items": []
+    }
+  },
+  "8906131685029": {
+    "source": {
+      "product": {
+        "barcode": "8906131685029",
+        "name": "Slurrp Farm Milky Choco Chip Cookies",
+        "brand": "Slurrp Farm",
+        "quantity": "80 g",
+        "category": "biscuits",
+        "category_tags": [
+          "en:biscuits"
+        ],
+        "is_drink": false,
+        "nutriments": {
+          "energy_kcal": 398.0,
+          "fat_g": 15.1,
+          "saturated_fat_g": 2.6,
+          "trans_fat_g": 0.0,
+          "sugars_g": 24.7,
+          "added_sugars_g": 24.5,
+          "sodium_mg": 236.0,
+          "fibre_g": 5.7,
+          "protein_g": 7.7,
+          "fruit_veg_nuts_pct": null
+        },
+        "serving_size_g": 8.0,
+        "ingredients_text": "Cookies: multigrain flour blend (43%) (whole wheat, jowar), rice bran oil (11%), jaggery (11%), sugar (11%), cocoa powder (3.5%), skimmed milk powder, corn flour, nature-identical flavours, raising agent (baking soda), salt, natural emulsifier (sunflower lecithin), xanthan gum, antioxidant (natural rosemary). White chocolate chips (8.6%): sugar, non-hydrogenated edible oil, whole milk powder, skimmed milk powder.",
+        "additives": [],
+        "allergens": [
+          "milk",
+          "wheat"
+        ],
+        "traces": [
+          "tree nuts"
+        ],
+        "labels": [],
+        "image_url": "https://cdn.shopify.com/s/files/1/0178/3798/1796/files/MilkyChoco-chipCookieListing_D2C_1500x1500_1copy.jpg?v=1783411103",
+        "status": "provisional"
+      },
+      "score": {
+        "score": 49,
+        "verdict": "limit",
+        "reason": "High in sugar.",
+        "nutrients": [
+          {
+            "key": "sugars_g",
+            "label": "Sugar",
+            "value": 24.7,
+            "unit": "g",
+            "kind": "negative",
+            "level": "high",
+            "percent_daily": 49,
+            "per_serving": 2.0
+          },
+          {
+            "key": "saturated_fat_g",
+            "label": "Saturated fat",
+            "value": 2.6,
+            "unit": "g",
+            "kind": "negative",
+            "level": "medium",
+            "percent_daily": 12,
+            "per_serving": 0.2
+          },
+          {
+            "key": "sodium_mg",
+            "label": "Sodium",
+            "value": 236.0,
+            "unit": "mg",
+            "kind": "negative",
+            "level": "medium",
+            "percent_daily": 12,
+            "per_serving": 18.9
+          },
+          {
+            "key": "fibre_g",
+            "label": "Fibre",
+            "value": 5.7,
+            "unit": "g",
+            "kind": "positive",
+            "level": "medium",
+            "percent_daily": null,
+            "per_serving": 0.5
+          },
+          {
+            "key": "protein_g",
+            "label": "Protein",
+            "value": 7.7,
+            "unit": "g",
+            "kind": "positive",
+            "level": "low",
+            "percent_daily": null,
+            "per_serving": 0.6
+          },
+          {
+            "key": "energy_kcal",
+            "label": "Energy",
+            "value": 398.0,
+            "unit": "kcal",
+            "kind": "neutral",
+            "level": null,
+            "percent_daily": 20,
+            "per_serving": 31.8
+          }
+        ],
+        "additives": [],
+        "processing": [
+          {
+            "key": "added_sugar_top3",
+            "label": "Added sugar is among the first three ingredients",
+            "penalty": 0.05
+          }
+        ],
+        "breakdown": {
+          "nutrition": 52.1,
+          "additive_penalty": 0.0,
+          "processing_penalty": 0.05,
+          "caps_applied": []
+        },
+        "incomplete": false,
+        "missing": [],
+        "method_version": "0.2.1-draft",
+        "rating": {
+          "version": "1.0.0",
+          "policy": "pilot-1",
+          "state": "eligible",
+          "withheld": false
+        }
+      },
+      "rank": {
+        "category": "biscuits",
+        "better_than_percent": 97,
+        "total": 79
+      },
+      "evidence": {
+        "schema_version": "1.1.0",
+        "nutrition_rating": "calculated",
+        "core": {
+          "energy_kcal": "available",
+          "sugars_g": "available",
+          "saturated_fat_g": "available",
+          "sodium_mg": "available"
+        },
+        "missing_core": [],
+        "ingredient_text": "available",
+        "exhaustive_ingredients": "unknown",
+        "unknown_additive_codes": [],
+        "unresolved_additive_origins": [],
+        "inferred_animal_additives": [],
+        "source_labels": null,
+        "vegetarian_claim": "unknown",
+        "allergen_evidence": "reported",
+        "reported_allergens": [
+          "milk",
+          "wheat"
+        ],
+        "reported_traces": [
+          "tree nuts"
+        ],
+        "provenance": "provisional",
+        "source_version": "non-off-store-expansion-2-20261021",
+        "human_verification": "unknown",
+        "independent_packaging_evidence": "unknown",
+        "freshness": "scheduled"
+      },
+      "assessment": {
+        "mode": "shadow",
+        "policy_version": "pilot-1",
+        "state": "eligible",
+        "composite_eligible": true
+      }
+    },
+    "response": {
+      "version": "1.0.0",
+      "policy": "comparability-1",
+      "ranking": "ranking-1",
+      "barcode": "8906131685029",
+      "source_score": 49,
+      "minimum": 5,
+      "basis": "100 g",
+      "subtype": "Chocolate cookie",
+      "purpose": "Sweet biscuit",
+      "state": "no_gain",
+      "limited": false,
+      "items": []
+    }
+  },
+  "8908006217083": {
+    "source": {
+      "product": {
+        "barcode": "8908006217083",
+        "name": "Slurrp Farm Banana Choco-Chip Millet Pancake Mix",
+        "brand": "Slurrp Farm",
+        "quantity": "150 g",
+        "category": "breakfast-cereals",
+        "category_tags": [
+          "en:breakfast-cereals"
+        ],
+        "is_drink": false,
+        "nutriments": {
+          "energy_kcal": 400.25,
+          "fat_g": 6.75,
+          "saturated_fat_g": 2.0,
+          "trans_fat_g": 0.0,
+          "sugars_g": 29.25,
+          "added_sugars_g": 24.0,
+          "sodium_mg": 264.0,
+          "fibre_g": 6.0,
+          "protein_g": 7.0,
+          "fruit_veg_nuts_pct": null
+        },
+        "serving_size_g": 40.0,
+        "ingredients_text": "Multigrain flour blend (oats, foxtail millet, amaranth, jowar) (55%), jaggery (12.5%), raw unrefined sugar (12.5%), banana fruit powder (8%), milk chocolate chips (5%), rolled oats, barley malt, iodised salt, cinnamon powder, raising agents (baking soda, baking powder), nature-identical flavouring substances.",
+        "additives": [],
+        "allergens": [
+          "milk",
+          "barley",
+          "gluten"
+        ],
+        "traces": [
+          "wheat",
+          "tree nuts"
+        ],
+        "labels": [],
+        "image_url": "https://cdn.shopify.com/s/files/1/0178/3798/1796/files/1_Banana-Choco-chip-Pancake_D2C_1500x1500_db1cbc2a-23fa-42e0-be64-40288966083b.jpg?v=1774596555",
+        "status": "provisional"
+      },
+      "score": {
+        "score": 46,
+        "verdict": "limit",
+        "reason": "High in sugar.",
+        "nutrients": [
+          {
+            "key": "sugars_g",
+            "label": "Sugar",
+            "value": 29.2,
+            "unit": "g",
+            "kind": "negative",
+            "level": "high",
+            "percent_daily": 58,
+            "per_serving": 11.7
+          },
+          {
+            "key": "saturated_fat_g",
+            "label": "Saturated fat",
+            "value": 2.0,
+            "unit": "g",
+            "kind": "negative",
+            "level": "medium",
+            "percent_daily": 9,
+            "per_serving": 0.8
+          },
+          {
+            "key": "sodium_mg",
+            "label": "Sodium",
+            "value": 264.0,
+            "unit": "mg",
+            "kind": "negative",
+            "level": "medium",
+            "percent_daily": 13,
+            "per_serving": 105.6
+          },
+          {
+            "key": "fibre_g",
+            "label": "Fibre",
+            "value": 6.0,
+            "unit": "g",
+            "kind": "positive",
+            "level": "high",
+            "percent_daily": null,
+            "per_serving": 2.4
+          },
+          {
+            "key": "protein_g",
+            "label": "Protein",
+            "value": 7.0,
+            "unit": "g",
+            "kind": "positive",
+            "level": "low",
+            "percent_daily": null,
+            "per_serving": 2.8
+          },
+          {
+            "key": "energy_kcal",
+            "label": "Energy",
+            "value": 400.0,
+            "unit": "kcal",
+            "kind": "neutral",
+            "level": null,
+            "percent_daily": 20,
+            "per_serving": 160.1
+          }
+        ],
+        "additives": [],
+        "processing": [
+          {
+            "key": "added_sugar_top3",
+            "label": "Added sugar is among the first three ingredients",
+            "penalty": 0.05
+          }
+        ],
+        "breakdown": {
+          "nutrition": 48.3,
+          "additive_penalty": 0.0,
+          "processing_penalty": 0.05,
+          "caps_applied": []
+        },
+        "incomplete": false,
+        "missing": [],
+        "method_version": "0.2.1-draft",
+        "rating": {
+          "version": "1.0.0",
+          "policy": "pilot-1",
+          "state": "eligible",
+          "withheld": false
+        }
+      },
+      "rank": {
+        "category": "breakfast-cereals",
+        "better_than_percent": 22,
+        "total": 38
+      },
+      "evidence": {
+        "schema_version": "1.1.0",
+        "nutrition_rating": "calculated",
+        "core": {
+          "energy_kcal": "available",
+          "sugars_g": "available",
+          "saturated_fat_g": "available",
+          "sodium_mg": "available"
+        },
+        "missing_core": [],
+        "ingredient_text": "available",
+        "exhaustive_ingredients": "unknown",
+        "unknown_additive_codes": [],
+        "unresolved_additive_origins": [],
+        "inferred_animal_additives": [],
+        "source_labels": null,
+        "vegetarian_claim": "unknown",
+        "allergen_evidence": "reported",
+        "reported_allergens": [
+          "milk",
+          "barley",
+          "gluten"
+        ],
+        "reported_traces": [
+          "wheat",
+          "tree nuts"
+        ],
+        "provenance": "provisional",
+        "source_version": "non-off-store-expansion-20261021",
+        "human_verification": "unknown",
+        "independent_packaging_evidence": "unknown",
+        "freshness": "scheduled"
+      },
+      "assessment": {
+        "mode": "shadow",
+        "policy_version": "pilot-1",
+        "state": "eligible",
+        "composite_eligible": true
+      }
+    },
+    "response": {
+      "version": "1.0.0",
+      "policy": "comparability-1",
+      "ranking": "ranking-1",
+      "barcode": "8908006217083",
+      "source_score": 46,
+      "minimum": 5,
+      "basis": "100 g dry",
+      "subtype": "Pancake mix",
+      "purpose": "Pancake mix",
+      "state": "matches",
+      "limited": false,
+      "items": [
+        {
+          "candidate": {
+            "product": {
+              "barcode": "8908006217915",
+              "name": "Slurrp Farm Classic Millet Pancake Mix",
+              "brand": "Slurrp Farm",
+              "quantity": "150 g",
+              "category": "breakfast-cereals",
+              "category_tags": [
+                "en:breakfast-cereals"
+              ],
+              "is_drink": false,
+              "nutriments": {
+                "energy_kcal": 402.0,
+                "fat_g": 6.8,
+                "saturated_fat_g": 1.2,
+                "trans_fat_g": 0.0,
+                "sugars_g": 18.2,
+                "added_sugars_g": 15.0,
+                "sodium_mg": 284.9,
+                "fibre_g": 7.9,
+                "protein_g": 7.8,
+                "fruit_veg_nuts_pct": null
+              },
+              "serving_size_g": 40.0,
+              "ingredients_text": "Supergrain blend (76%) (jowar flour, foxtail millet flour, oat flour), raw unrefined sugar (15%), banana powder (5%), natural flavour, baking powder, flaxseed powder, raising agent (baking soda) (INS 500(ii)), iodised salt.",
+              "additives": [],
+              "allergens": [
+                "oats"
+              ],
+              "traces": [
+                "wheat",
+                "tree nuts"
+              ],
+              "labels": [],
+              "image_url": "https://cdn.shopify.com/s/files/1/0178/3798/1796/files/a4acbfb5-aae1-4517-934b-3e2fb3694864.png?v=1710843064",
+              "status": "provisional"
+            },
+            "score": {
+              "score": 67,
+              "verdict": "good",
+              "reason": "Good source of fibre.",
+              "nutrients": [
+                {
+                  "key": "sugars_g",
+                  "label": "Sugar",
+                  "value": 18.2,
+                  "unit": "g",
+                  "kind": "negative",
+                  "level": "medium",
+                  "percent_daily": 36,
+                  "per_serving": 7.3
+                },
+                {
+                  "key": "saturated_fat_g",
+                  "label": "Saturated fat",
+                  "value": 1.2,
+                  "unit": "g",
+                  "kind": "negative",
+                  "level": "low",
+                  "percent_daily": 5,
+                  "per_serving": 0.5
+                },
+                {
+                  "key": "sodium_mg",
+                  "label": "Sodium",
+                  "value": 284.9,
+                  "unit": "mg",
+                  "kind": "negative",
+                  "level": "medium",
+                  "percent_daily": 14,
+                  "per_serving": 114.0
+                },
+                {
+                  "key": "fibre_g",
+                  "label": "Fibre",
+                  "value": 7.9,
+                  "unit": "g",
+                  "kind": "positive",
+                  "level": "high",
+                  "percent_daily": null,
+                  "per_serving": 3.2
+                },
+                {
+                  "key": "protein_g",
+                  "label": "Protein",
+                  "value": 7.8,
+                  "unit": "g",
+                  "kind": "positive",
+                  "level": "low",
+                  "percent_daily": null,
+                  "per_serving": 3.1
+                },
+                {
+                  "key": "energy_kcal",
+                  "label": "Energy",
+                  "value": 402.0,
+                  "unit": "kcal",
+                  "kind": "neutral",
+                  "level": null,
+                  "percent_daily": 20,
+                  "per_serving": 160.8
+                }
+              ],
+              "additives": [
+                {
+                  "code": "500(ii)",
+                  "name": "Sodium carbonates (baking soda)",
+                  "function": "Raising agent",
+                  "risk": "none",
+                  "note": null,
+                  "known": true,
+                  "animal": "no"
+                }
+              ],
+              "processing": [
+                {
+                  "key": "added_sugar_top3",
+                  "label": "Added sugar is among the first three ingredients",
+                  "penalty": 0.05
+                }
+              ],
+              "breakdown": {
+                "nutrition": 70.6,
+                "additive_penalty": 0.0,
+                "processing_penalty": 0.05,
+                "caps_applied": []
+              },
+              "incomplete": false,
+              "missing": [],
+              "method_version": "0.2.1-draft",
+              "rating": {
+                "version": "1.0.0",
+                "policy": "pilot-1",
+                "state": "eligible",
+                "withheld": false
+              }
+            },
+            "rank": null,
+            "evidence": {
+              "schema_version": "1.1.0",
+              "nutrition_rating": "calculated",
+              "core": {
+                "energy_kcal": "available",
+                "sugars_g": "available",
+                "saturated_fat_g": "available",
+                "sodium_mg": "available"
+              },
+              "missing_core": [],
+              "ingredient_text": "available",
+              "exhaustive_ingredients": "unknown",
+              "unknown_additive_codes": [],
+              "unresolved_additive_origins": [],
+              "inferred_animal_additives": [],
+              "source_labels": null,
+              "vegetarian_claim": "unknown",
+              "allergen_evidence": "reported",
+              "reported_allergens": [
+                "oats"
+              ],
+              "reported_traces": [
+                "wheat",
+                "tree nuts"
+              ],
+              "provenance": "provisional",
+              "source_version": "non-off-store-expansion-20261021",
+              "human_verification": "unknown",
+              "independent_packaging_evidence": "unknown",
+              "freshness": "scheduled"
+            },
+            "assessment": {
+              "mode": "shadow",
+              "policy_version": "pilot-1",
+              "state": "eligible",
+              "composite_eligible": true
+            }
+          },
+          "relation": "direct",
+          "subtype": "Pancake mix",
+          "points": 21,
+          "changes": [
+            {
+              "key": "sugars_g",
+              "from": 29.25,
+              "to": 18.2,
+              "delta": -11.05,
+              "percent": -37.78,
+              "effect": "better"
+            },
+            {
+              "key": "saturated_fat_g",
+              "from": 2.0,
+              "to": 1.2,
+              "delta": -0.8,
+              "percent": -40.0,
+              "effect": "better"
+            },
+            {
+              "key": "sodium_mg",
+              "from": 264.0,
+              "to": 284.9,
+              "delta": 20.9,
+              "percent": 7.92,
+              "effect": "tradeoff"
+            },
+            {
+              "key": "fibre_g",
+              "from": 6.0,
+              "to": 7.9,
+              "delta": 1.9,
+              "percent": 31.67,
+              "effect": "better"
+            },
+            {
+              "key": "protein_g",
+              "from": 7.0,
+              "to": 7.8,
+              "delta": 0.8,
+              "percent": 11.43,
+              "effect": "better"
+            },
+            {
+              "key": "energy_kcal",
+              "from": 400.25,
+              "to": 402.0,
+              "delta": 1.75,
+              "percent": 0.44,
+              "effect": "tradeoff"
+            }
+          ],
+          "missing": [],
+          "limitations": [
+            "verification_unknown",
+            "basis_inferred"
+          ],
+          "family": "unconfirmed",
+          "other_packs": 0,
+          "repeat_line": false
+        },
+        {
+          "candidate": {
+            "product": {
+              "barcode": "8908006217892",
+              "name": "Slurrp Farm Blueberry Millet Pancake Mix",
+              "brand": "Slurrp Farm",
+              "quantity": "150 g",
+              "category": "breakfast-cereals",
+              "category_tags": [
+                "en:breakfast-cereals"
+              ],
+              "is_drink": false,
+              "nutriments": {
+                "energy_kcal": 386.25,
+                "fat_g": 5.749999999999999,
+                "saturated_fat_g": 1.0,
+                "trans_fat_g": 0.0,
+                "sugars_g": 25.25,
+                "added_sugars_g": 20.0,
+                "sodium_mg": 235.5,
+                "fibre_g": 7.0,
+                "protein_g": 7.0,
+                "fruit_veg_nuts_pct": null
+              },
+              "serving_size_g": 40.0,
+              "ingredients_text": "Multigrain flour blend (jowar, oat, foxtail millet) (65%), raw unrefined sugar (20%), banana fruit powder (5%), blueberries and cranberries (dried), raising agents (baking soda, baking powder), nature-identical flavouring substances, iodised salt.",
+              "additives": [],
+              "allergens": [
+                "oats"
+              ],
+              "traces": [
+                "wheat",
+                "tree nuts"
+              ],
+              "labels": [],
+              "image_url": "https://cdn.shopify.com/s/files/1/0178/3798/1796/files/1_Blueberry-Pancake_D2C_1500x1500_bc9d3974-b5b9-4d47-87b8-60b3780242d9.jpg?v=1774594183",
+              "status": "provisional"
+            },
+            "score": {
+              "score": 61,
+              "verdict": "good",
+              "reason": "High in sugar.",
+              "nutrients": [
+                {
+                  "key": "sugars_g",
+                  "label": "Sugar",
+                  "value": 25.2,
+                  "unit": "g",
+                  "kind": "negative",
+                  "level": "high",
+                  "percent_daily": 50,
+                  "per_serving": 10.1
+                },
+                {
+                  "key": "saturated_fat_g",
+                  "label": "Saturated fat",
+                  "value": 1.0,
+                  "unit": "g",
+                  "kind": "negative",
+                  "level": "low",
+                  "percent_daily": 5,
+                  "per_serving": 0.4
+                },
+                {
+                  "key": "sodium_mg",
+                  "label": "Sodium",
+                  "value": 235.5,
+                  "unit": "mg",
+                  "kind": "negative",
+                  "level": "medium",
+                  "percent_daily": 12,
+                  "per_serving": 94.2
+                },
+                {
+                  "key": "fibre_g",
+                  "label": "Fibre",
+                  "value": 7.0,
+                  "unit": "g",
+                  "kind": "positive",
+                  "level": "high",
+                  "percent_daily": null,
+                  "per_serving": 2.8
+                },
+                {
+                  "key": "protein_g",
+                  "label": "Protein",
+                  "value": 7.0,
+                  "unit": "g",
+                  "kind": "positive",
+                  "level": "low",
+                  "percent_daily": null,
+                  "per_serving": 2.8
+                },
+                {
+                  "key": "energy_kcal",
+                  "label": "Energy",
+                  "value": 386.0,
+                  "unit": "kcal",
+                  "kind": "neutral",
+                  "level": null,
+                  "percent_daily": 19,
+                  "per_serving": 154.5
+                }
+              ],
+              "additives": [],
+              "processing": [
+                {
+                  "key": "added_sugar_top3",
+                  "label": "Added sugar is among the first three ingredients",
+                  "penalty": 0.05
+                }
+              ],
+              "breakdown": {
+                "nutrition": 64.4,
+                "additive_penalty": 0.0,
+                "processing_penalty": 0.05,
+                "caps_applied": []
+              },
+              "incomplete": false,
+              "missing": [],
+              "method_version": "0.2.1-draft",
+              "rating": {
+                "version": "1.0.0",
+                "policy": "pilot-1",
+                "state": "eligible",
+                "withheld": false
+              }
+            },
+            "rank": null,
+            "evidence": {
+              "schema_version": "1.1.0",
+              "nutrition_rating": "calculated",
+              "core": {
+                "energy_kcal": "available",
+                "sugars_g": "available",
+                "saturated_fat_g": "available",
+                "sodium_mg": "available"
+              },
+              "missing_core": [],
+              "ingredient_text": "available",
+              "exhaustive_ingredients": "unknown",
+              "unknown_additive_codes": [],
+              "unresolved_additive_origins": [],
+              "inferred_animal_additives": [],
+              "source_labels": null,
+              "vegetarian_claim": "unknown",
+              "allergen_evidence": "reported",
+              "reported_allergens": [
+                "oats"
+              ],
+              "reported_traces": [
+                "wheat",
+                "tree nuts"
+              ],
+              "provenance": "provisional",
+              "source_version": "non-off-store-expansion-20261021",
+              "human_verification": "unknown",
+              "independent_packaging_evidence": "unknown",
+              "freshness": "scheduled"
+            },
+            "assessment": {
+              "mode": "shadow",
+              "policy_version": "pilot-1",
+              "state": "eligible",
+              "composite_eligible": true
+            }
+          },
+          "relation": "direct",
+          "subtype": "Pancake mix",
+          "points": 15,
+          "changes": [
+            {
+              "key": "sugars_g",
+              "from": 29.25,
+              "to": 25.25,
+              "delta": -4.0,
+              "percent": -13.68,
+              "effect": "better"
+            },
+            {
+              "key": "saturated_fat_g",
+              "from": 2.0,
+              "to": 1.0,
+              "delta": -1.0,
+              "percent": -50.0,
+              "effect": "better"
+            },
+            {
+              "key": "sodium_mg",
+              "from": 264.0,
+              "to": 235.5,
+              "delta": -28.5,
+              "percent": -10.8,
+              "effect": "better"
+            },
+            {
+              "key": "fibre_g",
+              "from": 6.0,
+              "to": 7.0,
+              "delta": 1.0,
+              "percent": 16.67,
+              "effect": "better"
+            },
+            {
+              "key": "protein_g",
+              "from": 7.0,
+              "to": 7.0,
+              "delta": 0.0,
+              "percent": 0,
+              "effect": "same"
+            },
+            {
+              "key": "energy_kcal",
+              "from": 400.25,
+              "to": 386.25,
+              "delta": -14.0,
+              "percent": -3.5,
+              "effect": "better"
+            }
+          ],
+          "missing": [],
+          "limitations": [
+            "verification_unknown",
+            "basis_inferred"
+          ],
+          "family": "unconfirmed",
+          "other_packs": 0,
+          "repeat_line": false
+        },
+        {
+          "candidate": {
+            "product": {
+              "barcode": "8908006217090",
+              "name": "Slurrp Farm Chocolate Millet Pancake Mix",
+              "brand": "Slurrp Farm",
+              "quantity": "150 g",
+              "category": "breakfast-cereals",
+              "category_tags": [
+                "en:breakfast-cereals"
+              ],
+              "is_drink": false,
+              "nutriments": {
+                "energy_kcal": 383.2,
+                "fat_g": 3.6,
+                "saturated_fat_g": 0.8,
+                "trans_fat_g": 0.0,
+                "sugars_g": 24.7,
+                "added_sugars_g": 24.0,
+                "sodium_mg": 297.4,
+                "fibre_g": 6.0,
+                "protein_g": 8.1,
+                "fruit_veg_nuts_pct": null
+              },
+              "serving_size_g": 40.0,
+              "ingredients_text": "Supergrain blend (69%) (jowar flour, oat flour, foxtail millet flour, ragi flour), jaggery (12.5%), raw unrefined sugar (12.5%), cocoa powder, baking powder, raising agent (baking soda) (INS 500(ii)), natural flavour, iodised salt, cinnamon powder.",
+              "additives": [],
+              "allergens": [
+                "oats"
+              ],
+              "traces": [
+                "wheat",
+                "tree nuts"
+              ],
+              "labels": [],
+              "image_url": "https://cdn.shopify.com/s/files/1/0178/3798/1796/files/625fbc69-a1db-4333-94ba-3dd374adfe95.png?v=1710835833",
+              "status": "provisional"
+            },
+            "score": {
+              "score": 55,
+              "verdict": "good",
+              "reason": "High in sugar.",
+              "nutrients": [
+                {
+                  "key": "sugars_g",
+                  "label": "Sugar",
+                  "value": 24.7,
+                  "unit": "g",
+                  "kind": "negative",
+                  "level": "high",
+                  "percent_daily": 49,
+                  "per_serving": 9.9
+                },
+                {
+                  "key": "saturated_fat_g",
+                  "label": "Saturated fat",
+                  "value": 0.8,
+                  "unit": "g",
+                  "kind": "negative",
+                  "level": "low",
+                  "percent_daily": 4,
+                  "per_serving": 0.3
+                },
+                {
+                  "key": "sodium_mg",
+                  "label": "Sodium",
+                  "value": 297.4,
+                  "unit": "mg",
+                  "kind": "negative",
+                  "level": "medium",
+                  "percent_daily": 15,
+                  "per_serving": 119.0
+                },
+                {
+                  "key": "fibre_g",
+                  "label": "Fibre",
+                  "value": 6.0,
+                  "unit": "g",
+                  "kind": "positive",
+                  "level": "high",
+                  "percent_daily": null,
+                  "per_serving": 2.4
+                },
+                {
+                  "key": "protein_g",
+                  "label": "Protein",
+                  "value": 8.1,
+                  "unit": "g",
+                  "kind": "positive",
+                  "level": "low",
+                  "percent_daily": null,
+                  "per_serving": 3.2
+                },
+                {
+                  "key": "energy_kcal",
+                  "label": "Energy",
+                  "value": 383.0,
+                  "unit": "kcal",
+                  "kind": "neutral",
+                  "level": null,
+                  "percent_daily": 19,
+                  "per_serving": 153.3
+                }
+              ],
+              "additives": [
+                {
+                  "code": "500(ii)",
+                  "name": "Sodium carbonates (baking soda)",
+                  "function": "Raising agent",
+                  "risk": "none",
+                  "note": null,
+                  "known": true,
+                  "animal": "no"
+                }
+              ],
+              "processing": [
+                {
+                  "key": "added_sugar_top3",
+                  "label": "Added sugar is among the first three ingredients",
+                  "penalty": 0.05
+                }
+              ],
+              "breakdown": {
+                "nutrition": 58.1,
+                "additive_penalty": 0.0,
+                "processing_penalty": 0.05,
+                "caps_applied": []
+              },
+              "incomplete": false,
+              "missing": [],
+              "method_version": "0.2.1-draft",
+              "rating": {
+                "version": "1.0.0",
+                "policy": "pilot-1",
+                "state": "eligible",
+                "withheld": false
+              }
+            },
+            "rank": null,
+            "evidence": {
+              "schema_version": "1.1.0",
+              "nutrition_rating": "calculated",
+              "core": {
+                "energy_kcal": "available",
+                "sugars_g": "available",
+                "saturated_fat_g": "available",
+                "sodium_mg": "available"
+              },
+              "missing_core": [],
+              "ingredient_text": "available",
+              "exhaustive_ingredients": "unknown",
+              "unknown_additive_codes": [],
+              "unresolved_additive_origins": [],
+              "inferred_animal_additives": [],
+              "source_labels": null,
+              "vegetarian_claim": "unknown",
+              "allergen_evidence": "reported",
+              "reported_allergens": [
+                "oats"
+              ],
+              "reported_traces": [
+                "wheat",
+                "tree nuts"
+              ],
+              "provenance": "provisional",
+              "source_version": "non-off-store-expansion-2-20261021",
+              "human_verification": "unknown",
+              "independent_packaging_evidence": "unknown",
+              "freshness": "scheduled"
+            },
+            "assessment": {
+              "mode": "shadow",
+              "policy_version": "pilot-1",
+              "state": "eligible",
+              "composite_eligible": true
+            }
+          },
+          "relation": "direct",
+          "subtype": "Pancake mix",
+          "points": 9,
+          "changes": [
+            {
+              "key": "sugars_g",
+              "from": 29.25,
+              "to": 24.7,
+              "delta": -4.55,
+              "percent": -15.56,
+              "effect": "better"
+            },
+            {
+              "key": "saturated_fat_g",
+              "from": 2.0,
+              "to": 0.8,
+              "delta": -1.2,
+              "percent": -60.0,
+              "effect": "better"
+            },
+            {
+              "key": "sodium_mg",
+              "from": 264.0,
+              "to": 297.4,
+              "delta": 33.4,
+              "percent": 12.65,
+              "effect": "tradeoff"
+            },
+            {
+              "key": "fibre_g",
+              "from": 6.0,
+              "to": 6.0,
+              "delta": 0.0,
+              "percent": 0,
+              "effect": "same"
+            },
+            {
+              "key": "protein_g",
+              "from": 7.0,
+              "to": 8.1,
+              "delta": 1.1,
+              "percent": 15.71,
+              "effect": "better"
+            },
+            {
+              "key": "energy_kcal",
+              "from": 400.25,
+              "to": 383.2,
+              "delta": -17.05,
+              "percent": -4.26,
+              "effect": "better"
+            }
+          ],
+          "missing": [],
+          "limitations": [
+            "verification_unknown",
+            "basis_inferred"
+          ],
+          "family": "unconfirmed",
+          "other_packs": 0,
+          "repeat_line": false
+        }
+      ]
+    }
+  }
+}

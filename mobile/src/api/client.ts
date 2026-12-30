@@ -1,4 +1,5 @@
-import { API_URL, classifications, DEMO_MODE, POLICY, REVIEW } from '../config';
+import { API_URL, classifications, DEMO_MODE, POLICY, recommendations, REVIEW } from '../config';
+import { readSuggestions } from './recommendations';
 import { demoAlternatives, demoProduct, demoSearch } from '../demo/demo';
 import type { ProductResult, ScoreResult } from './types';
 import { decodeRating, mode, type Mode } from './rating';
@@ -33,6 +34,7 @@ async function getJson<T>(path: string): Promise<T> {
   } finally {
     clearTimeout(timer);
   }
+  if (response.status === 406 && path.includes('/recommendations?')) throw new UnsupportedComparison();
   if (response.status === 404) throw new NotFoundError(path);
   if (response.status === 400) throw new InvalidBarcodeError(path);
   if (response.status === 503) throw new SourceUnavailableError(path);
@@ -58,7 +60,21 @@ export async function getProduct(barcode: string): Promise<ProductResult> {
   return decodeRating(result);
 }
 
+class UnsupportedComparison extends Error {}
+
+export async function getSuggestions(source: ProductResult) {
+  if (!recommendations || mode(source.score) !== 'controlled') return null;
+  const url = '/v1/products/' + encodeURIComponent(source.product.barcode) + '/recommendations?version=1.0.0';
+  try {
+    return readSuggestions(source, await getJson<unknown>(url));
+  } catch (error) {
+    if (error instanceof NotFoundError || error instanceof UnsupportedComparison) return null;
+    throw error;
+  }
+}
+
 export async function getAlternatives(barcode: string): Promise<ProductResult[]> {
+  if (recommendations) return [];
   if (DEMO_MODE) return demoAlternatives(barcode);
   const results = await getJson<ProductResult[]>(`/v1/products/${encodeURIComponent(barcode)}/alternatives`);
   return results.filter(r => r.product.status !== 'sample').map(decodeRating);
