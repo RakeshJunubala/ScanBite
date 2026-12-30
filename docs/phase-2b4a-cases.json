@@ -1,0 +1,1014 @@
+[
+  {
+    "additives": [],
+    "after": "contains",
+    "allergens": [],
+    "barcode": "8901030980053",
+    "candidate_spans": [
+      [
+        423,
+        429,
+        "PEANUT"
+      ],
+      [
+        458,
+        465,
+        "PEANUTS"
+      ],
+      [
+        556,
+        563,
+        "PEANUTS"
+      ],
+      [
+        749,
+        755,
+        "PEANUT"
+      ],
+      [
+        779,
+        786,
+        "PEANUTS"
+      ],
+      [
+        258,
+        921,
+        "HADMATIYA (PALANPIRL TA. TANKARA, DIST. MORBI-363 650, (GUJ.). FSSAI LIC. No. 10018021003055. KISSAN IS REGISTERED TRADEMARK OF HINDUSTAN UNILEVER LIMITED. HUL 2020 PEANUT BUTTER INGREDIENTS: ROASTED PEANUTS (91%), SUGAR, HYDROGENATED RAPESEED OIL (TO PREVENT OIL SEPARATION, IODISED SALT. CONTAIN PEANUTS. STORE IN A COOL, DRY & HYGIENIC PLACE AWAY FROM DIRECT SUNLIGHT AFTER OPENING, KEEP REFRIGERATED. IT IS NATURAL TO HAVE SOME OIL SEPARATION ON TOP, STIR IT WELL BEFORE SCOOPING KISSAN PEANUT BUTTER, WITH 100% REAL PEANUTS HANDPICKED FROM THE FARMS OF GUJARAT, IS A RICH SOURCE OF PROTEIN. SCAN HERE KISSE kissan SE Of RDA NET WEIGHT: 350 g fra N D Pe qu of"
+      ]
+    ],
+    "category": "peanut",
+    "classification": "Confirmed new false negative",
+    "evidence_span": [
+      450,
+      471,
+      "ROASTED PEANUTS (91%)"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "Per Serve (30g) kcal feat 184 9% MKTD. BY: HINDUSTAN UNILEVER LTD. (HUL), UNILEVER HOUSE, B. D. SAWANT MARG, CHAKALA, ANDHERI (E), MUMBAI 400 099, MAHARASHTRA. MFG. BY: BONVILLE FOODS PVT. LTD., S.R. No.-71 NEAR SADBHAV COTTON IND, LAJAI JADESHVER ROAD, AT. HADMATIYA (PALANPIRL TA. TANKARA, DIST. MORBI-363 650, (GUJ.). FSSAI LIC. No. 10018021003055. KISSAN IS REGISTERED TRADEMARK OF HINDUSTAN UNILEVER LIMITED. HUL 2020 PEANUT BUTTER INGREDIENTS: ROASTED PEANUTS (91%), SUGAR, HYDROGENATED RAPESEED OIL (TO PREVENT OIL SEPARATION, IODISED SALT. CONTAIN PEANUTS. STORE IN A COOL, DRY & HYGIENIC PLACE AWAY FROM DIRECT SUNLIGHT AFTER OPENING, KEEP REFRIGERATED. IT IS NATURAL TO HAVE SOME OIL SEPARATION ON TOP, STIR IT WELL BEFORE SCOOPING KISSAN PEANUT BUTTER, WITH 100% REAL PEANUTS HANDPICKED FROM THE FARMS OF GUJARAT, IS A RICH SOURCE OF PROTEIN. SCAN HERE KISSE kissan SE Of RDA NET WEIGHT: 350 g fra N D Pe qu of",
+    "labels": [
+      "vegetarian",
+      "green-dot-india"
+    ],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "peanut",
+      "status": "warn",
+      "title": "Peanut allergy \u2014 contains peanut"
+    },
+    "name": "Peanut Butter Crunchy",
+    "priority": "direct allergen",
+    "reason": "Ingredient header buried after marketing text. Recover the explicit ingredient.",
+    "remains": false,
+    "review": "engineering review, shadow recovery",
+    "shadow": {
+      "limitations": [
+        "No recognized explicit allergen declaration.",
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [
+      "en:e223",
+      "en:e330",
+      "en:e341",
+      "en:e472e",
+      "en:e500",
+      "en:e503"
+    ],
+    "after": "contains",
+    "allergens": [],
+    "barcode": "8901063016873",
+    "candidate_spans": [
+      [
+        8,
+        13,
+        "WHEAT"
+      ],
+      [
+        20,
+        25,
+        "MAIDA"
+      ],
+      [
+        0,
+        26,
+        "REFINED WHEAT FLOUR MAIDA)"
+      ]
+    ],
+    "category": "gluten",
+    "classification": "Parser defect",
+    "evidence_span": [
+      0,
+      26,
+      "REFINED WHEAT FLOUR MAIDA)"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "REFINED WHEAT FLOUR MAIDA), REFINED (PALMOLEIN & PALM) OIL, SUGAR (18%), RAISING AGENTS [503(ii), 500(ii) & 341 (i)], IODISED SALT (0.8%), INVERT SUGAR SYRUP, YEAST, ACIDITY REGULATORS (270 & 330), EMULSIFIER (472e), NATURE IDENTICAL AND ARTIFICIAL (VANILLA) FLAVOURING SUBSTANCES AND DOUGH CONDITIONER (223). (Numbers in brackets as per International Numbering System)",
+    "labels": [
+      "vegetarian",
+      "green-dot-india"
+    ],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "gluten",
+      "status": "warn",
+      "title": "Gluten \u2014 contains wheat and maida"
+    },
+    "name": "50-50",
+    "priority": "direct allergen",
+    "reason": "Unmatched close after named wheat flour. Recover the initial flour.",
+    "remains": false,
+    "review": "engineering review, shadow recovery",
+    "shadow": {
+      "limitations": [
+        "No recognized explicit allergen declaration.",
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [
+      "en:e322",
+      "en:e471",
+      "en:e472e",
+      "en:e500",
+      "en:e503"
+    ],
+    "after": "unknown",
+    "allergens": [
+      "gluten",
+      "milk"
+    ],
+    "barcode": "8901063092853",
+    "candidate_spans": [
+      [
+        64,
+        70,
+        "CASHEW"
+      ],
+      [
+        64,
+        82,
+        "CASHEW BUTS (4.5%)"
+      ]
+    ],
+    "category": "treenut",
+    "classification": "Requires external evidence",
+    "evidence_span": [
+      64,
+      82,
+      "CASHEW BUTS (4.5%)"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "REFINED WHEAT FLOUR, SUGAR, EDIBLE VEGETABLE OIL (PALM), SUGAR, CASHEW BUTS (4.5%), INTERESTERIFIED VEGETABLE FAT, COCOA SOLIDS (3%), INVERT SYRUP, MILK SOLIDS, BUTTER (0.6%) RAISING AGENTS [503(II), 500(II), IODISED SALT AND EMULSIFIER(322, 471, 472E). CONTAINS ADDED FLAVOURS [NATURE IDENTICAL AND ARTIFICIAL FLAVOURING SUBSTANCES - MILK AND VANILLA]",
+    "labels": [],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "treenut",
+      "status": "warn",
+      "title": "Tree nut allergy \u2014 contains cashew"
+    },
+    "name": "Good Day cashew cookie",
+    "priority": "direct allergen",
+    "reason": "Likely OCR damage. Check actual nut wording against a pack before normalizing.",
+    "remains": true,
+    "review": "engineering review, deferred",
+    "shadow": {
+      "limitations": [
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [],
+    "after": "unknown",
+    "allergens": [
+      "tree nuts",
+      "peanut",
+      "sesame",
+      "soy"
+    ],
+    "barcode": "8901192001207",
+    "candidate_spans": [
+      [
+        366,
+        372,
+        "Gluten"
+      ],
+      [
+        295,
+        372,
+        "refer to the first two letters of the batch code to determine the same Gluten"
+      ]
+    ],
+    "category": "gluten",
+    "classification": "Genuine uncertainty",
+    "evidence_span": [
+      361,
+      377,
+      "same Gluten, Soy"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "Proprietary Food (12.1.1) 200g af Lic. No. 10019011006679 Md for/Regd. office: DHARAMPAL SATYAPAL FOODS LIMITED F-15 Ft Fox Pankaj Grand Plaza, CSC, Mayur Vihar, Phase-1, Mayur Vihar, East, Delhi-110091 ALLERGEN ADVISE: This product is manufactured in a facility that may proces the QR code and refer to the first two letters of the batch code to determine the same Gluten, Soy, Sesame, Tree Nuts, Peanuts, Celery Seeds and Mustard Products Scan STORAGE: Keep in a clean, cool and dry place away from sunlight Once opened, keep the rotator in closed position while not in use. * For Consumer Complaints/Feedback, Contact CRO at Manufacturing Address (7M) or Ph.:+91-120-4832860 or E-mail:  Buy online at www.catchfoods.com Disclaimer-&quot;Images shown are for illustration purpose only&quot;. For Name, Address, FSSAI License Number of the Manufactured by and Brand Owner details Scan the QR code and match the first two letters of the batch number printed on this pack \u05dd\u05d5\u05dd PRODUCT OF INDIA CPCB Regn. No. : BO-13-000-07-AAHCD3526G-22 Follow Catch Foods on fXO Shake well before use. FOR BATCH NO., MFD., USE BY, MRP (Incl. of all taxes), Unit Sale Price See the bottom of the can Dispose in this coloured bin",
+    "labels": [
+      "vegetarian",
+      "green-dot-india"
+    ],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "gluten",
+      "status": "warn",
+      "title": "Gluten \u2014 contains gluten"
+    },
+    "name": "Catch Sprinkler Black Salt",
+    "priority": "direct allergen",
+    "reason": "QR instructions interrupt a facility precaution. Check original layout before assigning contact scope.",
+    "remains": true,
+    "review": "engineering review, deferred",
+    "shadow": {
+      "limitations": [
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [],
+    "after": "contains",
+    "allergens": [
+      "gluten",
+      "milk"
+    ],
+    "barcode": "8901499009708",
+    "candidate_spans": [
+      [
+        267,
+        270,
+        "SOY"
+      ],
+      [
+        0,
+        394,
+        "MULTIGRAIN FLOUR WXS FLOUR (ATTA) (35.7% WHOLE CATS FOR CORN MEAL (9) CHOCO CREAM SUGAR VEGETABLE OIL SUNFLOWER OIL PRIMO SOLIDS (6.3%), MILK SOLIDS EMULSIFIER FLAVOUR (NATURAL, SUGAR COCOA SOU IODIZED SALT, ANTIOXIDANT (NS 3078) ALLERGEN DECLARATION: CONTAINS OATS, SOY&MILK. MAY CONTAIN NUTS VITAMIN B6, B12&FOLATE CONTRIBUTE TO FUNCTION OF IMMUNE SYSTEM &quot;GUIDELINE DAILY AMOUNT (2000 6%"
+      ]
+    ],
+    "category": "soy",
+    "classification": "Confirmed new false negative",
+    "evidence_span": [
+      252,
+      275,
+      "CONTAINS OATS, SOY&MILK"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "MULTIGRAIN FLOUR WXS FLOUR (ATTA) (35.7% WHOLE CATS FOR CORN MEAL (9) CHOCO CREAM SUGAR VEGETABLE OIL SUNFLOWER OIL PRIMO SOLIDS (6.3%), MILK SOLIDS EMULSIFIER FLAVOUR (NATURAL, SUGAR COCOA SOU IODIZED SALT, ANTIOXIDANT (NS 3078) ALLERGEN DECLARATION: CONTAINS OATS, SOY&MILK. MAY CONTAIN NUTS VITAMIN B6, B12&FOLATE CONTRIBUTE TO FUNCTION OF IMMUNE SYSTEM &quot;GUIDELINE DAILY AMOUNT (2000 6%",
+    "labels": [],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "soy",
+      "status": "warn",
+      "title": "Soy allergy \u2014 contains soy"
+    },
+    "name": "Kellogg's Choco fills",
+    "priority": "direct allergen",
+    "reason": "Broken nesting swallows a complete allergen header. Recover explicit contains.",
+    "remains": false,
+    "review": "engineering review, shadow recovery",
+    "shadow": {
+      "limitations": [
+        "Ingredient list missing or insufficient.",
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [
+      "en:e500",
+      "en:e503"
+    ],
+    "after": "unknown",
+    "allergens": [
+      "gluten"
+    ],
+    "barcode": "8901719134937",
+    "candidate_spans": [
+      [
+        166,
+        169,
+        "SOY"
+      ],
+      [
+        134,
+        177,
+        "EMULSIFIER OF VEGETABLE ORIGIN [SOY LETHIN)"
+      ]
+    ],
+    "category": "soy",
+    "classification": "Requires external evidence",
+    "evidence_span": [
+      166,
+      176,
+      "SOY LETHIN"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "FINED WHEAT FLOUR (MAIDA), SUGAR, REFINED PALM OIL, INVE SUGAR SYRUP, COCOA SOLIDS, IODISED SALT, RAISING AGENT(503(ii), 500(ii)] AND EMULSIFIER OF VEGETABLE ORIGIN [SOY LETHIN). CONTAINS PERTTED NATURAL FOOD COLOURS [1501500) AND ADDED FLAVOURS (NATURE IDENTAL. AND ARTIFICIAL FLAVOURING SUBSTANCES-HOCOLATE, VANILLA) CONTAINS: WHAT AND 07 9017",
+    "labels": [],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "soy",
+      "status": "warn",
+      "title": "Soy allergy \u2014 contains soy"
+    },
+    "name": "Parle g dark biscuits",
+    "priority": "direct allergen",
+    "reason": "Soy is legible but the emulsifier and closing bracket are damaged. Check pack, avoid guessing the additive.",
+    "remains": true,
+    "review": "engineering review, deferred",
+    "shadow": {
+      "limitations": [
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [
+      "en:e570"
+    ],
+    "after": "contains",
+    "allergens": [],
+    "barcode": "8901725012953",
+    "candidate_spans": [
+      [
+        8,
+        13,
+        "WHEAT"
+      ],
+      [
+        0,
+        53,
+        "REFINED WHEAT FLOUR NED PALM OIL INVERT SYRE SED MILK"
+      ]
+    ],
+    "category": "gluten",
+    "classification": "Parser defect",
+    "evidence_span": [
+      0,
+      23,
+      "REFINED WHEAT FLOUR NED"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "REFINED WHEAT FLOUR NED PALM OIL INVERT SYRE SED MILK, RISING AGEN ZED SALT, NATURE IDENTICAL CES, FLOUR TREATMENT AGENT ACETYLTARTARIC AND FATTY ACID (FROM REFINED AL FLAVOURING SUBSTANCES OIL AND PALM OIL)). TAINS W MAY CONTAIN NGAL COLOUR Sunfea VITAMINS",
+    "labels": [],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "gluten",
+      "status": "warn",
+      "title": "Gluten \u2014 contains wheat"
+    },
+    "name": "sunfeast Marie light 10 MRP",
+    "priority": "direct allergen",
+    "reason": "Lost separator after explicit flour. Recover leading wheat only.",
+    "remains": false,
+    "review": "engineering review, shadow recovery",
+    "shadow": {
+      "limitations": [
+        "No recognized explicit allergen declaration.",
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [
+      "en:e322",
+      "en:e322i",
+      "en:e471",
+      "en:e503"
+    ],
+    "after": "unknown",
+    "allergens": [],
+    "barcode": "8901725016234",
+    "candidate_spans": [
+      [
+        0,
+        5,
+        "MAIDA"
+      ],
+      [
+        0,
+        25,
+        "MAIDA REFINED WHEN FLOUR)"
+      ]
+    ],
+    "category": "gluten",
+    "classification": "Requires external evidence",
+    "evidence_span": [
+      0,
+      24,
+      "MAIDA REFINED WHEN FLOUR"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "MAIDA REFINED WHEN FLOUR), SUGAR (34.0%), REFINED PALM OIL, COS (INS 75 INS 1904, INS 1291, STARCH, COCOA SOLIDS (2.1%), RAISING AGENTS (INS 503(1), IN), 40) ARTIFICIAL FLAVOURING SUBSTANCES (VANILLA, CHOCOLATE), EMULSIFIERS [MONO AND DIGLYCERIDES OF FATTY ACID,  LECITHIN,PLAIN CHOCOLATE (0.1%), IODIZED SALT,",
+    "labels": [
+      "vegetarian",
+      "green-dot-india"
+    ],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "gluten",
+      "status": "warn",
+      "title": "Gluten \u2014 contains maida"
+    },
+    "name": "Sunfeast Dark Fantasy Bourbon",
+    "priority": "direct allergen",
+    "reason": "Damaged grain name. Confirm source grain before mapping maida.",
+    "remains": true,
+    "review": "engineering review, deferred",
+    "shadow": {
+      "limitations": [
+        "No recognized explicit allergen declaration.",
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [
+      "en:e330",
+      "en:e339",
+      "en:e412",
+      "en:e501",
+      "en:e502",
+      "en:e635"
+    ],
+    "after": "unknown",
+    "allergens": [
+      "gluten"
+    ],
+    "barcode": "8901725018016",
+    "candidate_spans": [
+      [
+        638,
+        642,
+        "Soya"
+      ],
+      [
+        599,
+        657,
+        "Hydrolyzed Vegetable Protein (Deflated Soya, Maltodextrin)"
+      ],
+      [
+        629,
+        642,
+        "Deflated Soya"
+      ]
+    ],
+    "category": "soy",
+    "classification": "Unresolved",
+    "evidence_span": [
+      629,
+      642,
+      "Deflated Soya"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "Instant Noodles: Maida (Refined Wheat Flour)(78.7%), *Edible Vegetable Oil, Iodized Salt, Wheat Gluten (0.4%), Thickeners (502, 412), Acidity Regulators (501), Stabilizer [339(i)]. Seasoning: Masala Mix: Dehydrated Vegetables [Beans (9.5%), Carrot (7.1%), Onion (4.6%), Cabbage (3.8%)], Instant Noodle Powder (Maida (Refined Wheat Flour)(15.9%), *Edible Vegetable Oil, Iodized Salt, Wheat Gluten (0.07%)], Spices and Condiments [Garlic (17.6%)], Coriander, Cumin, Dried Ginger, Chilliies, Aniseed, Fenugreek, Black Pepper, Cardamom, Nutmeg, Caraway, Cinnamon, Cloves, Tumeric], Sugar, Iodized Salt, Hydrolyzed Vegetable Protein (Deflated Soya, Maltodextrin), Natural Flavours and Natural Flavouring Substances, Yeast Extract, Acidity Regulator (330), Nature Identical Flavouring Substances, Flavour Enhancer (635).",
+    "labels": [
+      "vegetarian"
+    ],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "soy",
+      "status": "warn",
+      "title": "Soy allergy \u2014 contains soy and soya"
+    },
+    "name": "Yippee noodles (snack pack)",
+    "priority": "direct allergen",
+    "reason": "Unusual compound wording suggests OCR. Verify the exact protein source.",
+    "remains": true,
+    "review": "engineering review, deferred",
+    "shadow": {
+      "limitations": [
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [],
+    "after": "may_contain",
+    "allergens": [
+      "gluten",
+      "milk",
+      "mustard",
+      "tree nuts",
+      "sesame",
+      "soy"
+    ],
+    "barcode": "8904071704527",
+    "candidate_spans": [
+      [
+        274,
+        281,
+        "Peanuts"
+      ],
+      [
+        155,
+        281,
+        "\u0627\u0644\u0645\u0643\u0648\u0646\u0627\u062a : \u0645\u0648\u0632 \u0627\u0644\u0645\u0648\u0632 (\u0666\u0664) \u060c \u0632\u062a \u0646\u0627 \u0635\u0627\u0644\u062d \u0644\u0644\u0623\u0644 (\u0627\u0644\u0646\u062e\u0644) \u060c \u0645\u0644\u062d \u0635\u062e\u0631\u064a ergy Advice Product is packed in a factory that handles Peanuts"
+      ]
+    ],
+    "category": "peanut",
+    "classification": "Taxonomy difference",
+    "evidence_span": [
+      253,
+      281,
+      "factory that handles Peanuts"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "Plantain Banana (64%), Edible Vegetable Oil (Palmolein), Rock Salt. INGREDIENTS: Banane plantain (64%), huile v\u00e9g\u00e9tale comestible (palmol\u00e9ine), sel gemme. \u0627\u0644\u0645\u0643\u0648\u0646\u0627\u062a : \u0645\u0648\u0632 \u0627\u0644\u0645\u0648\u0632 (\u0666\u0664) \u060c \u0632\u062a \u0646\u0627 \u0635\u0627\u0644\u062d \u0644\u0644\u0623\u0644 (\u0627\u0644\u0646\u062e\u0644) \u060c \u0645\u0644\u062d \u0635\u062e\u0631\u064a ergy Advice Product is packed in a factory that handles Peanuts, Tree Nuts, Milk, Wheat, Sesame, Mustard and Soya. produit est emball\u00e9 dans une usine qui traite des arachides, es noix, du lait, du bl\u00e9, du s\u00e9same, de la moutarde et du soja. \u064a\u062a\u0645 \u062a\u0639\u0628\u0626\u0629 \u0647\u0630\u0627 \u0627\u0644\u0645\u0646\u062a\u062c \u0641\u064a \u0645\u0635\u0646\u0639 \u064a\u062a\u0639\u0627\u0645\u0644 \u0645\u0639 \u0627\u0644\u0641\u0648\u0644 \u0627\u0644\u0633\u0648\u062f\u0627\u0646\u064a \u0648\u0627\u0644\u0645\u0643\u0633\u0631\u0627\u062a \u0648\u0627\u0644\u062d\u0644\u064a\u0628 \u0648\u0627\u0644\u0642\u0645\u062d \u0648\u0627\u0644\u0633\u0645\u0633\u0645 \u0648\u0627\u0644\u062e\u0631\u062f\u0644 \u0648\u0641\u0648\u0644 \u0627\u0644\u0635\u0648\u064a\u0627.",
+    "labels": [],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "peanut",
+      "status": "warn",
+      "title": "Peanut allergy \u2014 contains peanut"
+    },
+    "name": "Plantain Chips (Yellow Banana Chips)",
+    "priority": "direct allergen",
+    "reason": "Factory handling supports possible contact. Recover precaution only.",
+    "remains": true,
+    "review": "engineering review, shadow recovery",
+    "shadow": {
+      "limitations": [
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [
+      "en:e471"
+    ],
+    "after": "contains",
+    "allergens": [
+      "peanut"
+    ],
+    "barcode": "8904327600405",
+    "candidate_spans": [
+      [
+        109,
+        113,
+        "Soya"
+      ],
+      [
+        109,
+        154,
+        "Soya Peanut Butter (Proprietary Food-4.2.2.5)"
+      ]
+    ],
+    "category": "soy",
+    "classification": "Parser defect",
+    "evidence_span": [
+      88,
+      113,
+      "Contains Peanuts And Soya"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "Roasted Peanuts, Dark Chocolate, Brown Sugar, Salt, Stabilizer (INS471). Allergen Info: Contains Peanuts And Soya Peanut Butter (Proprietary Food-4.2.2.5)",
+    "labels": [],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "soy",
+      "status": "warn",
+      "title": "Soy allergy \u2014 contains soy and soya"
+    },
+    "name": "Myfitness Chocolate Peanut Butter",
+    "priority": "direct allergen",
+    "reason": "Product title runs into explicit allergen declaration. Recover named soya.",
+    "remains": false,
+    "review": "engineering review, shadow recovery",
+    "shadow": {
+      "limitations": [
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [
+      "en:e1422",
+      "en:e211",
+      "en:e260",
+      "en:e415"
+    ],
+    "after": "may_contain",
+    "allergens": [
+      "milk",
+      "mustard",
+      "tree nuts",
+      "sesame",
+      "soy"
+    ],
+    "barcode": "8906006783058",
+    "candidate_spans": [
+      [
+        348,
+        353,
+        "Wheat"
+      ],
+      [
+        317,
+        353,
+        "in a plant that also processes Wheat"
+      ]
+    ],
+    "category": "gluten",
+    "classification": "Taxonomy difference",
+    "evidence_span": [
+      322,
+      353,
+      "plant that also processes Wheat"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "Tomato Puree (57%), Water, Sugar, Liquid Glucose, lodized Salt, Starch, Emulsifying & Stabilizing Agent (INS 1422, INS 415), Acidity Regulator (INS 260), Spices & Condiments, Preservative (INS 211) CONTAINS PERMITTED CLASS II PRESERVATIVE (INS 211) \n\nAllergen Instruction: This product was processed on machinery and in a plant that also processes Wheat, Soya, Milk Solids, Mustard, Tree Nuts and Sesame Seeds.",
+    "labels": [],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "gluten",
+      "status": "warn",
+      "title": "Gluten \u2014 contains wheat"
+    },
+    "name": "D-lite Tomato Ketchup",
+    "priority": "direct allergen",
+    "reason": "Shared plant supports possible contact. Recover precaution only.",
+    "remains": true,
+    "review": "engineering review, shadow recovery",
+    "shadow": {
+      "limitations": [
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [
+      "en:e160c",
+      "en:e296",
+      "en:e330",
+      "en:e334",
+      "en:e340",
+      "en:e470",
+      "en:e551",
+      "en:e627",
+      "en:e631"
+    ],
+    "after": "contains",
+    "allergens": [],
+    "barcode": "8906010501570",
+    "candidate_spans": [
+      [
+        345,
+        349,
+        "SOYA"
+      ],
+      [
+        99,
+        350,
+        "**SEASONING [SUGAR, MALTODEXTRIN, SALT, SPICES & CONDIMENTS (CHILLI (0.5%), PEPPER), DEHYDRATED VEGETABLE POWDER (ONION, GARLIC, TOMATO), BLACK SALT, ACIDITY REGULATOR (INS 330, INS 296, INS 334), MILK SOLIDS (0.1%), HYDROLYZED VEGETABLE PROTEIN SOYA)"
+      ]
+    ],
+    "category": "soy",
+    "classification": "Parser defect",
+    "evidence_span": [
+      316,
+      350,
+      "HYDROLYZED VEGETABLE PROTEIN SOYA)"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "POTATO (84%), EDIBLE VEGETABLE OIL (CONTAINS ONE OR MORE OF THE FOLLOWINGS: PALMOLEIN, GROUNDNUT), **SEASONING [SUGAR, MALTODEXTRIN, SALT, SPICES & CONDIMENTS (CHILLI (0.5%), PEPPER), DEHYDRATED VEGETABLE POWDER (ONION, GARLIC, TOMATO), BLACK SALT, ACIDITY REGULATOR (INS 330, INS 296, INS 334), MILK SOLIDS (0.1%), HYDROLYZED VEGETABLE PROTEIN SOYA), ANTICAKING AGENT (INS 551), FLAVOUR ENHANCER (INS 627, INS 631) FLAVOUR (NATURAL & NATURE IDENTICAL FLAVOURING SUBSTANCES), PAPRIKA EXTRACT (INS 160C), STABILIZER (INS 340), EMULSIFIER (INS 470)]",
+    "labels": [
+      "vegetarian",
+      "green-dot-india"
+    ],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "soy",
+      "status": "warn",
+      "title": "Soy allergy \u2014 contains soy and soya"
+    },
+    "name": "Balaji Wafers Crunchex",
+    "priority": "direct allergen",
+    "reason": "Damaged close leaves explicit soya in a seasoning list. Recover soya only.",
+    "remains": false,
+    "review": "engineering review, shadow recovery",
+    "shadow": {
+      "limitations": [
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [
+      "milk",
+      "peanut"
+    ],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [
+      "en:e322",
+      "en:e322i",
+      "en:e392"
+    ],
+    "after": "contains",
+    "allergens": [
+      "soy"
+    ],
+    "barcode": "8908005144014",
+    "candidate_spans": [
+      [
+        85,
+        92,
+        "Almonds"
+      ],
+      [
+        75,
+        96,
+        "Honey 20% Almonds 12%"
+      ]
+    ],
+    "category": "treenut",
+    "classification": "Confirmed new false negative",
+    "evidence_span": [
+      75,
+      96,
+      "Honey 20% Almonds 12%"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "Whole Grains 36% (Brown Rice, Millets (Saamai, Foxtail). Rolled Oats 15%). Honey 20% Almonds 12%, Dates, Seeds 9% (Sunflower, Chia), Rice Crispies. Belgian Dark Chocolate 6% (Cocoa, Brown Sugar, Cocoa Butter, Soya Lecithin), Peanut Protein Powder. CONTAINS ADDED NATURAL FLAVOUR (Rosemary Extract. Vanilla Extract)",
+    "labels": [
+      "no-preservatives"
+    ],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "treenut",
+      "status": "warn",
+      "title": "Tree nut allergy \u2014 contains almond"
+    },
+    "name": "MULTIGRAIN ENERGY BAR CHOCOLATE CHUNK NUT",
+    "priority": "direct allergen",
+    "reason": "Adjacent percentages lack a comma. Recover named almonds.",
+    "remains": false,
+    "review": "engineering review, shadow recovery",
+    "shadow": {
+      "limitations": [
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [],
+    "after": "unknown",
+    "allergens": [
+      "tree nuts"
+    ],
+    "barcode": "8908005144632",
+    "candidate_spans": [
+      [
+        129,
+        132,
+        "Soy"
+      ],
+      [
+        60,
+        159,
+        "Dark Chocolate Paste 12% (Sugar, Edible Vegetable Fat, Cocoa Solids, Soy Lecithi &Natural Flavours)"
+      ],
+      [
+        129,
+        140,
+        "Soy Lecithi"
+      ]
+    ],
+    "category": "soy",
+    "classification": "Requires external evidence",
+    "evidence_span": [
+      129,
+      140,
+      "Soy Lecithi"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "Whole Grains 66% {Rolled Oats, Rice Flakes, Quinoa Flakes), Dark Chocolate Paste 12% (Sugar, Edible Vegetable Fat, Cocoa Solids, Soy Lecithi &Natural Flavours), Seeds & Nuts 10.8% (Chia. Flax. Almond, Pumpkin). Dehydrated Fruits 6.5% (Raisins. Cranberry 2.5%). Dates Syrup. Cocoa Powder. Rice Br Oil, Natural Flavours, Jaggery Syrup. Cocoa Mass. Himalayan",
+    "labels": [
+      "vegetarian",
+      "green-dot-india",
+      "whole-grain"
+    ],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "soy",
+      "status": "warn",
+      "title": "Soy allergy \u2014 contains soy"
+    },
+    "name": "Muesli dark chocolate cranberry",
+    "priority": "direct allergen",
+    "reason": "Truncated blend and damaged nesting. Verify emulsifier wording before normalization.",
+    "remains": true,
+    "review": "engineering review, deferred",
+    "shadow": {
+      "limitations": [
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [
+      "en:e102",
+      "en:e110",
+      "en:e322",
+      "en:e322i",
+      "en:e500",
+      "en:e500ii",
+      "en:e503",
+      "en:e503ii"
+    ],
+    "after": "contains",
+    "allergens": [
+      "milk"
+    ],
+    "barcode": "8996001312506",
+    "candidate_spans": [
+      [
+        8,
+        13,
+        "Wheat"
+      ],
+      [
+        256,
+        268,
+        "Malt Extract"
+      ],
+      [
+        0,
+        66,
+        "Refined Wheat Flour Edible Vegetable Oil (Palmolein) Sugar (15.8%)"
+      ],
+      [
+        256,
+        276,
+        "Malt Extract (0.42%)"
+      ]
+    ],
+    "category": "gluten",
+    "classification": "Parser defect",
+    "evidence_span": [
+      0,
+      40,
+      "Refined Wheat Flour Edible Vegetable Oil"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "Refined Wheat Flour Edible Vegetable Oil (Palmolein) Sugar (15.8%), Whey Powder, Glucose Syrup, Milk Solids (1.67%)(SMP), Cheese Powder (Cheese, Maltodextrin)(1.62%), Tapioca Starch, Leavening Agent (E503(ii), E500(ii)), Edible Common Salt, Baker's Yeast, Malt Extract (0.42%), Butter, Artificial Flavouring Substance (Cheese), Emulsifier (Soy Lecithin E322(i)), Vitamin Premix (Thiamine Mononitrate, Riboflavin, Pyridoxine Hydrochloride, Cyanocobalamin), Permitted Synthetic Food Colour (E102, E110).",
+    "labels": [
+      "vegetarian",
+      "green-dot",
+      "green-dot-india"
+    ],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "gluten",
+      "status": "warn",
+      "title": "Gluten \u2014 contains wheat and malt extract"
+    },
+    "name": "Malkist Cheese Flavoured Crunchy Layered Cracker Biscuits",
+    "priority": "direct allergen",
+    "reason": "Lost separator after flour. Use explicit wheat independently of uncertain malt source.",
+    "remains": false,
+    "review": "engineering review, shadow recovery",
+    "shadow": {
+      "limitations": [
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  },
+  {
+    "additives": [
+      "en:e102",
+      "en:e110",
+      "en:e322",
+      "en:e322i",
+      "en:e500",
+      "en:e500ii",
+      "en:e503",
+      "en:e503ii"
+    ],
+    "after": "contains",
+    "allergens": [
+      "milk"
+    ],
+    "barcode": "8996001312506",
+    "candidate_spans": [
+      [
+        340,
+        343,
+        "Soy"
+      ],
+      [
+        328,
+        361,
+        "Emulsifier (Soy Lecithin E322(i))"
+      ],
+      [
+        340,
+        360,
+        "Soy Lecithin E322(i)"
+      ]
+    ],
+    "category": "soy",
+    "classification": "Missing vocabulary",
+    "evidence_span": [
+      340,
+      360,
+      "Soy Lecithin E322(i)"
+    ],
+    "impact": "Existing public warning retained.",
+    "ingredients": "Refined Wheat Flour Edible Vegetable Oil (Palmolein) Sugar (15.8%), Whey Powder, Glucose Syrup, Milk Solids (1.67%)(SMP), Cheese Powder (Cheese, Maltodextrin)(1.62%), Tapioca Starch, Leavening Agent (E503(ii), E500(ii)), Edible Common Salt, Baker's Yeast, Malt Extract (0.42%), Butter, Artificial Flavouring Substance (Cheese), Emulsifier (Soy Lecithin E322(i)), Vitamin Premix (Thiamine Mononitrate, Riboflavin, Pyridoxine Hydrochloride, Cyanocobalamin), Permitted Synthetic Food Colour (E102, E110).",
+    "labels": [
+      "vegetarian",
+      "green-dot",
+      "green-dot-india"
+    ],
+    "legacy": {
+      "detail": "Reported in the product information. Check the pack.",
+      "id": "soy",
+      "status": "warn",
+      "title": "Soy allergy \u2014 contains soy"
+    },
+    "name": "Malkist Cheese Flavoured Crunchy Layered Cracker Biscuits",
+    "priority": "direct allergen",
+    "reason": "Recover the named soy source alongside its number. Never derive soy from E322 alone.",
+    "remains": false,
+    "review": "engineering review, shadow recovery",
+    "shadow": {
+      "limitations": [
+        "Unresolved declaration or origin."
+      ],
+      "reason": "The available information cannot establish absence.",
+      "status": "unknown"
+    },
+    "traces": [],
+    "uncertainty": "Recorded wording only. Original packaging and actual presence unverified."
+  }
+]

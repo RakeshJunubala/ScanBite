@@ -1,0 +1,674 @@
+[
+  {
+    "after": "unknown",
+    "barcode": "0793591862453",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "09141209",
+    "baseline": "unresolved",
+    "category": "vegetarian",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "09141209",
+    "baseline": "unresolved",
+    "category": "eggetarian",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "09141209",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "09141209",
+    "baseline": "unresolved",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "7622202225512",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "may_contain",
+    "barcode": "7622202325960",
+    "baseline": "unresolved",
+    "category": "soy",
+    "group": "Precaution or shared facility boundary",
+    "remains": false
+  },
+  {
+    "after": "unknown",
+    "barcode": "8886467122415",
+    "baseline": "unresolved",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901030779312",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901030902369",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901030902376",
+    "baseline": "unresolved",
+    "category": "treenut",
+    "group": "Generic nuts trace tag",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901030902383",
+    "baseline": "unresolved",
+    "category": "treenut",
+    "group": "Generic nuts trace tag",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901030902390",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "may_contain",
+    "barcode": "8901030902390",
+    "baseline": "unresolved",
+    "category": "soy",
+    "group": "Precaution or shared facility boundary",
+    "remains": false
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901030919305",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901030976735",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901030987007",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901058003017",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901058008050",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901058009729",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901058016222",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901058017687",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901058023787",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901063004139",
+    "baseline": "unresolved",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901063139213",
+    "baseline": "unresolved",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901063139374",
+    "baseline": "unresolved",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901088068741",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901088068758",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901088129800",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901088129824",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901192215864",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901207040337",
+    "baseline": "missing vocabulary",
+    "category": "sesame",
+    "group": "Botanical alias pending review",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901207900631",
+    "baseline": "missing vocabulary",
+    "category": "sesame",
+    "group": "Botanical alias pending review",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901393019452",
+    "baseline": "unresolved",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901491001809",
+    "baseline": "unresolved",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901491001854",
+    "baseline": "unresolved",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901491103084",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901491361026",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901491366052",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901491366229",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "may_contain",
+    "barcode": "8901499008183",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "gluten",
+    "group": "Malt source unspecified and separate trace",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901499008275",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901595851218",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "may_contain",
+    "barcode": "8901595862740",
+    "baseline": "unresolved",
+    "category": "soy",
+    "group": "Precaution or shared facility boundary",
+    "remains": false
+  },
+  {
+    "after": "may_contain",
+    "barcode": "8901595862740",
+    "baseline": "unresolved",
+    "category": "sesame",
+    "group": "Precaution or shared facility boundary",
+    "remains": false
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901595862818",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901595862825",
+    "baseline": "unresolved",
+    "category": "treenut",
+    "group": "Generic nuts trace tag",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901595863051",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901595863280",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901725005986",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901725012953",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901725100025",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8901725118921",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "may_contain",
+    "barcode": "8904004401134",
+    "baseline": "unresolved",
+    "category": "soy",
+    "group": "Precaution or shared facility boundary",
+    "remains": false
+  },
+  {
+    "after": "unknown",
+    "barcode": "8904004416619",
+    "baseline": "unresolved",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8904043554716",
+    "baseline": "unresolved",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "may_contain",
+    "barcode": "8904071700024",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "peanut",
+    "group": "Precaution or shared facility boundary",
+    "remains": true
+  },
+  {
+    "after": "may_contain",
+    "barcode": "8904071700024",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "soy",
+    "group": "Precaution or shared facility boundary",
+    "remains": true
+  },
+  {
+    "after": "may_contain",
+    "barcode": "8904071700192",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "peanut",
+    "group": "Precaution or shared facility boundary",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8904083303077",
+    "baseline": "unresolved",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "contains",
+    "barcode": "8904335602385",
+    "baseline": "missing vocabulary",
+    "category": "soy",
+    "group": "Explicit soy blend",
+    "remains": false
+  },
+  {
+    "after": "unknown",
+    "barcode": "8904335602385",
+    "baseline": "unresolved",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8906004561900",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8906005508904",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8906010500078",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8906010501259",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "contains",
+    "barcode": "8906010501419",
+    "baseline": "missing vocabulary",
+    "category": "soy",
+    "group": "Explicit soy blend",
+    "remains": false
+  },
+  {
+    "after": "unknown",
+    "barcode": "8906010501570",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8906010502232",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8906010502300",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8906010504625",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8906016413792",
+    "baseline": "unresolved",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8906019633029",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8906113490887",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8906113490887",
+    "baseline": "unresolved",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8906131680598",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8906131681717",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8907316003966",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8908005144014",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8908005144014",
+    "baseline": "unresolved",
+    "category": "vegan",
+    "group": "Source or origin and compound diet wording",
+    "remains": true
+  },
+  {
+    "after": "contains",
+    "barcode": "8908005144359",
+    "baseline": "missing vocabulary",
+    "category": "soy",
+    "group": "Explicit soy blend",
+    "remains": false
+  },
+  {
+    "after": "unknown",
+    "barcode": "8908006217076",
+    "baseline": "unresolved",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "unknown",
+    "barcode": "8908009059185",
+    "baseline": "parser or declaration-boundary issue",
+    "category": "jain",
+    "group": "Root or animal restrictions, compound wording and local practice",
+    "remains": true
+  },
+  {
+    "after": "contains",
+    "barcode": "8909081005053",
+    "baseline": "missing vocabulary",
+    "category": "soy",
+    "group": "Explicit soy blend",
+    "remains": false
+  }
+]

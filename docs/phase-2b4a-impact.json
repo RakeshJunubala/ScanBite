@@ -1,0 +1,310 @@
+{
+  "alerts": "5f873206bcbc0796382d82667efbdfada3d3a47012a57aec3b48830f5a46bbf4",
+  "changes": [
+    [
+      "7622202325960",
+      "soy",
+      "unknown",
+      "may_contain"
+    ],
+    [
+      "8901030902390",
+      "soy",
+      "unknown",
+      "may_contain"
+    ],
+    [
+      "8901030980053",
+      "peanut",
+      "unknown",
+      "contains"
+    ],
+    [
+      "8901063016873",
+      "wheat",
+      "unknown",
+      "contains"
+    ],
+    [
+      "8901063016873",
+      "gluten",
+      "unknown",
+      "contains"
+    ],
+    [
+      "8901499009708",
+      "soy",
+      "unknown",
+      "contains"
+    ],
+    [
+      "8901595862740",
+      "soy",
+      "unknown",
+      "may_contain"
+    ],
+    [
+      "8901595862740",
+      "sesame",
+      "unknown",
+      "may_contain"
+    ],
+    [
+      "8901725012953",
+      "wheat",
+      "unknown",
+      "contains"
+    ],
+    [
+      "8901725012953",
+      "gluten",
+      "unknown",
+      "contains"
+    ],
+    [
+      "8904004401134",
+      "soy",
+      "unknown",
+      "may_contain"
+    ],
+    [
+      "8904071704527",
+      "peanut",
+      "unknown",
+      "may_contain"
+    ],
+    [
+      "8904327600405",
+      "soy",
+      "unknown",
+      "contains"
+    ],
+    [
+      "8904335602385",
+      "soy",
+      "unknown",
+      "contains"
+    ],
+    [
+      "8906006783058",
+      "wheat",
+      "unknown",
+      "may_contain"
+    ],
+    [
+      "8906006783058",
+      "gluten",
+      "unknown",
+      "may_contain"
+    ],
+    [
+      "8906010501419",
+      "soy",
+      "unknown",
+      "contains"
+    ],
+    [
+      "8906010501570",
+      "soy",
+      "unknown",
+      "contains"
+    ],
+    [
+      "8908005144014",
+      "treenut",
+      "unknown",
+      "contains"
+    ],
+    [
+      "8908005144359",
+      "soy",
+      "unknown",
+      "contains"
+    ],
+    [
+      "8909081005053",
+      "soy",
+      "unknown",
+      "contains"
+    ],
+    [
+      "8996001312506",
+      "wheat",
+      "unknown",
+      "contains"
+    ],
+    [
+      "8996001312506",
+      "gluten",
+      "unknown",
+      "contains"
+    ],
+    [
+      "8996001312506",
+      "soy",
+      "unknown",
+      "contains"
+    ]
+  ],
+  "corrections": [
+    {
+      "barcode": "8901192001207",
+      "before": {
+        "detail": "The label lists Carmine (cochineal).",
+        "id": "vegetarian",
+        "status": "warn",
+        "title": "Vegetarian \u2014 contains Carmine (cochineal)"
+      },
+      "category": "vegetarian",
+      "context": " or Ph.:+91-120-483",
+      "simulation": {
+        "detail": "Source reports a vegetarian claim. Check the pack for the mark.",
+        "id": "vegetarian",
+        "status": "unknown",
+        "title": "Vegetarian"
+      },
+      "span": [
+        666,
+        669
+      ]
+    },
+    {
+      "barcode": "8901192001207",
+      "before": {
+        "detail": "The label lists Carmine (cochineal).",
+        "id": "eggetarian",
+        "status": "warn",
+        "title": "Eggetarian \u2014 contains Carmine (cochineal)"
+      },
+      "category": "eggetarian",
+      "context": " or Ph.:+91-120-483",
+      "simulation": {
+        "detail": "Unknown \u2014 check packaging.",
+        "id": "eggetarian",
+        "status": "unknown",
+        "title": "Eggetarian"
+      },
+      "span": [
+        666,
+        669
+      ]
+    },
+    {
+      "barcode": "8901192001207",
+      "before": {
+        "detail": "The label lists Carmine (cochineal).",
+        "id": "jain",
+        "status": "warn",
+        "title": "Jain \u2014 contains Carmine (cochineal)"
+      },
+      "category": "jain",
+      "context": " or Ph.:+91-120-483",
+      "simulation": {
+        "detail": "No matching ingredients found. Check the full list on the pack.",
+        "id": "jain",
+        "status": "unknown",
+        "title": "Jain"
+      },
+      "span": [
+        666,
+        669
+      ]
+    },
+    {
+      "barcode": "8901192001207",
+      "before": {
+        "detail": "The label lists Carmine (cochineal).",
+        "id": "vegan",
+        "status": "warn",
+        "title": "Vegan \u2014 contains Carmine (cochineal)"
+      },
+      "category": "vegan",
+      "context": " or Ph.:+91-120-483",
+      "simulation": {
+        "detail": "Unknown \u2014 check packaging.",
+        "id": "vegan",
+        "status": "unknown",
+        "title": "Vegan"
+      },
+      "span": [
+        666,
+        669
+      ]
+    },
+    {
+      "barcode": "8904132975408",
+      "before": {
+        "detail": "Reported in the product information. Check the pack.",
+        "id": "sesame",
+        "status": "warn",
+        "title": "Sesame allergy \u2014 contains til"
+      },
+      "category": "sesame",
+      "context": "E, LOKMANYA TILAK MARG, KA",
+      "simulation": {
+        "detail": "Unknown \u2014 check packaging. The available information cannot rule this out.",
+        "id": "sesame",
+        "status": "unknown",
+        "title": "Sesame allergy"
+      },
+      "span": [
+        246,
+        256
+      ]
+    }
+  ],
+  "decoded": 930,
+  "demo": {
+    "affected": 3,
+    "claims_unknown": 8,
+    "direct": 2,
+    "downgrades": 10,
+    "eligible": 8,
+    "eligible_lost_last": 0,
+    "eligible_rank_lost": 0,
+    "eligible_without_better": 5,
+    "new_pairs": 4,
+    "new_ranked": 0,
+    "new_with_better": 3,
+    "old_pairs": 4,
+    "old_ranked": 0,
+    "old_with_better": 3,
+    "percent_changed": 0,
+    "rated": 8,
+    "withheld": 0
+  },
+  "groups": {
+    "Botanical alias pending review": 2,
+    "Explicit soy blend": 4,
+    "Generic nuts trace tag": 3,
+    "Malt source unspecified and separate trace": 1,
+    "Precaution or shared facility boundary": 8,
+    "Root or animal restrictions, compound wording and local practice": 31,
+    "Source or origin and compound diet wording": 35
+  },
+  "including_conditions": "e72b329a9dd42ea571939c396fb7d64217e91a9d8df2c7b5613f7eee04d9ea86",
+  "normal_restored": "dc944a799a531d30efcb4056c4e1c57a350a020fb250426cf3e3f59aca5d27c4",
+  "paired": 930,
+  "real": {
+    "affected": 444,
+    "claims_unknown": 300,
+    "direct": 258,
+    "downgrades": 1381,
+    "eligible": 532,
+    "eligible_lost_last": 7,
+    "eligible_rank_lost": 0,
+    "eligible_without_better": 116,
+    "new_pairs": 15987,
+    "new_ranked": 425,
+    "new_with_better": 416,
+    "old_pairs": 29468,
+    "old_ranked": 583,
+    "old_with_better": 586,
+    "partial_nutrition": 88,
+    "percent_changed": 343,
+    "provisional_nutrition": 115,
+    "rated": 735,
+    "unknown": 187,
+    "withheld": 203
+  }
+}
