@@ -1,0 +1,66 @@
+{
+  "decoded": 930,
+  "public_requests_paired": 930,
+  "projection_only": 0,
+  "full_alert_sha256": "5f873206bcbc0796382d82667efbdfada3d3a47012a57aec3b48830f5a46bbf4",
+  "status_changes": [
+    [
+      "8901063014145",
+      "lactose"
+    ],
+    [
+      "8901491003124",
+      "lactose"
+    ]
+  ],
+  "measurements": {
+    "8901058000269": {
+      "plain_bytes": 6647,
+      "review_bytes": 33653,
+      "median_ms": 2.765,
+      "p95_ms": 3.894
+    },
+    "8901063014145": {
+      "plain_bytes": 4163,
+      "review_bytes": 14784,
+      "median_ms": 0.77,
+      "p95_ms": 0.95
+    },
+    "8901063338593": {
+      "plain_bytes": 2738,
+      "review_bytes": 6615,
+      "median_ms": 0.231,
+      "p95_ms": 0.251
+    },
+    "8901262150088": {
+      "plain_bytes": 2840,
+      "review_bytes": 7246,
+      "median_ms": 0.371,
+      "p95_ms": 0.413
+    },
+    "8901491003124": {
+      "plain_bytes": 3984,
+      "review_bytes": 24415,
+      "median_ms": 1.984,
+      "p95_ms": 3.335
+    },
+    "8904071700024": {
+      "plain_bytes": 3467,
+      "review_bytes": 20197,
+      "median_ms": 1.74,
+      "p95_ms": 2.602
+    },
+    "8904335604150": {
+      "plain_bytes": 3806,
+      "review_bytes": 21904,
+      "median_ms": 1.742,
+      "p95_ms": 2.259
+    },
+    "8906131685029": {
+      "plain_bytes": 4795,
+      "review_bytes": 20561,
+      "median_ms": 1.802,
+      "p95_ms": 2.065
+    }
+  }
+}

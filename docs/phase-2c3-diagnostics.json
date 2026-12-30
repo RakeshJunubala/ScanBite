@@ -1,0 +1,275 @@
+{
+  "records": 922,
+  "differences": 1640,
+  "downgrades": 1401,
+  "affected": 445,
+  "by_category": {
+    "vegetarian": 311,
+    "eggetarian": 314,
+    "jain": 246,
+    "vegan": 172,
+    "lactose": 279,
+    "peanut": 39,
+    "soy": 16,
+    "treenut": 10,
+    "gluten": 10,
+    "sesame": 4
+  },
+  "priority": {
+    "lactose": 237,
+    "peanut": 4,
+    "gluten": 10,
+    "treenut": 7,
+    "sesame": 3,
+    "soy": 12
+  },
+  "priority_reasons": {
+    "requires external evidence": 242,
+    "potential new false negative": 19,
+    "missing vocabulary": 6,
+    "parser or declaration-boundary issue": 4,
+    "confirmed existing false positive": 1,
+    "genuine uncertainty": 1
+  },
+  "diet_unknown": {
+    "vegetarian": {
+      "total": 873,
+      "matching_source_claim": 300,
+      "unverified_matching_claim": 300,
+      "no_matching_source_claim": 573,
+      "missing_dietary_tag": 573,
+      "missing_list": 256,
+      "unresolved_identity": 606,
+      "origin_gap": 483,
+      "compound_or_bracket_gap": 526,
+      "policy_limit": 0,
+      "outside_vocabulary": 594,
+      "other_limitations": 77
+    },
+    "vegan": {
+      "total": 658,
+      "matching_source_claim": 2,
+      "unverified_matching_claim": 2,
+      "no_matching_source_claim": 656,
+      "missing_dietary_tag": 447,
+      "missing_list": 256,
+      "unresolved_identity": 392,
+      "origin_gap": 297,
+      "compound_or_bracket_gap": 327,
+      "policy_limit": 0,
+      "outside_vocabulary": 386,
+      "other_limitations": 44
+    },
+    "eggetarian": {
+      "total": 876,
+      "matching_source_claim": 300,
+      "unverified_matching_claim": 300,
+      "no_matching_source_claim": 576,
+      "missing_dietary_tag": 575,
+      "missing_list": 256,
+      "unresolved_identity": 609,
+      "origin_gap": 486,
+      "compound_or_bracket_gap": 529,
+      "policy_limit": 0,
+      "outside_vocabulary": 597,
+      "other_limitations": 77
+    },
+    "jain": {
+      "total": 743,
+      "matching_source_claim": 0,
+      "unverified_matching_claim": 0,
+      "no_matching_source_claim": 743,
+      "missing_dietary_tag": 497,
+      "missing_list": 256,
+      "unresolved_identity": 481,
+      "origin_gap": 371,
+      "compound_or_bracket_gap": 411,
+      "policy_limit": 6,
+      "outside_vocabulary": 464,
+      "other_limitations": 57
+    }
+  },
+  "taxonomy": {
+    "milk_protein": {
+      "contains": 221,
+      "declared_only": 75,
+      "nested": 40,
+      "record_tag": 216,
+      "both": 145,
+      "direct_only": 1
+    },
+    "lactose": {
+      "contains": 2,
+      "direct_only": 2,
+      "nested": 1,
+      "record_tag": 0
+    },
+    "egg": {
+      "contains": 3,
+      "both": 3,
+      "nested": 0,
+      "record_tag": 3
+    },
+    "wheat": {
+      "contains": 167,
+      "direct_only": 90,
+      "nested": 28,
+      "record_tag": 20,
+      "both": 53,
+      "declared_only": 24
+    },
+    "gluten": {
+      "contains": 204,
+      "both": 140,
+      "nested": 28,
+      "record_tag": 197,
+      "declared_only": 61,
+      "direct_only": 3
+    }
+  },
+  "unknown_with_matching_claim_unique_products": 300,
+  "uncertain_additive_source_products": 359,
+  "groups": {
+    "declarations-0.1.0": {
+      "total": 1401,
+      "products": 445,
+      "direct": 273,
+      "severity": {
+        "caution": 1058,
+        "warn": 343
+      },
+      "assessment": {
+        "unknown": 1397,
+        "may_contain": 4
+      },
+      "category": {
+        "vegetarian": 311,
+        "eggetarian": 314,
+        "jain": 246,
+        "vegan": 172,
+        "lactose": 279,
+        "peanut": 39,
+        "soy": 16,
+        "treenut": 10,
+        "gluten": 10,
+        "sesame": 4
+      },
+      "cause": {
+        "genuine uncertainty": 974,
+        "parser or declaration-boundary issue": 30,
+        "taxonomy difference": 312,
+        "unresolved": 50,
+        "potential new false negative": 17,
+        "requires external evidence": 7,
+        "confirmed existing false positive": 5,
+        "missing vocabulary": 6
+      },
+      "impact": {
+        "Preserve existing caution or diet warning.": 1128,
+        "A direct warning could be lost. Keep it visible.": 273
+      },
+      "review": {
+        "pending adjudication": 1128,
+        "pattern inspected, pending adjudication": 271,
+        "explicit lactose span checked, corrected in shadow only": 2
+      }
+    },
+    "declarations-0.1.1": {
+      "total": 1399,
+      "products": 445,
+      "direct": 271,
+      "severity": {
+        "caution": 1058,
+        "warn": 341
+      },
+      "assessment": {
+        "unknown": 1395,
+        "may_contain": 4
+      },
+      "category": {
+        "vegetarian": 311,
+        "eggetarian": 314,
+        "jain": 246,
+        "vegan": 172,
+        "lactose": 277,
+        "peanut": 39,
+        "soy": 16,
+        "treenut": 10,
+        "gluten": 10,
+        "sesame": 4
+      },
+      "cause": {
+        "genuine uncertainty": 974,
+        "parser or declaration-boundary issue": 28,
+        "taxonomy difference": 312,
+        "unresolved": 50,
+        "potential new false negative": 17,
+        "requires external evidence": 7,
+        "confirmed existing false positive": 5,
+        "missing vocabulary": 6
+      },
+      "impact": {
+        "Preserve existing caution or diet warning.": 1128,
+        "A direct warning could be lost. Keep it visible.": 271
+      },
+      "review": {
+        "pending adjudication": 1128,
+        "pattern inspected, pending adjudication": 271
+      }
+    }
+  },
+  "status_changes": [
+    {
+      "barcode": "8901063014145",
+      "category": "lactose",
+      "before": "unknown",
+      "after": "contains",
+      "recovered": [
+        {
+          "order": 4,
+          "parent": null,
+          "start": 131,
+          "end": 145,
+          "raw": "EDIBLE LACTOSE",
+          "normalized": "lactose",
+          "canonical_id": "lactose",
+          "additive_id": null,
+          "additive_status": null,
+          "context": "direct",
+          "quantity": null,
+          "origin": "unknown",
+          "origin_basis": null,
+          "processing": null,
+          "rule": "explicit lactose in damaged list",
+          "unresolved": false
+        }
+      ]
+    },
+    {
+      "barcode": "8901491003124",
+      "category": "lactose",
+      "before": "unknown",
+      "after": "contains",
+      "recovered": [
+        {
+          "order": 23,
+          "parent": null,
+          "start": 333,
+          "end": 340,
+          "raw": "Lactose",
+          "normalized": "lactose",
+          "canonical_id": "lactose",
+          "additive_id": null,
+          "additive_status": null,
+          "context": "direct",
+          "quantity": null,
+          "origin": "unknown",
+          "origin_basis": null,
+          "processing": null,
+          "rule": "explicit lactose in damaged list",
+          "unresolved": false
+        }
+      ]
+    }
+  ]
+}

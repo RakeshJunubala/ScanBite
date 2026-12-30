@@ -24,15 +24,20 @@ const {profileAlerts}=require('./src/profile/alerts.ts');
 const {ALLERGY_OPTIONS,DIET_OPTIONS}=require('./src/profile/types.ts');
 const all={conditions:[],allergies:ALLERGY_OPTIONS.map(a=>a.id),diets:DIET_OPTIONS.map(d=>d.id)};
 const rows=JSON.parse(require('fs').readFileSync(0,'utf8'));
+if (process.argv.includes('validate')) {
+  const {readReview}=require('./src/api/declarations.ts');
+  for(const r of rows) if(!readReview(r)) throw Error('Review rejected for '+r.product.barcode);
+}
 const result={};
 for(const {product,score,evidence} of rows){
-  result[product.barcode]=Object.fromEntries(profileAlerts(all,product,score,evidence).map(x=>[x.id,x.status]));
+  const details=process.argv.includes('details');
+  result[product.barcode]=Object.fromEntries(profileAlerts(all,product,score,evidence).map(x=>[x.id,details ? x : x.status]));
 }
 process.stdout.write(JSON.stringify(result));
 """
 
 
-def mobile(db, products):
+def mobile(db, products, *, details=False):
     with closing(sqlite3.connect(":memory:")) as memory:
         db.backup(memory)
         repo = ProductRepository(":memory:")
@@ -46,7 +51,9 @@ def mobile(db, products):
         finally:
             repo._conn.close()
     data = subprocess.check_output(
-        ["node", "--require", "tsx/cjs", "-e", COMPARE], input=json.dumps(rows).encode(), cwd=ROOT / "mobile"
+        ["node", "--require", "tsx/cjs", "-e", COMPARE, "details" if details else "status"],
+        input=json.dumps(rows).encode(),
+        cwd=ROOT / "mobile",
     )
     return json.loads(data)
 
