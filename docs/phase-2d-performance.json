@@ -1,0 +1,31 @@
+{
+  "cold_index_ms": 429.21,
+  "warm_selection_ms": {
+    "mean": 0.063,
+    "median": 0.0373,
+    "min": 0.0147,
+    "p95": 0.2087,
+    "max": 0.3887
+  },
+  "ranking_serialization_ms": {
+    "mean": 0.21,
+    "median": 0.0063,
+    "min": 0.0047,
+    "p95": 1.2247,
+    "max": 3.5973
+  },
+  "http_ms": {
+    "mean": 3.532,
+    "median": 2.0949999999999998,
+    "min": 1.284,
+    "p95": 8.105,
+    "max": 436.593
+  },
+  "bytes": {
+    "mean": 5916.534,
+    "median": 221.0,
+    "min": 207,
+    "p95": 44175,
+    "max": 61850
+  }
+}

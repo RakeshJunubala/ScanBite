@@ -1,0 +1,246 @@
+{
+  "baseline": {
+    "real": 922,
+    "legacy_rated": 735,
+    "eligible": 532,
+    "legacy_ranks": 583,
+    "eligible_ranks": 425,
+    "legacy_alts": 586,
+    "eligible_alts": 416,
+    "lost_last": 7,
+    "percent_changed": 343
+  },
+  "demo": {
+    "total": 8,
+    "legacy": 3,
+    "controlled": 3,
+    "new": 0
+  },
+  "matching_groups": [
+    [
+      "89007426",
+      "8901088136945"
+    ],
+    [
+      "8901058000269",
+      "8901058000290"
+    ]
+  ],
+  "1": {
+    "counts": {
+      "lost_no_match": 244,
+      "eligible_unclassified": 351,
+      "no_match": 341,
+      "lost_vs_controlled": 270,
+      "gained_vs_controlled": 0,
+      "direct_sources": 132,
+      "adjacent_sources": 102,
+      "matches": 146,
+      "adjacent_items": 537,
+      "tradeoffs": 925,
+      "missing_pairs": 705,
+      "direct_items": 637,
+      "discovery_sources": 52,
+      "discovery_items": 438,
+      "insufficient_evidence": 16,
+      "lost_no_gain": 14,
+      "no_gain": 29,
+      "lost_insufficient_evidence": 12
+    },
+    "exclusions": {
+      "limit": 599,
+      "not_comparable": 826864,
+      "evidence": 2311,
+      "not_higher": 2079,
+      "duplicate": 7,
+      "discovery_scope": 919,
+      "no_measured_gain": 35,
+      "source_evidence": 14736
+    },
+    "categories": {
+      "snacks": 20,
+      "instant-noodles": 19,
+      "soft-drinks": 27,
+      "biscuits": 39,
+      "sauces": 7,
+      "nut-butters": 8,
+      "pasta": 4,
+      "dairy": 2,
+      "breakfast-cereals": 19,
+      "drinks": 1
+    },
+    "points": {
+      "mean": 17.432,
+      "median": 8.0,
+      "min": 1,
+      "p95": 61,
+      "max": 94
+    },
+    "items": 1174,
+    "per_eligible_source": {
+      "mean": 2.207,
+      "median": 0.0,
+      "min": 0,
+      "p95": 12,
+      "max": 12
+    },
+    "per_real_source": {
+      "mean": 1.273,
+      "median": 0.0,
+      "min": 0,
+      "p95": 12,
+      "max": 12
+    },
+    "without_numerical": 776
+  },
+  "profiles": {
+    "peanut": {
+      "remaining_items": 751,
+      "remaining_sources": 125,
+      "all_filtered": 7
+    },
+    "vegan": {
+      "remaining_items": 458,
+      "remaining_sources": 127,
+      "all_filtered": 5
+    },
+    "mixed": {
+      "remaining_items": 751,
+      "remaining_sources": 125,
+      "all_filtered": 7
+    }
+  },
+  "5": {
+    "counts": {
+      "lost_no_match": 244,
+      "eligible_unclassified": 351,
+      "no_match": 341,
+      "lost_vs_controlled": 284,
+      "gained_vs_controlled": 0,
+      "direct_sources": 88,
+      "adjacent_sources": 95,
+      "lost_no_gain": 28,
+      "no_gain": 43,
+      "matches": 132,
+      "adjacent_items": 526,
+      "tradeoffs": 625,
+      "missing_pairs": 471,
+      "direct_items": 307,
+      "discovery_sources": 52,
+      "discovery_items": 438,
+      "insufficient_evidence": 16,
+      "lost_insufficient_evidence": 12
+    },
+    "exclusions": {
+      "limit": 292,
+      "not_comparable": 826864,
+      "evidence": 2311,
+      "not_higher": 2079,
+      "marginal": 684,
+      "discovery_scope": 919,
+      "source_evidence": 14736,
+      "duplicate": 1,
+      "no_measured_gain": 5
+    },
+    "categories": {
+      "instant-noodles": 18,
+      "soft-drinks": 27,
+      "biscuits": 38,
+      "sauces": 6,
+      "nut-butters": 7,
+      "pasta": 1,
+      "snacks": 17,
+      "breakfast-cereals": 17,
+      "drinks": 1
+    },
+    "points": {
+      "mean": 25.953,
+      "median": 22,
+      "min": 5,
+      "p95": 85,
+      "max": 94
+    },
+    "items": 833,
+    "per_eligible_source": {
+      "mean": 1.566,
+      "median": 0.0,
+      "min": 0,
+      "p95": 9,
+      "max": 12
+    },
+    "per_real_source": {
+      "mean": 0.903,
+      "median": 0.0,
+      "min": 0,
+      "p95": 7,
+      "max": 12
+    },
+    "without_numerical": 790
+  },
+  "10": {
+    "counts": {
+      "lost_no_match": 244,
+      "eligible_unclassified": 351,
+      "no_match": 341,
+      "lost_vs_controlled": 289,
+      "gained_vs_controlled": 0,
+      "direct_sources": 62,
+      "adjacent_sources": 95,
+      "lost_no_gain": 33,
+      "no_gain": 48,
+      "matches": 127,
+      "adjacent_items": 446,
+      "tradeoffs": 453,
+      "missing_pairs": 321,
+      "direct_items": 177,
+      "discovery_sources": 52,
+      "discovery_items": 438,
+      "insufficient_evidence": 16,
+      "lost_insufficient_evidence": 12
+    },
+    "exclusions": {
+      "limit": 111,
+      "not_comparable": 826864,
+      "evidence": 2311,
+      "not_higher": 2079,
+      "marginal": 1080,
+      "discovery_scope": 919,
+      "source_evidence": 14736,
+      "no_measured_gain": 1
+    },
+    "categories": {
+      "instant-noodles": 18,
+      "soft-drinks": 27,
+      "biscuits": 38,
+      "sauces": 3,
+      "nut-butters": 6,
+      "pasta": 1,
+      "snacks": 17,
+      "breakfast-cereals": 16,
+      "drinks": 1
+    },
+    "points": {
+      "mean": 32.91,
+      "median": 28,
+      "min": 10,
+      "p95": 87,
+      "max": 94
+    },
+    "items": 623,
+    "per_eligible_source": {
+      "mean": 1.171,
+      "median": 0.0,
+      "min": 0,
+      "p95": 6,
+      "max": 12
+    },
+    "per_real_source": {
+      "mean": 0.676,
+      "median": 0.0,
+      "min": 0,
+      "p95": 4,
+      "max": 12
+    },
+    "without_numerical": 795
+  }
+}
