@@ -13,6 +13,7 @@ from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import Settings, get_settings
+from .declaration_review import ReviewResult, with_review
 from .models import AdditiveFact, Product, ProductResult, ProductSubmission, ScoreResult
 from .plausibility import sanitise_product
 from .repository import ProductRepository
@@ -85,11 +86,13 @@ def create_app(settings: Settings | None = None, service: ProductService | None 
             logger.warning("Product source unavailable for %s: %s", code, err)
             raise HTTPException(status_code=503, detail="source_unavailable") from err
 
-    @app.get("/v1/products/{barcode}", response_model=ProductResult)
-    def get_product(barcode: str) -> ProductResult:
+    @app.get("/v1/products/{barcode}", response_model=ReviewResult | ProductResult)
+    def get_product(barcode: str, review: bool = False) -> ProductResult:
         result = looked_up(checked(barcode))
         if result is None:
             raise HTTPException(status_code=404, detail="not_found")
+        if review:
+            return with_review(result, svc().repo.history(result.product.barcode) or [])
         return result
 
     @app.get("/v1/products/{barcode}/alternatives", response_model=list[ProductResult])

@@ -270,7 +270,10 @@ def diet(key, items, unresolved, origins, limitations):
 
 
 def assess(product: Product, history: tuple[Event, ...] = ()) -> Assessment:
-    parsed = declarations(product.ingredients_text)
+    return assess_parsed(product, history, declarations(product.ingredients_text))
+
+
+def assess_parsed(product: Product, history: tuple[Event, ...], parsed: Interpretation) -> Assessment:
     sources = provenance(product, history)
     items = list(signals(product, parsed))
     unresolved = [
