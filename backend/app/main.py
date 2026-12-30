@@ -87,12 +87,12 @@ def create_app(settings: Settings | None = None, service: ProductService | None 
             raise HTTPException(status_code=503, detail="source_unavailable") from err
 
     @app.get("/v1/products/{barcode}", response_model=ReviewResult | ProductResult)
-    def get_product(barcode: str, review: bool = False) -> ProductResult:
+    def get_product(barcode: str, review: bool = False, policy: str | None = None) -> ProductResult:
         result = looked_up(checked(barcode))
         if result is None:
             raise HTTPException(status_code=404, detail="not_found")
         if review:
-            return with_review(result, svc().repo.history(result.product.barcode) or [])
+            return with_review(result, svc().repo.history(result.product.barcode) or [], policy=policy)
         return result
 
     @app.get("/v1/products/{barcode}/alternatives", response_model=list[ProductResult])

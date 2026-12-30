@@ -4,6 +4,7 @@ import re
 
 from pydantic import BaseModel
 
+from .declaration_recovery import PREVIEW, recover
 from .declaration_terms import declarations
 from .dietary_shadow import Allergen, Diet, Signal, assess_parsed
 from .history import Event
@@ -19,7 +20,7 @@ _UNCERTAIN = re.compile(
 _DAMAGED = re.compile(r"(?:\bmilk\s*&\s*(edible lactose)\s*\]|,\s*(lactose)\s*\)\s*(?=\.|$))", re.IGNORECASE)
 
 
-def review_assessment(product: Product, history=()):
+def review_assessment(product: Product, history=(), *, policy=REVIEW_POLICY):
     """Recover two bounded list forms without repairing or deleting a damaged parent."""
     parsed = declarations(product.ingredients_text)
     text = parsed.original_text or ""
@@ -59,8 +60,10 @@ def review_assessment(product: Product, history=()):
                     rule="explicit lactose in damaged list",
                 )
             )
+    if policy == PREVIEW:
+        rows.extend(recover(text, len(rows)))
     result = assess_parsed(product, tuple(history), parsed.model_copy(update={"observations": rows}))
-    result.policy_version = REVIEW_POLICY
+    result.policy_version = PREVIEW if policy == PREVIEW else REVIEW_POLICY
     return result
 
 
@@ -98,12 +101,14 @@ class ReviewResult(ProductResult):
     declaration_review: Review
 
 
-def with_review(result: ProductResult, history: list[Event]) -> ProductResult:
+def with_review(result: ProductResult, history: list[Event], *, policy=None) -> ProductResult:
     product = result.product
     # Guard the optional parser on unusually long or fragmented imported text.
     if len(product.ingredients_text or "") > 8192:
         return result
-    data = review_assessment(product, history)
+    if policy not in (None, REVIEW_POLICY, PREVIEW):
+        return result
+    data = review_assessment(product, history, policy=policy)
     if len(data.signals) > 512 or len(data.provenance) > 64:
         return result
     review = Review(
