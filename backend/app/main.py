@@ -16,6 +16,7 @@ from .config import Settings, get_settings
 from .declaration_review import ReviewResult, with_review
 from .models import AdditiveFact, Product, ProductResult, ProductSubmission, ScoreResult
 from .plausibility import sanitise_product
+from .rating import POLICY, VERSION, PublicProduct, PublicReview, PublicScore, RatingService, public_score
 from .repository import ProductRepository
 from .scoring import METHOD_VERSION, score_product
 from .scoring.additives import describe, normalize_code
@@ -47,6 +48,9 @@ def build_service(settings: Settings, source=None) -> ProductService:
 
 def create_app(settings: Settings | None = None, service: ProductService | None = None) -> FastAPI:
     settings = settings or get_settings()
+    controlled = isinstance(service, RatingService)
+    product_model = PublicProduct if controlled else ProductResult
+    review_model = PublicReview if controlled else ReviewResult
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -61,12 +65,23 @@ def create_app(settings: Settings | None = None, service: ProductService | None 
         allow_headers=["*"],
     )
 
+    if controlled:
+
+        @app.middleware("http")
+        async def no_cache(request, call_next):
+            response = await call_next(request)
+            response.headers["Cache-Control"] = "no-store"
+            return response
+
     def svc() -> ProductService:
         return app.state.service
 
     @app.get("/health")
     def health() -> dict:
-        return {"status": "ok", "method_version": METHOD_VERSION, "products": svc().repo.count()}
+        info = {"status": "ok", "method_version": METHOD_VERSION, "products": svc().repo.count()}
+        if controlled:
+            info["rating"] = {"version": VERSION, "policy": POLICY}
+        return info
 
     def checked(barcode: str) -> str:
         code = normalize_barcode(barcode)
@@ -86,16 +101,19 @@ def create_app(settings: Settings | None = None, service: ProductService | None 
             logger.warning("Product source unavailable for %s: %s", code, err)
             raise HTTPException(status_code=503, detail="source_unavailable") from err
 
-    @app.get("/v1/products/{barcode}", response_model=ReviewResult | ProductResult)
+    @app.get("/v1/products/{barcode}", response_model=review_model | product_model)
     def get_product(barcode: str, review: bool = False, policy: str | None = None) -> ProductResult:
         result = looked_up(checked(barcode))
         if result is None:
             raise HTTPException(status_code=404, detail="not_found")
         if review:
-            return with_review(result, svc().repo.history(result.product.barcode) or [], policy=policy)
+            reviewed = with_review(result, svc().repo.history(result.product.barcode) or [], policy=policy)
+            if controlled and isinstance(reviewed, ReviewResult):
+                return PublicReview(**reviewed.model_dump(exclude={"score"}), score=result.score)
+            return reviewed
         return result
 
-    @app.get("/v1/products/{barcode}/alternatives", response_model=list[ProductResult])
+    @app.get("/v1/products/{barcode}/alternatives", response_model=list[product_model])
     def get_alternatives(barcode: str, limit: int = Query(3, ge=1, le=10)) -> list[ProductResult]:
         code = checked(barcode)
         # alternatives() looks the product up first, so it can hit the source too.
@@ -106,15 +124,15 @@ def create_app(settings: Settings | None = None, service: ProductService | None 
             logger.warning("Product source unavailable for %s: %s", code, err)
             raise HTTPException(status_code=503, detail="source_unavailable") from err
 
-    @app.get("/v1/search", response_model=list[ProductResult])
+    @app.get("/v1/search", response_model=list[product_model])
     def search(q: str = Query(..., min_length=2, max_length=80), limit: int = Query(20, ge=1, le=50)):
         return svc().search(q, limit)
 
-    @app.post("/v1/score", response_model=ScoreResult)
+    @app.post("/v1/score", response_model=PublicScore if controlled else ScoreResult)
     def score(product: Product) -> ScoreResult:
-        return score_product(product)
+        return public_score(product) if controlled else score_product(product)
 
-    @app.post("/v1/products", response_model=ProductResult, status_code=201)
+    @app.post("/v1/products", response_model=product_model, status_code=201)
     def submit_product(
         submission: ProductSubmission,
         overwrite: bool = Query(False, description="Replace an existing record for this barcode."),
