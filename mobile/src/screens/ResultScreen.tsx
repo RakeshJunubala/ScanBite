@@ -8,7 +8,8 @@ import { Icon, type IconName } from '../components/Icon';
 import { PackImage } from '../components/PackImage';
 import { ScorePill, ScoreRing, VerdictScale } from '../components/Score';
 import { Card, IconButton, PrimaryButton, SecondaryButton, SectionTitle, Tag, TextButton } from '../components/ui';
-import { API_URL, SUPPORT_EMAIL } from '../config';
+import { API_URL, REVIEW, SUPPORT_EMAIL } from '../config';
+import { DeclarationCard } from '../components/DeclarationCard';
 import { addToHistory } from '../history/storage';
 import type { ScreenProps } from '../navigation/types';
 import { profileAlerts, type Alert, type AlertStatus } from '../profile/alerts';
@@ -176,6 +177,8 @@ function Details({
           </Card>
         )}
       </View>
+
+      {REVIEW && <DeclarationCard result={result} selected={alerts.map(a => a.id)} />}
 
       {alternatives.length > 0 && (
         <View>
@@ -675,7 +678,7 @@ const styles = StyleSheet.create({
   alertTitle: { fontSize: 15, fontWeight: '700', color: colors.ink },
   altCard: { width: 152, borderRadius: 18, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, padding: 10, gap: 8 },
   altImage: { height: 88, borderRadius: 12, backgroundColor: '#E9EFDF' },
-  altName: { fontSize: 14, fontWeight: '700', lineHeight: 18, height: 36, color: colors.ink },
+  altName: { fontSize: 14, fontWeight: '700', lineHeight: 18, minHeight: 36, color: colors.ink },
   altDelta: { fontSize: 12, fontWeight: '600', color: colors.brand },
   nutritionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
   sectionTitleInline: { fontSize: 19, fontWeight: '700', color: colors.ink },

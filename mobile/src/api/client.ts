@@ -1,4 +1,4 @@
-import { API_URL, DEMO_MODE } from '../config';
+import { API_URL, DEMO_MODE, REVIEW } from '../config';
 import { demoAlternatives, demoProduct, demoSearch } from '../demo/demo';
 import type { ProductResult } from './types';
 
@@ -44,7 +44,7 @@ export async function getProduct(barcode: string): Promise<ProductResult> {
     if (hit) return hit;
     throw new NotFoundError(barcode);
   }
-  const result = await getJson<ProductResult>(`/v1/products/${encodeURIComponent(barcode)}`);
+  const result = await getJson<ProductResult>(`/v1/products/${encodeURIComponent(barcode)}${REVIEW ? '?review=true' : ''}`);
   if (result.product.status === 'sample') throw new NotFoundError(barcode);
   return result;
 }

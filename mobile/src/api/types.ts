@@ -92,6 +92,7 @@ export interface CategoryRank {
 }
 
 export interface ProductResult {
+  declaration_review?: unknown;
   product: Product;
   score: ScoreResult;
   rank?: CategoryRank | null;
