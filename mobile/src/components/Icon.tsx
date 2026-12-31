@@ -11,6 +11,9 @@ const p = (d: string): Shape => ({ kind: 'path', d });
 const c = (cx: number, cy: number, r: number): Shape => ({ kind: 'circle', cx, cy, r });
 
 const ICONS = {
+  home: [p('M3 10 12 3l9 7v11h-6v-7H9v7H3Z')],
+  profile: [c(12, 8, 4), p('M4 21v-1a8 6 0 0 1 16 0v1')],
+  history: [p('M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2')],
   scan: [
     p('M3 7V5a2 2 0 0 1 2-2h2'), p('M17 3h2a2 2 0 0 1 2 2v2'), p('M21 17v2a2 2 0 0 1-2 2h-2'),
     p('M7 21H5a2 2 0 0 1-2-2v-2'), p('M7 8v8'), p('M10.5 8v8'), p('M13.5 8v8'), p('M17 8v8'),

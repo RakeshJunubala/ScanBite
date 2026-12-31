@@ -1,7 +1,7 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { colors, radius } from '../theme';
+import { colors, radius, type as typography } from '../theme';
 import { Icon, type IconName } from './Icon';
 
 export function Card({ children, style }: { children: React.ReactNode; style?: StyleProp<ViewStyle> }) {
@@ -45,9 +45,9 @@ export function SecondaryButton({ label, onPress, icon }: { label: string; onPre
   );
 }
 
-export function TextButton({ label, onPress, icon, color = colors.brand }: { label: string; onPress: () => void; icon?: IconName; color?: string }) {
+export function TextButton({ label, onPress, icon, color = colors.brand, expanded }: { expanded?: boolean; label: string; onPress: () => void; icon?: IconName; color?: string }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" hitSlop={8} style={styles.textButton}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ expanded }} style={styles.textButton}>
       {icon ? <Icon name={icon} size={17} color={color} /> : null}
       <Text style={[styles.textButtonLabel, { color }]}>{label}</Text>
     </Pressable>
@@ -109,14 +109,26 @@ export function Tag({ label, color, background }: { label: string; color: string
   );
 }
 
+export function Notice({ title, detail, busy, retry }: {
+  title: string; detail?: string; busy?: boolean; retry?: () => void;
+}) {
+  return <Card style={{ padding: 20, gap: 8, alignItems: 'flex-start' }}>
+    {busy ? <ActivityIndicator color={colors.brand} /> : <Icon name={retry ? 'alert' : 'info'} color={colors.brand} />}
+    <Text style={typography.title} accessibilityLiveRegion="polite">{title}</Text>
+    {detail && <Text style={typography.detail}>{detail}</Text>}
+    {retry && <TextButton label="Try again" onPress={retry} />}
+  </Card>;
+}
+
 const styles = StyleSheet.create({
   card: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line },
-  sectionRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 10 },
+  sectionRow: { flexWrap: 'wrap', flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 10 },
   sectionTitle: { fontSize: 19, fontWeight: '700', color: colors.ink },
   aside: { fontSize: 13, color: colors.caption },
   primary: {
+    flexShrink: 1,
     flexGrow: 1,
-    height: 52,
+    minHeight: 52, paddingVertical: 6,
     borderRadius: 26,
     backgroundColor: colors.brand,
     flexDirection: 'row',
@@ -125,9 +137,9 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 18,
   },
-  primaryText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  primaryText: { flexShrink: 1, textAlign: 'center', color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
   secondary: {
-    height: 52,
+    minHeight: 52, paddingVertical: 6,
     borderRadius: 26,
     borderWidth: 1.5,
     borderColor: colors.brand,
@@ -137,12 +149,13 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 18,
   },
-  secondaryText: { color: colors.brand, fontSize: 15, fontWeight: '700' },
-  textButton: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  textButtonLabel: { fontSize: 14, fontWeight: '600' },
-  iconButton: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  secondaryText: { flexShrink: 1, textAlign: 'center', color: colors.brand, fontSize: 15, fontWeight: '700' },
+  textButton: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  textButtonLabel: { flexShrink: 1, fontSize: 14, fontWeight: '600' },
+  iconButton: { width: 48, minHeight: 48, paddingVertical: 6, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   chip: {
-    height: 44,
+    maxWidth: '100%',
+    minHeight: 48, paddingVertical: 6,
     paddingHorizontal: 16,
     borderRadius: 22,
     borderWidth: 1.5,
@@ -151,8 +164,8 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   chipOn: { backgroundColor: colors.brand, borderColor: colors.brand },
-  chipOff: { backgroundColor: colors.surface, borderColor: '#D9D2C2' },
-  chipText: { fontSize: 15, fontWeight: '600' },
-  tag: { height: 26, paddingHorizontal: 10, borderRadius: 13, alignItems: 'center', justifyContent: 'center', flexDirection: 'row' },
-  tagText: { fontSize: 12, fontWeight: '700' },
+  chipOff: { backgroundColor: colors.surface, borderColor: '#82988D' },
+  chipText: { flexShrink: 1, fontSize: 15, fontWeight: '600' },
+  tag: { maxWidth: '100%', minHeight: 26, paddingVertical: 4, paddingHorizontal: 10, borderRadius: 13, alignItems: 'center', justifyContent: 'center', flexDirection: 'row' },
+  tagText: { flexShrink: 1, fontSize: 12, fontWeight: '700' },
 });

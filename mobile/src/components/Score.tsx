@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
   bar: { flex: 1, borderRadius: 4 },
   labels: { flexDirection: 'row', gap: 4, marginTop: 6 },
   bandLabel: { flex: 1, fontSize: 11, color: colors.caption },
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 5, height: 30, paddingHorizontal: 10, borderRadius: 15 },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 30, paddingVertical: 4, alignSelf: 'flex-start', paddingHorizontal: 10, borderRadius: 15 },
   pillScore: { fontSize: 15, fontWeight: '800' },
   pillWord: { fontSize: 13, fontWeight: '700' },
 });
