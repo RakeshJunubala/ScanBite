@@ -23,6 +23,7 @@ export function RootNavigator({ initial }: { initial: keyof RootStackParamList }
         component={ScannerScreen}
         options={{ animation: 'fade', contentStyle: { backgroundColor: colors.dark } }}
       />
+      <Stack.Screen name="History" component={HomeScreen} />
       <Stack.Screen name="Result" component={ResultScreen} />
       <Stack.Screen name="Search" component={SearchScreen} />
     </Stack.Navigator>

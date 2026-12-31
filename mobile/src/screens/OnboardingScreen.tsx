@@ -15,7 +15,7 @@ import {
   profileSize,
   type Profile,
 } from '../profile/types';
-import { colors } from '../theme';
+import { colors, page } from '../theme';
 
 function toggle<T>(list: T[], item: T): T[] {
   return list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
@@ -51,8 +51,8 @@ export default function OnboardingScreen({ navigation, route }: ScreenProps<'Onb
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <Logo size={26} />
-          <Text style={styles.headerText}>{editing ? 'Your alerts' : 'Setup · 30 seconds'}</Text>
+          <Logo background={colors.logo} size={30} />
+          <Text style={styles.headerText}>{editing ? 'Profile' : 'ScanBite'}</Text>
         </View>
         {editing ? (
           <TextButton label="Cancel" onPress={() => navigation.goBack()} />
@@ -64,9 +64,9 @@ export default function OnboardingScreen({ navigation, route }: ScreenProps<'Onb
       <ScrollView contentContainerStyle={styles.content}>
         <View style={{ gap: 6 }}>
           <Text style={styles.title} accessibilityRole="header">
-            What should we watch for?
+            {editing ? 'Your alerts' : 'What should we flag?'}
           </Text>
-          <Text style={styles.subtitle}>We'll flag these on every scan. Change them any time.</Text>
+          <Text style={styles.subtitle}>Choose any that apply. Your choices stay on this phone. You can change them anytime.</Text>
         </View>
 
         <Group title="Health">
@@ -102,7 +102,7 @@ export default function OnboardingScreen({ navigation, route }: ScreenProps<'Onb
 
         <View style={styles.privacy}>
           <Icon name="lock" size={18} color={colors.brand} />
-          <Text style={styles.privacyText}>Stays on your phone. We never sell or share your health choices.</Text>
+          <Text style={styles.privacyText}>Only the barcode or search text goes to the product service. Your preferences are checked here.</Text>
         </View>
         <Text style={styles.disclaimer}>
           Alerts are information from the label, not medical advice. Follow your doctor's guidance.
@@ -114,7 +114,7 @@ export default function OnboardingScreen({ navigation, route }: ScreenProps<'Onb
 
       <View style={styles.footer}>
         <PrimaryButton
-          label={count === 0 ? 'Continue without alerts' : `Continue with ${count} alert${count === 1 ? '' : 's'}`}
+          label={editing ? 'Save preferences' : count === 0 ? 'Continue without alerts' : `Continue with ${count} alert${count === 1 ? '' : 's'}`}
           onPress={() => finish(draft)}
         />
       </View>
@@ -124,8 +124,8 @@ export default function OnboardingScreen({ navigation, route }: ScreenProps<'Onb
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <View style={{ gap: 10 }}>
-      <Text style={styles.groupTitle}>{title.toUpperCase()}</Text>
+    <View style={{ gap: 12, backgroundColor: colors.surface, borderRadius: 18, padding: 16 }}>
+      <Text accessibilityRole="header" style={styles.groupTitle}>{title.toUpperCase()}</Text>
       <View style={styles.chips}>{children}</View>
     </View>
   );
@@ -133,13 +133,13 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.ground },
-  header: { height: 56, paddingLeft: 20, paddingRight: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  header: { minHeight: 56, paddingLeft: 20, paddingRight: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   headerText: { fontSize: 13, fontWeight: '600', color: colors.caption },
-  content: { paddingHorizontal: 20, paddingBottom: 24, gap: 22 },
+  content: { ...page, paddingTop: 6, paddingBottom: 24, gap: 18 },
   title: { fontSize: 28, lineHeight: 32, fontWeight: '700', color: colors.ink, letterSpacing: -0.4 },
   subtitle: { fontSize: 15, lineHeight: 22, color: colors.ink3 },
-  groupTitle: { fontSize: 12, fontWeight: '700', letterSpacing: 0.7, color: colors.caption },
+  groupTitle: { fontSize: 14, fontWeight: '700', letterSpacing: 0.7, color: colors.brand },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   privacy: {
     flexDirection: 'row',

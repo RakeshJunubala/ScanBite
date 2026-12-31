@@ -1,6 +1,6 @@
 import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useState } from 'react';
-import { Alert as RNAlert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert as RNAlert, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { historyMode } from '../api/client';
@@ -8,39 +8,39 @@ import { historyLabel, type Mode } from '../api/rating';
 import { Icon } from '../components/Icon';
 import { Logo } from '../components/Logo';
 import { ScorePill } from '../components/Score';
-import { Tag, TextButton } from '../components/ui';
+import { Card, Notice, Tag, TextButton } from '../components/ui';
 import { APP_NAME, DEMO_BARCODE, DEMO_MODE, preview } from '../config';
 import { demoProduct } from '../demo/demo';
 import { clearHistory, loadHistory, timeAgo, type HistoryItem } from '../history/storage';
 import type { ScreenProps } from '../navigation/types';
-import { useProfile } from '../profile/ProfileContext';
-import { profileLabels } from '../profile/types';
-import { colors, radius } from '../theme';
+import { colors, page, radius, type as typography } from '../theme';
+import { Dock } from '../navigation/Dock';
+import { ScanArt } from '../components/ScanArt';
+import { compact } from '../presentation';
 
-export default function HomeScreen({ navigation }: ScreenProps<'Home'>) {
-  const { profile } = useProfile();
+export default function HomeScreen({ navigation, route }: ScreenProps<'Home'> | ScreenProps<'History'>) {
+  const full = route.name === 'History';
+  const { width, fontScale } = useWindowDimensions();
+  const small = compact(width, fontScale);
+  const [status, setStatus] = useState<'busy' | 'error' | 'done'>('busy');
+  const [retry, setRetry] = useState(0);
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [current, setCurrent] = useState<Mode>('unsupported');
-  const [query, setQuery] = useState('');
-  const watching = profileLabels(profile);
-
   useFocusEffect(
     useCallback(() => {
       // Existing history predates mode tags. Hide old fictional scans in real mode and vice versa.
       let active = true;
       setCurrent('unsupported');
+      setStatus('busy');
       loadHistory().then(items => {
-        if (active) setHistory(items.filter(item => Boolean(demoProduct(item.barcode)) === DEMO_MODE));
-      }).catch(() => { if (active) setHistory([]); });
+        if (!active) return;
+        setStatus('done');
+        setHistory(items.filter(item => Boolean(demoProduct(item.barcode)) === DEMO_MODE));
+      }).catch(() => { if (active) setStatus('error'); });
       void historyMode().then(value => { if (active) setCurrent(value); }).catch(() => undefined);
       return () => { active = false; };
-    }, []),
+    }, [retry]),
   );
-
-  const submitSearch = () => {
-    const q = query.trim();
-    if (q.length >= 2) navigation.navigate('Search', { query: q });
-  };
 
   const confirmClearHistory = () => {
     RNAlert.alert('Clear your scan history?', 'This removes every scan from this phone. Your health choices stay.', [
@@ -57,171 +57,73 @@ export default function HomeScreen({ navigation }: ScreenProps<'Home'>) {
   };
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <View style={styles.header}>
-          <View style={styles.brandRow}>
-            <Logo />
-            <Text style={styles.brand}>{APP_NAME}</Text>
-          </View>
-          {DEMO_MODE ? <Tag label="Demo data" color={colors.amberText} background={colors.amberBg} /> : null}
+    <SafeAreaView style={{ flex: 1 }}>
+      <ScrollView contentContainerStyle={page}>
+        <View style={styles.row}>
+          <Logo size={36} background={colors.logo} />
+          <Text style={[typography.heading, { fontSize: 24, flex: 1 }]}>{APP_NAME}</Text>
+          {DEMO_MODE && <Tag label="Demo" color={colors.amberText} background={colors.amberBg} />}
         </View>
-
-        <View style={{ gap: 6 }}>
-          <Text style={styles.hero} accessibilityRole="header">
-            What's really inside?
-          </Text>
-          <Text style={styles.heroSub}>Scan a barcode and get a straight answer in two seconds.</Text>
-        </View>
-
-        <Pressable
-          onPress={() => navigation.navigate('Scanner')}
-          accessibilityRole="button"
-          accessibilityLabel="Scan a product"
-          style={({ pressed }) => [styles.scanCard, pressed && { backgroundColor: colors.brandDark }]}
-        >
-          <View style={styles.scanIcon}>
-            <Icon name="scan" size={38} color="#FFFFFF" />
-          </View>
-          <View style={{ flex: 1, gap: 4 }}>
-            <Text style={styles.scanTitle}>Scan a product</Text>
-            <Text style={styles.scanSub}>Point your camera at the barcode</Text>
-          </View>
-        </Pressable>
-
-        <View style={styles.search}>
-          <Icon name="search" size={20} color={colors.caption} />
-          <TextInput
-            value={query}
-            onChangeText={setQuery}
-            onSubmitEditing={submitSearch}
-            placeholder={preview.rating || current === 'controlled' ? 'Search products' : "Search 'makhana', 'oats', a brand…"}
-            placeholderTextColor="#6F7872"
-            returnKeyType="search"
-            accessibilityLabel="Search products"
-            style={styles.searchInput}
-          />
-        </View>
-
-        <View style={{ gap: 4 }}>
-          <View style={styles.rowBetween}>
-            <Text style={styles.overline}>WATCHING FOR</Text>
-            <TextButton
-              label={watching.length ? 'Edit' : 'Set up'}
-              onPress={() => navigation.navigate('Onboarding', { editing: true })}
-            />
-          </View>
-          {watching.length ? (
-            <View style={styles.chips}>
-              {watching.map((w) => (
-                <View key={w} style={styles.watchChip}>
-                  <Text style={styles.watchChipText}>{w}</Text>
-                </View>
-              ))}
+        {full ? <>
+          <Text accessibilityRole="header" style={typography.heading}>Scan history</Text>
+          <Text style={typography.detail}>Your last 30 opened products stay on this phone. Open a product to check its latest details.</Text>
+          {!!history.length && <TextButton label="Clear all history" onPress={confirmClearHistory} color={colors.redText} />}
+        </> : <>
+          <Pressable accessibilityRole="button" accessibilityLabel="Scan a product" onPress={() => navigation.navigate('Scanner')}
+            style={({ pressed }) => [styles.hero, pressed && { backgroundColor: colors.brandDark }]}>
+            <View style={{ flex: 1, gap: 10 }}>
+              <Text style={[typography.heading, { color: 'white' }]}>Scan a product</Text>
+              <Text style={{ fontSize: 15, color: 'white' }}>Check nutrition, ingredients and alerts.</Text>
+              <View style={styles.camera}>
+                <Icon name="scan" color={colors.brand} size={20} />
+                <Text style={styles.action}>Open scanner</Text>
+              </View>
             </View>
-          ) : (
-            <Text style={styles.muted}>No alerts yet. Add diabetes, allergies or diet so every scan checks them.</Text>
-          )}
-        </View>
-
-        <View>
-          <View style={styles.rowBetween}>
-            <Text style={styles.sectionTitle} accessibilityRole="header">
-              Recent scans
-            </Text>
-            {history.length > 0 ? <TextButton label="Clear" onPress={confirmClearHistory} color={colors.redText} /> : null}
+            {!small && <ScanArt />}
+          </Pressable>
+          <Pressable accessibilityRole="button" onPress={() => navigation.navigate('Search', { query: '' })} style={styles.field}>
+            <Icon name="search" color={colors.brand} />
+            <Text style={[typography.body, { flex: 1 }]}>Search by name or barcode</Text>
+          </Pressable>
+          {DEMO_MODE && <TextButton label="Try a fictional product" onPress={() => navigation.navigate('Result', { barcode: DEMO_BARCODE })} />}
+          <View style={styles.row}>
+            <Text accessibilityRole="header" style={[typography.title, { flex: 1 }]}>Recent scans</Text>
+            <TextButton label="View history" onPress={() => navigation.navigate('History')} />
           </View>
-          {history.length === 0 ? (
-            <View style={styles.empty}>
-              <Text style={styles.muted}>Nothing scanned yet.</Text>
-              {DEMO_MODE ? (
-                <TextButton
-                  label="Try a demo product"
-                  icon="chevronRight"
-                  onPress={() => navigation.navigate('Result', { barcode: DEMO_BARCODE })}
-                />
-              ) : null}
-            </View>
-          ) : (
-            history.slice(0, 8).map((item, i) => (
-              <Pressable
-                key={item.barcode}
+        </>}
+        {status === 'busy' ? <Notice busy title="Loading history…" /> : status === 'error'
+          ? <Notice title="Couldn’t read history" retry={() => setRetry(retry + 1)} />
+          : !history.length ? <Notice title="No scans yet" detail="Products you open will appear here. Your history stays on this phone." />
+          : <Card>
+            {history.slice(0, full ? 30 : 3).map((item, i) => {
+              const label = historyLabel(current, item);
+              return <Pressable key={item.barcode} accessibilityRole="button"
                 onPress={() => navigation.navigate('Result', { barcode: item.barcode })}
-                accessibilityRole="button"
-                style={[styles.historyRow, i < Math.min(history.length, 8) - 1 && styles.divider]}
-              >
-                <View style={styles.thumb} />
-                <View style={{ flex: 1, gap: 2 }}>
-                  <Text style={styles.historyName} numberOfLines={1}>
-                    {item.name}
-                  </Text>
-                  <Text style={styles.historyMeta} numberOfLines={1}>
-                    {[item.brand, item.quantity, timeAgo(item.scannedAt)].filter(Boolean).join(' · ')}
-                  </Text>
+                style={[styles.row, { padding: 14 }, i > 0 && styles.divider]}>
+                {!small && <Icon name="history" color={colors.brand} />}
+                <View style={{ flex: 1, gap: 5 }}>
+                  <Text style={styles.name}>{item.name}</Text>
+                  <Text style={typography.detail}>{[item.brand, item.quantity, timeAgo(item.scannedAt)].filter(Boolean).join(' · ')}</Text>
+                  {label ? <Text style={typography.detail}>{label}</Text>
+                    : (!preview.rating || current === 'controlled') && <ScorePill score={item.score} verdict={item.verdict} />}
                 </View>
-                {historyLabel(current, item)
-                  ? <Text style={{ maxWidth: '40%', color: colors.ink2 }}>{historyLabel(current, item)}</Text>
-                  : (!preview.rating || current === 'controlled') && <ScorePill score={item.score} verdict={item.verdict} />}
-              </Pressable>
-            ))
-          )}
-        </View>
-
-        <View style={styles.trust}>
-          <Icon name="shield" size={18} color={colors.brand} />
-          <Text style={styles.trustText}>No brand can pay for a better score. Ever.</Text>
-        </View>
+                <Icon name="chevronRight" color={colors.caption} />
+              </Pressable>;
+            })}
+          </Card>}
+        {!full && <TextButton icon="shield" label="Manage private alerts" onPress={() => navigation.navigate('Onboarding', { editing: true })} />}
       </ScrollView>
+      <Dock current={route.name} />
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.ground },
-  content: { padding: 20, paddingTop: 12, gap: 18 },
-  header: { height: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  brand: { fontSize: 22, fontWeight: '800', color: colors.ink, letterSpacing: -0.4 },
-  hero: { fontSize: 30, lineHeight: 34, fontWeight: '700', color: colors.ink, letterSpacing: -0.5 },
-  heroSub: { fontSize: 15, lineHeight: 22, color: colors.ink3 },
-  scanCard: {
-    minHeight: 128,
-    paddingVertical: 12,
-    borderRadius: radius.xl,
-    backgroundColor: colors.brand,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 18,
-    paddingHorizontal: 22,
-  },
-  scanIcon: { width: 72, height: 72, borderRadius: 20, backgroundColor: colors.brandMid, alignItems: 'center', justifyContent: 'center' },
-  scanTitle: { fontSize: 24, fontWeight: '700', color: '#FFFFFF' },
-  scanSub: { fontSize: 14, color: colors.brandOnDark },
-  search: {
-    height: 50,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.field,
-    backgroundColor: colors.surface,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 16,
-  },
-  searchInput: { flex: 1, fontSize: 15, color: colors.ink, paddingVertical: 0 },
-  rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  overline: { fontSize: 12, fontWeight: '700', letterSpacing: 0.7, color: colors.caption },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  watchChip: { height: 34, paddingHorizontal: 12, borderRadius: 17, backgroundColor: colors.brandSoft, justifyContent: 'center' },
-  watchChipText: { fontSize: 14, fontWeight: '600', color: colors.brand },
-  muted: { fontSize: 14, lineHeight: 20, color: colors.caption },
-  sectionTitle: { fontSize: 19, fontWeight: '700', color: colors.ink, marginBottom: 4 },
-  empty: { gap: 2, paddingVertical: 6 },
-  historyRow: { height: 64, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  divider: { borderBottomWidth: 1, borderBottomColor: '#E7E2D6' },
-  thumb: { width: 44, height: 44, borderRadius: 10, backgroundColor: colors.placeholder },
-  historyName: { fontSize: 15, fontWeight: '600', color: colors.ink },
-  historyMeta: { fontSize: 13, color: colors.caption },
-  trust: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingBottom: 8 },
-  trustText: { fontSize: 13, color: colors.ink2 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  hero: { backgroundColor: colors.brand, padding: 20, borderRadius: radius.xl, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  camera: { alignSelf: 'flex-start', backgroundColor: 'white', borderRadius: radius.pill, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  action: { fontSize: 15, fontWeight: '700', color: colors.brand, flexShrink: 1 },
+  field: { backgroundColor: 'white', borderWidth: 1, borderColor: colors.field, borderRadius: radius.md, padding: 15, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  name: { fontWeight: '700', fontSize: 16, color: colors.ink },
+  divider: { borderTopColor: colors.line, borderTopWidth: 1 },
 });
