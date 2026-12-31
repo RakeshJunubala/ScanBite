@@ -5,6 +5,7 @@ import { getSuggestions } from '../api/client';
 import { empty, fields, localOptions, preferences, type Preference, type Suggestions } from '../api/recommendations';
 import type { ProductResult } from '../api/types';
 import { useProfile } from '../profile/ProfileContext';
+import { amount, measurements } from '../presentation';
 import { colors } from '../theme';
 import { PackImage } from './PackImage';
 import { ScorePill } from './Score';
@@ -14,7 +15,9 @@ type Choice = ReturnType<typeof localOptions>[number];
 
 const number = (n: number) => Math.abs(n) > 0 && Math.abs(n) < 0.01 ? '<0.01' : String(+n.toFixed(2));
 
-function ChoiceCard({ item, basis }: { item: Choice; basis: string }) {
+type Context = { source: ProductResult; onOpen: (code: string) => void };
+
+function ChoiceCard({ item, basis, source, onOpen }: Context & { item: Choice; basis: string }) {
   const [open, setOpen] = useState(false);
   const { product, score, evidence } = item.candidate;
   const gain = item.changes.find(d => d.effect === 'better');
@@ -37,41 +40,53 @@ function ChoiceCard({ item, basis }: { item: Choice; basis: string }) {
       (d.delta > 0 ? 'more ' : 'less ') + fields[d.key][0].toLowerCase()).join(', ')}</Text>}
     {item.other_packs > 0 && <Text style={s.small}>{item.other_packs} similar pack(s) grouped by matching declarations.</Text>}
     {item.uncertain && <Text style={s.note}>Compatibility unconfirmed. Check the pack before choosing.</Text>}
+    <View style={s.wrap}>
+      <Text style={s.small}>{evidence?.freshness === 'scheduled' ? 'Review scheduled' : 'Freshness unconfirmed'} · Check the pack</Text>
+    </View>
     <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }}
+      accessibilityLabel={(open ? 'Hide details for ' : item.points === null ? 'View facts for ' : 'Compare nutrients with ') + product.name}
       onPress={() => setOpen(!open)} style={s.toggle}>
       <Text style={s.link}>{open ? 'Hide details  −' : item.points === null ? 'View product facts  +' : 'Compare nutrients  +'}</Text>
     </Pressable>
     {open && <View style={s.details}>
-      {item.points !== null && <Text style={s.title}>Scanned → alternative · per {basis}</Text>}
-      {item.changes.map(d => <View key={d.key}>
-        <Text style={s.title}>{fields[d.key][0]}</Text>
-        <Text style={s.body}>{number(d.from)} → {number(d.to)} {fields[d.key][1]}
-          {d.delta !== 0 && d.percent !== null && d.percent !== 0
-            ? ' · ' + number(Math.abs(d.percent)) + '% ' + (d.delta > 0 ? 'higher' : 'lower') : ''}</Text>
-      </View>)}
-      {!!item.missing.length && <Text style={s.small}>Cannot compare · {item.missing.map(k => fields[k][0]).join(', ')}</Text>}
-      {item.points === null && <Text style={s.body}>Ingredients · {product.ingredients_text}</Text>}
-      <Text style={s.small}>Data review schedule · {evidence?.freshness === 'scheduled' ? 'scheduled' : 'check original pack'}</Text>
+      {item.points === null ? <Text style={s.body}>Ingredients · {product.ingredients_text}</Text> : <>
+        <Text style={s.title}>Per {basis} · scanned → alternative</Text>
+        <Text style={s.body}>{source.product.name} ({source.score.score}/100) → {product.name} ({score.score}/100)</Text>
+        {item.changes.map(d => <View key={d.key} style={s.measure}>
+          <Text style={s.title}>{fields[d.key][0]}</Text>
+          <Text style={s.body}>{amount(d.from, fields[d.key][1])} → {amount(d.to, fields[d.key][1])}</Text>
+          <Text style={d.effect === 'tradeoff' ? s.loss : d.effect === 'better' ? s.gain : s.small}>
+            {d.effect === 'same' ? 'Equal' : (d.effect === 'better' ? 'Improvement' : 'Trade-off') +
+              ' · ' + amount(Math.abs(d.delta), fields[d.key][1]) + (d.delta > 0 ? ' more' : ' less') +
+              (d.percent ? ' (' + number(Math.abs(d.percent)) + '%)' : '')}
+          </Text>
+        </View>)}
+        {!!item.missing.length && <Text style={s.small}>Missing values · {item.missing.map(k => fields[k][0]).join(', ')}</Text>}
+        {measurements.filter(([key]) => !(key in fields)).map(([key, label, unit]) =>
+          <Text key={key} style={s.small}>{label} · {amount(source.product.nutriments[key], unit)} → {amount(product.nutriments[key], unit)}</Text>)}
+        <Text style={s.small}>Different preparation or serving sizes cannot be compared here.</Text>
+      </>}
       {item.alerts.map(a => <View key={a.id}>
         <Text style={s.title}>{a.title}</Text><Text style={s.body}>{a.detail}</Text>
       </View>)}
     </View>}
+    <TextButton label="Open product" icon="chevronRight" onPress={() => onOpen(product.barcode)} />
   </Card>;
 }
 
-function Group({ items, title, basis }: { items: Choice[]; title: string; basis: string }) {
+function Group({ items, title, basis, ...context }: Context & { items: Choice[]; title: string; basis: string }) {
   const [all, setAll] = useState(false);
   if (!items.length) return null;
   return <View style={s.stack}>
     <Text accessibilityRole="header" style={s.title}>{title} · {items.length}</Text>
     {items.slice(0, all ? items.length : 1).map(item =>
-      <ChoiceCard key={item.candidate.product.barcode} item={item} basis={basis} />)}
-    {items.length > 1 && <TextButton label={all ? 'Show fewer' : 'Show ' + (items.length - 1) + ' more'}
+      <ChoiceCard {...context} key={item.candidate.product.barcode} item={item} basis={basis} />)}
+    {items.length > 1 && <TextButton expanded={all} label={all ? 'Show fewer' : 'Show ' + (items.length - 1) + ' more'}
       onPress={() => setAll(!all)} />}
   </View>;
 }
 
-export function Recommendations({ source }: { source: ProductResult }) {
+export function Recommendations({ source, onOpen }: Context) {
   const { profile } = useProfile();
   const [order, setOrder] = useState<Preference>('overall');
   const [retry, setRetry] = useState(0);
@@ -101,7 +116,7 @@ export function Recommendations({ source }: { source: ProductResult }) {
       <Text style={s.small}>Draft ratings. Independent verification is unconfirmed. Check labels and ingredient origins.
         {data.basis === '100 g dry' ? ' Dry basis inferred from product information.' : ''}</Text>
       {!discovery && items.length > 1 && <>
-        <Text style={s.title}>Order within each group</Text>
+        <Text style={s.title}>Sort each group</Text>
         <ScrollView horizontal contentContainerStyle={s.options}>
           {(Object.keys(preferences) as Preference[]).map(key => (
             <Pressable key={key} accessibilityRole="button" accessibilityState={{ selected: key === order }}
@@ -114,15 +129,17 @@ export function Recommendations({ source }: { source: ProductResult }) {
     </>}
     {data.items.length > items.length && <Text style={s.note}>{items.length
       ? 'Some options were hidden by your local alerts.' : 'Local alerts excluded all returned options. Other comparable products may exist.'}</Text>}
-    <Group key={'direct' + order} items={items.filter(i => i.relation === 'direct')}
-      title={discovery ? 'Similar products' : 'Same type'} basis={data.basis ?? ''} />
-    <Group key={'adjacent' + order} items={items.filter(i => i.relation === 'adjacent')}
-      title="Related options · different type or category" basis={data.basis ?? ''} />
+    <Group source={source} onOpen={onOpen} key={'direct' + order} items={items.filter(i => i.relation === 'direct')}
+      title={discovery ? 'Browse only' : 'Direct matches'} basis={data.basis ?? ''} />
+    <Group source={source} onOpen={onOpen} key={'adjacent' + order} items={items.filter(i => i.relation === 'adjacent')}
+      title="Adjacent options · different type or category" basis={data.basis ?? ''} />
     <Text style={s.small}>{data.limited ? 'Limited selection. ' : ''}Catalogue coverage is incomplete. Comparisons cannot establish safety or the healthiest choice.</Text>
   </View>;
 }
 
 const s = StyleSheet.create({
+  measure: { gap: 4, paddingBottom: 10, borderBottomColor: colors.line, borderBottomWidth: 1 },
+  loss: { fontSize: 15, fontWeight: '700', color: colors.amberText },
   card: { padding: 15, gap: 7 },
   stack: { gap: 12 },
   flex: { flex: 1, gap: 3 },
@@ -134,7 +151,7 @@ const s = StyleSheet.create({
   small: { fontSize: 14, color: colors.ink3 },
   gain: { fontSize: 15, fontWeight: '700', color: colors.brandDark },
   note: { fontSize: 14, padding: 9, backgroundColor: colors.amberBg, color: colors.amberText, borderRadius: 10 },
-  toggle: { minHeight: 48, justifyContent: 'center' },
+  toggle: { backgroundColor: colors.brandSoft, padding: 12, borderRadius: 12, minHeight: 48, justifyContent: 'center' },
   link: { color: colors.brandDark, fontSize: 15, fontWeight: '700' },
   options: { gap: 7 },
   choice: { justifyContent: 'center', minHeight: 48, paddingHorizontal: 12, borderRadius: 14, backgroundColor: colors.brandSoft },

@@ -3,20 +3,22 @@ import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, us
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { getAlternatives, getProduct, InvalidBarcodeError, NotFoundError, SourceUnavailableError } from '../api/client';
-import type { AdditiveFact, CategoryRank, NutrientFact, Product, ProductResult, Risk } from '../api/types';
+import type { AdditiveFact, CategoryRank, Product, ProductResult, Risk } from '../api/types';
 import { Icon, type IconName } from '../components/Icon';
 import { PackImage } from '../components/PackImage';
 import { ScorePill, ScoreRing, VerdictScale } from '../components/Score';
 import { Card, IconButton, PrimaryButton, SecondaryButton, SectionTitle, Tag, TextButton } from '../components/ui';
-import { API_URL, preview, recommendations, REVIEW, SUPPORT_EMAIL } from '../config';
+import { preview, recommendations, REVIEW, SUPPORT_EMAIL } from '../config';
 import { Recommendations } from '../components/Recommendations';
-import { measuredHighs, metadataDifferences, ratingPreview } from '../api/preview';
+import { metadataDifferences, ratingPreview } from '../api/preview';
 import { DeclarationCard } from '../components/DeclarationCard';
 import { addToHistory } from '../history/storage';
 import type { ScreenProps } from '../navigation/types';
 import { profileAlerts, type Alert, type AlertStatus } from '../profile/alerts';
 import { useProfile } from '../profile/ProfileContext';
-import { colors, radius, verdictStyle } from '../theme';
+import { Nutrition } from '../components/Nutrition';
+import { compact } from '../presentation';
+import { colors, page, radius, verdictStyle } from '../theme';
 import { createResultLoader } from './resultLoader';
 import { evidenceView } from '../api/evidence';
 import { comparable } from '../api/rating';
@@ -62,23 +64,23 @@ function ResultForBarcode({ navigation, route }: ScreenProps<'Result'>) {
   }, [load, loader]);
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <View style={styles.topBar}>
         <IconButton icon="chevronLeft" label="Back" onPress={() => navigation.goBack()} />
-        <Text style={styles.topTitle}>Scan result</Text>
-        <IconButton icon="scan" label="Scan another product" onPress={() => navigation.navigate('Scanner')} />
+        <Text style={styles.topTitle}>Product details</Text>
+        <IconButton icon="scan" label="Scan another product" onPress={() => navigation.replace('Scanner')} />
       </View>
       {state.kind === 'loading' && (
         <View style={styles.centered}>
           <ActivityIndicator size="large" color={colors.brand} />
-          <Text style={styles.muted}>Reading the label…</Text>
+          <Text style={styles.muted}>Looking up product…</Text>
         </View>
       )}
       {state.kind === 'not_found' && (
         <Message
           icon="question"
           title="Not in our database yet"
-          body={`We don't have barcode ${barcode} yet. Adding a product from label photos comes in the next update.`}
+          body={`We don't have barcode ${barcode} yet. Check the digits on the pack or search by product name from Home.`}
           primary={{ label: 'Scan another', onPress: () => navigation.replace('Scanner') }}
           secondary={{ label: 'Home', onPress: () => navigation.popToTop() }}
         />
@@ -105,7 +107,7 @@ function ResultForBarcode({ navigation, route }: ScreenProps<'Result'>) {
         <Message
           icon="alert"
           title="Can't reach the server"
-          body={`Check your internet connection and try again.${__DEV__ ? `\n\nAPI: ${API_URL || '(not set)'}\n${state.message}` : ''}`}
+          body="Check your connection and try again. The product lookup did not finish."
           primary={{ label: 'Try again', onPress: load }}
           secondary={{ label: 'Home', onPress: () => navigation.popToTop() }}
         />
@@ -117,7 +119,7 @@ function ResultForBarcode({ navigation, route }: ScreenProps<'Result'>) {
           alternatives={alternatives.filter(a => comparable(state.result, a))}
           comparison={comparison}
           onOpen={(code) => navigation.push('Result', { barcode: code })}
-          onScanNext={() => navigation.navigate('Scanner')}
+          onScanNext={() => navigation.replace('Scanner')}
           onEditAlerts={() => navigation.navigate('Onboarding', { editing: true })}
         />
       )}
@@ -146,13 +148,14 @@ function Details({
 }) {
   const { product, score, rank } = result;
   const view = evidenceView(result);
-  const { fontScale } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
   const controlled = !!score.rating;
-  const largePreview = (controlled || preview.rating) && fontScale > 1.2;
+  const largePreview = compact(width, fontScale);
   const rating = controlled || preview.rating ? ratingPreview(result, view) : null;
   const compare = controlled ? rating?.show : !preview.rating;
   const changes = preview.warning ? metadataDifferences(result) : [];
   const tint = verdictStyle[score.verdict];
+  const [ingredients, setIngredients] = useState(false);
   const [showMethod, setShowMethod] = useState(false);
 
   return (
@@ -163,29 +166,30 @@ function Details({
         <Card style={styles.verdictCard}>
           <Text style={styles.bold}>{controlled ? 'No final rating' : 'Rating preview · No final rating'}</Text>
           <Text style={styles.body}>{rating.text}</Text>
-          {measuredHighs(result, view).map(n =>
-            <Text key={n.key} style={styles.bold}>High in {n.label.toLowerCase()}</Text>)}
+          <Text style={styles.small}>Missing information does not indicate a low rating.</Text>
         </Card>
       ) : (
         <Card style={styles.verdictCard}>
-          {rating && <Text style={styles.bold}>{controlled ? 'Draft rating · ' : 'Rating preview · '}{rating.text}</Text>}
           <View style={styles.verdictRow}>
             {!largePreview && <ScoreRing score={score.score} verdict={score.verdict} />}
             <View style={{ flex: 1, gap: 6 }}>
-              {largePreview && <Text style={styles.bold}>{score.score} out of 100</Text>}
-              <Text style={[styles.verdictWord, { color: tint.ring }]}>{tint.label}</Text>
+              {largePreview && score.score !== null && <Text style={styles.bold}>{score.score} out of 100</Text>}
+              <Text style={[styles.verdictWord, { color: tint.text }]}>{tint.label}</Text>
               <Text style={styles.body}>{view.explanation}</Text>
             </View>
           </View>
-          {!largePreview && score.score !== null && <VerdictScale score={score.score} verdict={score.verdict} />}
-          {compare && rank ? <Standing rank={rank} controlled={controlled} /> : null}
+          <Text style={styles.small}>{rating && !controlled ? 'Rating preview' : 'Draft rating'} · Check the pack. Independent verification is unconfirmed.</Text>
           {score.missing.length > 0 && score.score !== null ? <LowConfidence missing={score.missing} /> : null}
-          <TextButton label={showMethod ? 'Hide how this is scored' : 'How is this scored?'} icon="info" onPress={() => setShowMethod(!showMethod)} />
-          {showMethod ? <Method result={result} /> : null}
+          <TextButton expanded={showMethod} label={showMethod ? 'Hide how this is scored' : 'How is this scored?'} icon="info" onPress={() => setShowMethod(!showMethod)} />
+          {showMethod && <>
+            {!largePreview && score.score !== null && <VerdictScale score={score.score} verdict={score.verdict} />}
+            {compare && rank ? <Standing rank={rank} controlled={controlled} /> : null}
+            <Method result={result} />
+          </>}
         </Card>
       )}
 
-      <EvidenceCard view={view} />
+      {!!view.warning && <Text accessibilityRole="alert" style={[styles.bold, { color: colors.amberText }]}>{view.warning}</Text>}
       {changes.length > 0 && (
         <Card style={styles.padded}>
           <Text style={styles.bold}>Warning review · existing alerts retained</Text>
@@ -196,7 +200,7 @@ function Details({
       )}
 
       <View>
-        <SectionTitle title="For your profile" />
+        <SectionTitle title="Your alerts" />
         {alerts.length ? (
           <Card>
             {alerts.map((a, i) => (
@@ -205,15 +209,15 @@ function Details({
           </Card>
         ) : (
           <Card style={styles.padded}>
-            <Text style={styles.body}>Add diabetes, allergies or your diet and we'll check every scan for you.</Text>
+            <Text style={styles.body}>Set private preferences to see relevant label alerts. Always check the pack.</Text>
             <TextButton label="Set up alerts" icon="chevronRight" onPress={onEditAlerts} />
           </Card>
         )}
       </View>
 
-      {REVIEW && <DeclarationCard result={result} selected={alerts.map(a => a.id)} />}
+      <Nutrition result={result} />
 
-      {recommendations ? <Recommendations key={product.barcode} source={result} /> : <>
+      {recommendations ? <Recommendations key={product.barcode} source={result} onOpen={onOpen} /> : <>
         {controlled && !rating?.show && <Text style={styles.body}>A full rating is needed to compare products.</Text>}
         {controlled && compare && !alternatives.length && comparison !== 'loading' && (
           <Text style={styles.body}>{comparison === 'failed'
@@ -222,16 +226,16 @@ function Details({
         )}
         {compare && alternatives.length > 0 && (
           <View>
-            <SectionTitle title="Better choices" />
-            <Text style={[styles.muted, { marginTop: -6, marginBottom: 10 }]}>Same category, ranked by score only. No brand pays to be here.</Text>
+            <SectionTitle title="Higher ratings in this category" />
+            <Text style={[styles.muted, { marginTop: -6, marginBottom: 10 }]}>Ranked by rating only. Uses and ingredients may differ.</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingRight: 16 }}>
               {alternatives.map((alt) => (
                 <Pressable key={alt.product.barcode} onPress={() => onOpen(alt.product.barcode)} accessibilityRole="button" style={styles.altCard}>
                   <PackImage uri={alt.product.image_url} style={styles.altImage} />
-                  <Text style={styles.altName} numberOfLines={2}>
+                  <Text style={styles.altName}>
                     {alt.product.name}
                   </Text>
-                  <Text style={styles.small} numberOfLines={1}>
+                  <Text style={styles.small}>
                     {[alt.product.brand, alt.product.quantity].filter(Boolean).join(' · ')}
                   </Text>
                   <ScorePill score={alt.score.score} verdict={alt.score.verdict} />
@@ -244,34 +248,20 @@ function Details({
           </View>
         )}
       </>}
-      <Nutrition product={product} nutrients={score.nutrients} />
-
+      <Card style={styles.padded}>
+        <SectionTitle title="Ingredients" />
+        {product.ingredients_text?.trim() ? <>
+          <TextButton label={ingredients ? 'Hide ingredient list' : 'Read ingredient list'}
+            expanded={ingredients} onPress={() => setIngredients(!ingredients)} icon={ingredients ? 'chevronDown' : 'chevronRight'} />
+          {ingredients && <Text selectable style={styles.ingredients}>{product.ingredients_text}</Text>}
+        </> : <Text style={styles.body}>Ingredient list unavailable. Check the package.</Text>}
+        {!!product.allergens.length && <Text style={styles.body}>Declared allergens · {product.allergens.join(', ')}</Text>}
+        {!!product.traces.length && <Text style={styles.body}>May contain · {product.traces.join(', ')}</Text>}
+        <Text style={styles.small}>Incomplete declarations cannot rule out allergens or establish additive origins.</Text>
+      </Card>
+      {REVIEW && <DeclarationCard result={result} selected={alerts.map(a => a.id)} />}
       {score.additives.length > 0 && <Additives additives={score.additives} />}
-
-      {product.ingredients_text?.trim() ? (
-        <View>
-          <SectionTitle title="Ingredients" />
-          <Card style={styles.padded}>
-            <Text style={styles.ingredients}>{product.ingredients_text}</Text>
-            {product.allergens.length > 0 || product.traces.length > 0 ? (
-              <View style={styles.allergens}>
-                {product.allergens.length > 0 && (
-                  <Text style={styles.small}>
-                    <Text style={styles.bold}>Contains: </Text>
-                    {product.allergens.join(', ')}
-                  </Text>
-                )}
-                {product.traces.length > 0 && (
-                  <Text style={styles.small}>
-                    <Text style={styles.bold}>May contain: </Text>
-                    {product.traces.join(', ')}
-                  </Text>
-                )}
-              </View>
-            ) : null}
-          </Card>
-        </View>
-      ) : null}
+      <EvidenceCard view={view} />
 
       <View style={styles.actions}>
         <PrimaryButton label="Scan next" icon="scan" onPress={onScanNext} />
@@ -295,7 +285,7 @@ function Details({
         <Icon name="shield" size={20} color={colors.brand} />
         <Text style={styles.trustText}>
           <Text style={styles.bold}>Independent score.</Text> No ads, no sponsored products, no brand money. Draft method{' '}
-          {score.method_version}, under dietitian review.
+          {score.method_version}.
         </Text>
       </View>
 
@@ -310,17 +300,15 @@ function EvidenceCard({ view }: { view: ReturnType<typeof evidenceView> }) {
     <Card style={styles.evidenceCard}>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }}
         onPress={() => setOpen(value => !value)} style={styles.evidenceToggle}>
-        <Text style={styles.sectionTitleInline}>Product information</Text>
+        <Text style={styles.sectionTitleInline}>Source and evidence</Text>
         <Text style={styles.evidenceAction}>{open ? 'Show less' : 'Details'}</Text>
       </Pressable>
       <Text style={styles.body}>{view.nutrition}</Text>
       <Text style={styles.body}>{view.ingredients}</Text>
       <Text style={styles.small}>{view.source} · {view.verification}</Text>
-      {!!view.warning && <Text accessibilityRole="alert" style={[styles.small, { color: colors.amberText, fontWeight: '700' }]}>{view.warning}</Text>}
       {open && (
         <View style={styles.evidenceDetails}>
           {view.details.map((line, index) => <Text style={styles.small} key={index}>{line}</Text>)}
-          {__DEV__ && !preview.rating && !view.controlled && !!view.review && <Text style={styles.muted}>{view.review}</Text>}
         </View>
       )}
     </Card>
@@ -485,117 +473,6 @@ function AlertRow({ alert, last }: { alert: Alert; last: boolean }) {
   );
 }
 
-const LEVEL_LOOK = {
-  negative: {
-    high: { label: 'High', color: colors.orangeText, bg: colors.orangeBg, bar: colors.orangeBar },
-    medium: { label: 'Medium', color: colors.amberText, bg: colors.amberBg, bar: '#C98A12' },
-    low: { label: 'Low', color: colors.greenText, bg: colors.greenBg, bar: colors.great },
-  },
-  positive: {
-    high: { label: 'High', color: colors.greenText, bg: colors.greenBg, bar: colors.great },
-    medium: { label: 'Good', color: colors.greenText, bg: colors.greenBg, bar: colors.great },
-    low: { label: 'Low', color: colors.ink2, bg: '#F1EDE3', bar: colors.caption },
-  },
-} as const;
-
-function Nutrition({ product, nutrients }: { product: Product; nutrients: NutrientFact[] }) {
-  const canServe = Boolean(product.serving_size_g);
-  const [perServing, setPerServing] = useState(false);
-  const unit = product.is_drink ? 'ml' : 'g';
-  const negatives = nutrients.filter((n) => n.kind === 'negative');
-  const positives = nutrients.filter((n) => n.kind === 'positive');
-  const energy = nutrients.find((n) => n.kind === 'neutral');
-  const value = (n: NutrientFact) => {
-    const v = perServing && n.per_serving != null ? n.per_serving : n.value;
-    return `${v} ${n.unit}`;
-  };
-  // % of the daily limit for what's shown: per 100 g/ml, or per serving.
-  const dailyShare = (n: NutrientFact): number => {
-    const per100 = n.percent_daily ?? 0;
-    if (!perServing || n.per_serving == null || n.value <= 0) return per100;
-    return Math.round((per100 * n.per_serving) / n.value);
-  };
-  if (!nutrients.length) return null;
-
-  return (
-    <View>
-      <View style={styles.nutritionHeader}>
-        <Text style={styles.sectionTitleInline} accessibilityRole="header">
-          Nutrition
-        </Text>
-        {canServe && (
-          <View style={styles.segment}>
-            {[false, true].map((serving) => (
-              <Pressable
-                key={String(serving)}
-                onPress={() => setPerServing(serving)}
-                accessibilityRole="button"
-                accessibilityState={{ selected: perServing === serving }}
-                style={[styles.segmentButton, perServing === serving && styles.segmentOn]}
-              >
-                <Text style={[styles.segmentText, perServing === serving && { color: colors.ink, fontWeight: '700' }]}>
-                  {serving ? `Per ${product.serving_size_g} ${unit}` : `Per 100 ${unit}`}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
-        )}
-      </View>
-      <Card style={[styles.padded, { gap: 14 }]}>
-        {negatives.length > 0 && <Text style={[styles.overline, { color: colors.orangeText }]}>WATCH OUT</Text>}
-        {negatives.map((n) => {
-          const look = LEVEL_LOOK.negative[n.level ?? 'low'];
-          return (
-            <View key={n.key} style={{ gap: 6 }}>
-              <View style={styles.nutrientRow}>
-                <Text style={styles.nutrientName}>{n.label}</Text>
-                <Text style={styles.nutrientValue}>{value(n)}</Text>
-                <Tag label={look.label} color={look.color} background={look.bg} />
-              </View>
-              {n.percent_daily != null && (
-                <View style={styles.barRow}>
-                  <View style={styles.barTrack}>
-                    <View style={[styles.barFill, { width: `${Math.min(100, dailyShare(n))}%`, backgroundColor: look.bar }]} />
-                  </View>
-                  <Text style={styles.barLabel}>{dailyShare(n)}% of daily limit</Text>
-                </View>
-              )}
-            </View>
-          );
-        })}
-        {positives.length > 0 && (
-          <>
-            <View style={styles.hr} />
-            <Text style={[styles.overline, { color: colors.brand }]}>GOOD STUFF</Text>
-            {positives.map((n) => {
-              const look = LEVEL_LOOK.positive[n.level ?? 'low'];
-              return (
-                <View key={n.key} style={styles.nutrientRow}>
-                  <Text style={styles.nutrientName}>{n.label}</Text>
-                  <Text style={styles.nutrientValue}>{value(n)}</Text>
-                  <Tag label={look.label} color={look.color} background={look.bg} />
-                </View>
-              );
-            })}
-          </>
-        )}
-        {energy && (
-          <View style={styles.energy}>
-            <Text style={styles.small}>
-              Energy {value(energy)}
-              {energy.percent_daily != null && !perServing ? ` · ${energy.percent_daily}% of a 2,000 kcal day` : ''}
-            </Text>
-            <Text style={styles.caption}>Daily limits use reference values for a 2,000 kcal diet.</Text>
-          </View>
-        )}
-      </Card>
-    </View>
-  );
-}
-
-// "Restricted" rather than "High": the top tier means a named food regulator has
-// prohibited, withdrawn or revoked the additive, which is a fact about the
-// regulator. "High risk" would be us passing judgement on a brand's product.
 const RISK_LOOK: Record<Risk, { label: string; color: string; bg: string }> = {
   none: { label: 'None', color: colors.greenText, bg: colors.greenBg },
   low: { label: 'Low', color: colors.greenText, bg: colors.greenBg },
@@ -607,6 +484,8 @@ const RISK_ORDER: Record<Risk, number> = { high: 0, moderate: 1, unknown: 2, low
 
 function Additives({ additives }: { additives: AdditiveFact[] }) {
   const [open, setOpen] = useState<string | null>(null);
+  const { width, fontScale } = useWindowDimensions();
+  const narrow = compact(width, fontScale);
   const sorted = useMemo(() => [...additives].sort((a, b) => RISK_ORDER[a.risk] - RISK_ORDER[b.risk]), [additives]);
   const toWatch = additives.filter((a) => a.risk === 'moderate' || a.risk === 'high').length;
   return (
@@ -624,11 +503,11 @@ function Additives({ additives }: { additives: AdditiveFact[] }) {
               accessibilityState={{ expanded }}
               style={[styles.additiveRow, i < sorted.length - 1 && styles.rowDivider]}
             >
-              <View style={styles.additiveTop}>
+              <View style={[styles.additiveTop, narrow && { flexDirection: 'column', alignItems: 'flex-start' }]}>
                 <View style={styles.insChip}>
                   <Text style={styles.insText}>INS {a.code}</Text>
                 </View>
-                <View style={{ flex: 1, gap: 2 }}>
+                <View style={{ flex: narrow ? undefined : 1, gap: 2 }}>
                   <Text style={styles.additiveName}>{a.name}</Text>
                   <Text style={styles.small}>{a.function}</Text>
                 </View>
@@ -638,7 +517,7 @@ function Additives({ additives }: { additives: AdditiveFact[] }) {
               {/* A restricted additive shows its citation without a tap: the claim is
                   only fair if the regulator behind it is visible alongside it. */}
               {expanded || a.risk === 'high' ? (
-                <Text style={[styles.small, { marginTop: 8 }]}>{a.note ?? 'No known concern at normal intake.'}</Text>
+                <Text style={[styles.small, { marginTop: 8 }]}>{a.note ?? 'Further details unavailable.'}</Text>
               ) : null}
             </Pressable>
           );
@@ -662,7 +541,7 @@ function Message({
   secondary: { label: string; onPress: () => void };
 }) {
   return (
-    <View style={styles.message}>
+    <ScrollView contentContainerStyle={styles.message}>
       <View style={styles.messageIcon}>
         <Icon name={icon} size={30} color={colors.amberText} />
       </View>
@@ -672,16 +551,16 @@ function Message({
         <PrimaryButton label={primary.label} onPress={primary.onPress} />
       </View>
       <SecondaryButton label={secondary.label} onPress={secondary.onPress} />
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.ground },
-  topBar: { height: 56, paddingHorizontal: 6, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  topTitle: { fontSize: 16, fontWeight: '600', color: colors.ink },
+  topBar: { minHeight: 56, paddingHorizontal: 6, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  topTitle: { flexShrink: 1, textAlign: 'center', fontSize: 16, fontWeight: '600', color: colors.ink },
   centered: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
-  content: { paddingHorizontal: 16, paddingTop: 4, paddingBottom: 32, gap: 18 },
+  content: { ...page, paddingTop: 6, paddingBottom: 32 },
   padded: { padding: 16, gap: 10 },
   body: { fontSize: 14, lineHeight: 20, color: colors.ink2 },
   small: { fontSize: 13, lineHeight: 19, color: colors.ink3 },
@@ -709,7 +588,7 @@ const styles = StyleSheet.create({
   evidenceToggle: { minHeight: 48, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 6 },
   evidenceAction: { fontSize: 15, fontWeight: '700', color: colors.brand },
   evidenceDetails: { gap: 8, marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderColor: colors.line },
-  verdictCard: { padding: 20, paddingBottom: 8, gap: 16 },
+  verdictCard: { padding: 16, paddingBottom: 6, gap: 10 },
   verdictRow: { flexDirection: 'row', alignItems: 'center', gap: 18 },
   verdictWord: { fontSize: 30, fontWeight: '800', letterSpacing: -0.5 },
   method: { gap: 6, paddingBottom: 12 },
@@ -721,34 +600,19 @@ const styles = StyleSheet.create({
   altImage: { height: 88, borderRadius: 12, backgroundColor: '#E9EFDF' },
   altName: { fontSize: 14, fontWeight: '700', lineHeight: 18, minHeight: 36, color: colors.ink },
   altDelta: { fontSize: 12, fontWeight: '600', color: colors.brand },
-  nutritionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
   sectionTitleInline: { fontSize: 19, fontWeight: '700', color: colors.ink },
-  segment: { flexDirection: 'row', padding: 2, borderRadius: 22, backgroundColor: colors.line },
-  segmentButton: { height: 40, paddingHorizontal: 12, borderRadius: 20, justifyContent: 'center' },
-  segmentOn: { backgroundColor: colors.surface },
-  segmentText: { fontSize: 13, fontWeight: '600', color: colors.ink2 },
-  nutrientRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  nutrientName: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.ink },
-  nutrientValue: { fontSize: 15, fontWeight: '700', color: colors.ink },
-  barRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  barTrack: { flex: 1, height: 6, borderRadius: 3, backgroundColor: colors.lineSoft, overflow: 'hidden' },
-  barFill: { height: 6 },
-  barLabel: { width: 124, fontSize: 12, textAlign: 'right', color: colors.caption },
-  hr: { height: 1, backgroundColor: colors.lineSoft },
-  energy: { paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.lineSoft, gap: 4 },
   additiveRow: { paddingVertical: 12, paddingLeft: 16, paddingRight: 14 },
-  additiveTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  insChip: { width: 78, paddingVertical: 6, borderRadius: radius.sm, backgroundColor: '#F1EDE3', alignItems: 'center' },
+  additiveTop: { flexWrap: 'wrap', flexDirection: 'row', alignItems: 'center', gap: 12 },
+  insChip: { minWidth: 68, paddingVertical: 6, borderRadius: radius.sm, backgroundColor: '#E8F5EE', alignItems: 'center' },
   insText: { fontSize: 12, fontWeight: '700', color: colors.ink2 },
   additiveName: { fontSize: 15, fontWeight: '600', color: colors.ink },
   ingredients: { fontSize: 14, lineHeight: 22, color: colors.ink2 },
-  allergens: { paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.lineSoft, gap: 4 },
   actions: { flexDirection: 'row', gap: 10, paddingTop: 4 },
   trust: { flexDirection: 'row', gap: 10, padding: 14, borderRadius: 16, backgroundColor: colors.brandSoft },
   trustText: { flex: 1, fontSize: 13, lineHeight: 19, color: colors.brand },
   attribution: { fontSize: 12, lineHeight: 18, color: colors.caption, paddingHorizontal: 2 },
   link: { color: colors.brand, fontWeight: '600', textDecorationLine: 'underline' },
-  message: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 28, gap: 14 },
+  message: { flexGrow: 1, paddingVertical: 20, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 28, gap: 14 },
   messageIcon: { width: 64, height: 64, borderRadius: 32, backgroundColor: colors.amberBg, alignItems: 'center', justifyContent: 'center' },
   messageTitle: { fontSize: 22, fontWeight: '700', color: colors.ink, textAlign: 'center' },
   messageButtons: { flexDirection: 'row', alignSelf: 'stretch', marginTop: 8 },
